@@ -1,0 +1,3402 @@
+{
+  "games": [
+    {
+      "year": 0,
+      "normalFigures": [
+        {
+          "characterId": 0,
+          "variantId": 0,
+          "figure": "whirlwind",
+          "name": "Whirlwind",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 1,
+          "variantId": 0,
+          "figure": "sonic-boom",
+          "name": "Sonic-Boom",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 2,
+          "variantId": 0,
+          "figure": "warnado",
+          "name": "Warnado",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 3,
+          "variantId": 0,
+          "figure": "lightning-rod",
+          "name": "Lightning Rod",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 4,
+          "variantId": 0,
+          "figure": "bash",
+          "name": "Bash",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 5,
+          "variantId": 0,
+          "figure": "terrafin",
+          "name": "Terrafin",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 6,
+          "variantId": 0,
+          "figure": "dino-rang",
+          "name": "Dino-Rang",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 7,
+          "variantId": 0,
+          "figure": "prism-break",
+          "name": "Prism Break",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 8,
+          "variantId": 0,
+          "figure": "sunburn",
+          "name": "Sunburn",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 9,
+          "variantId": 0,
+          "figure": "eruptor",
+          "name": "Eruptor",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 10,
+          "variantId": 0,
+          "figure": "ignitor",
+          "name": "Ignitor",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 11,
+          "variantId": 0,
+          "figure": "flameslinger",
+          "name": "Flameslinger",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 12,
+          "variantId": 0,
+          "figure": "zap",
+          "name": "Zap",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 13,
+          "variantId": 0,
+          "figure": "wham-shell",
+          "name": "Wham-Shell",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 14,
+          "variantId": 0,
+          "figure": "gill-grunt",
+          "name": "Gill Grunt",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 15,
+          "variantId": 0,
+          "figure": "slam-bam",
+          "name": "Slam Bam",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 16,
+          "variantId": 0,
+          "figure": "spyro",
+          "name": "Spyro",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 17,
+          "variantId": 0,
+          "figure": "voodood",
+          "name": "Voodood",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 18,
+          "variantId": 0,
+          "figure": "double-trouble",
+          "name": "Double Trouble",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 19,
+          "variantId": 0,
+          "figure": "trigger-happy",
+          "name": "Trigger Happy",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 20,
+          "variantId": 0,
+          "figure": "drobot",
+          "name": "Drobot",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 21,
+          "variantId": 0,
+          "figure": "drill-sergeant",
+          "name": "Drill Sergeant",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 22,
+          "variantId": 0,
+          "figure": "boomer",
+          "name": "Boomer",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 23,
+          "variantId": 0,
+          "figure": "wrecking-ball",
+          "name": "Wrecking Ball",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 24,
+          "variantId": 0,
+          "figure": "camo",
+          "name": "Camo",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 25,
+          "variantId": 0,
+          "figure": "zook",
+          "name": "Zook",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 26,
+          "variantId": 0,
+          "figure": "stealth-elf",
+          "name": "Stealth Elf",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 27,
+          "variantId": 0,
+          "figure": "stump-smash",
+          "name": "Stump Smash",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 28,
+          "variantId": 0,
+          "figure": "dark-spyro",
+          "name": "Dark Spyro",
+          "element": "Magic",
+          "variant": "Dark",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 29,
+          "variantId": 0,
+          "figure": "hex",
+          "name": "Hex",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 30,
+          "variantId": 0,
+          "figure": "chop-chop",
+          "name": "Chop Chop",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 31,
+          "variantId": 0,
+          "figure": "ghost-roaster",
+          "name": "Ghost Roaster",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 32,
+          "variantId": 0,
+          "figure": "cynder",
+          "name": "Cynder",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 200,
+          "variantId": 0,
+          "figure": "anvil-rain",
+          "name": "Anvil Rain",
+          "element": "None",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Magic Item"
+        },
+        {
+          "characterId": 201,
+          "variantId": 0,
+          "figure": "hidden-treasure",
+          "name": "Hidden Treasure",
+          "element": "None",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Magic Item"
+        },
+        {
+          "characterId": 202,
+          "variantId": 0,
+          "figure": "healing-elixir",
+          "name": "Healing Elixir",
+          "element": "None",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Magic Item"
+        },
+        {
+          "characterId": 203,
+          "variantId": 0,
+          "figure": "ghost-pirate-swords",
+          "name": "Ghost Pirate Swords",
+          "element": "None",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Magic Item"
+        },
+        {
+          "characterId": 204,
+          "variantId": 0,
+          "figure": "time-twister-hourglass",
+          "name": "Time Twister Hourglass",
+          "element": "None",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Magic Item"
+        },
+        {
+          "characterId": 205,
+          "variantId": 0,
+          "figure": "sky-iron-shield",
+          "name": "Sky-Iron Shield",
+          "element": "None",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Magic Item"
+        },
+        {
+          "characterId": 206,
+          "variantId": 0,
+          "figure": "winged-boots",
+          "name": "Winged Boots",
+          "element": "None",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Magic Item"
+        },
+        {
+          "characterId": 207,
+          "variantId": 0,
+          "figure": "sparx-the-dragonfly",
+          "name": "Sparx the Dragonfly",
+          "element": "None",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Magic Item"
+        },
+        {
+          "characterId": 300,
+          "variantId": 0,
+          "figure": "dragons-peak",
+          "name": "Dragon's Peak",
+          "element": "None",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Adventure Pack"
+        },
+        {
+          "characterId": 301,
+          "variantId": 0,
+          "figure": "empire-of-ice",
+          "name": "Empire of Ice",
+          "element": "None",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Adventure Pack"
+        },
+        {
+          "characterId": 302,
+          "variantId": 0,
+          "figure": "pirate-seas",
+          "name": "Pirate Seas",
+          "element": "None",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Adventure Pack"
+        },
+        {
+          "characterId": 303,
+          "variantId": 0,
+          "figure": "darklight-crypt",
+          "name": "Darklight Crypt",
+          "element": "None",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Adventure Pack"
+        },
+        {
+          "characterId": 304,
+          "variantId": 0,
+          "figure": "volcanic-vault",
+          "name": "Volcanic Vault",
+          "element": "None",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Adventure Pack"
+        },
+        {
+          "characterId": 404,
+          "variantId": 0,
+          "figure": "legendary-bash",
+          "name": "Legendary Bash",
+          "element": "Earth",
+          "variant": "Legendary",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 416,
+          "variantId": 0,
+          "figure": "legendary-spyro",
+          "name": "Legendary Spyro",
+          "element": "Magic",
+          "variant": "Legendary",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 419,
+          "variantId": 0,
+          "figure": "legendary-trigger-happy",
+          "name": "Legendary Trigger Happy",
+          "element": "Tech",
+          "variant": "Legendary",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 430,
+          "variantId": 0,
+          "figure": "legendary-chop-chop",
+          "name": "Legendary Chop Chop",
+          "element": "Undead",
+          "variant": "Legendary",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 505,
+          "variantId": 0,
+          "figure": "sidekick-terrabite",
+          "name": "Terrabite",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Sidekick"
+        },
+        {
+          "characterId": 514,
+          "variantId": 0,
+          "figure": "sidekick-gill-runt",
+          "name": "Gill Runt",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Sidekick"
+        },
+        {
+          "characterId": 519,
+          "variantId": 0,
+          "figure": "sidekick-trigger-snappy",
+          "name": "Trigger Snappy",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Sidekick"
+        },
+        {
+          "characterId": 526,
+          "variantId": 0,
+          "figure": "sidekick-whisper-elf",
+          "name": "Whisper Elf",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Spyro's Adventure",
+          "gimmick": "Sidekick"
+        }
+      ],
+      "variants": []
+    },
+    {
+      "year": 1,
+      "normalFigures": [
+        {
+          "characterId": 100,
+          "variantId": 4096,
+          "figure": "jet-vac",
+          "name": "Jet-Vac",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 101,
+          "variantId": 4614,
+          "figure": "swarm",
+          "name": "Swarm",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Giant"
+        },
+        {
+          "characterId": 102,
+          "variantId": 4614,
+          "figure": "crusher",
+          "name": "Crusher",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Giant"
+        },
+        {
+          "characterId": 103,
+          "variantId": 4096,
+          "figure": "flashwing",
+          "name": "Flashwing",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 104,
+          "variantId": 4614,
+          "figure": "hot-head",
+          "name": "Hot Head",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Giant"
+        },
+        {
+          "characterId": 105,
+          "variantId": 4096,
+          "figure": "hot-dog",
+          "name": "Hot Dog",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 106,
+          "variantId": 4096,
+          "figure": "chill",
+          "name": "Chill",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 107,
+          "variantId": 4614,
+          "figure": "thumpback",
+          "name": "Thumpback",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Giant"
+        },
+        {
+          "characterId": 108,
+          "variantId": 4096,
+          "figure": "pop-fizz",
+          "name": "Pop Fizz",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 109,
+          "variantId": 4614,
+          "figure": "ninjini",
+          "name": "Ninjini",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Giant"
+        },
+        {
+          "characterId": 110,
+          "variantId": 4614,
+          "figure": "bouncer",
+          "name": "Bouncer",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Giant"
+        },
+        {
+          "characterId": 111,
+          "variantId": 4096,
+          "figure": "sprocket",
+          "name": "Sprocket",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 112,
+          "variantId": 4614,
+          "figure": "tree-rex",
+          "name": "Tree Rex",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Giant"
+        },
+        {
+          "characterId": 113,
+          "variantId": 4096,
+          "figure": "shroomboom",
+          "name": "Shroomboom",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 114,
+          "variantId": 4614,
+          "figure": "eye-brawl",
+          "name": "Eye-Brawl",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Giant"
+        },
+        {
+          "characterId": 115,
+          "variantId": 4096,
+          "figure": "fright-rider",
+          "name": "Fright Rider",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 0,
+          "variantId": 6145,
+          "figure": "whirlwind-series-2",
+          "name": "Whirlwind",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 1,
+          "variantId": 6145,
+          "figure": "sonic-boom-series-2",
+          "name": "Sonic Boom",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 3,
+          "variantId": 6145,
+          "figure": "lightning-rod-series-2",
+          "name": "Lightning Rod",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 4,
+          "variantId": 6145,
+          "figure": "bash-series-2",
+          "name": "Bash",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 5,
+          "variantId": 6145,
+          "figure": "terrafin-series-2",
+          "name": "Terrafin",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 7,
+          "variantId": 6145,
+          "figure": "prism-break-series-2",
+          "name": "Prism Break",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 9,
+          "variantId": 6145,
+          "figure": "eruptor-series-2",
+          "name": "Eruptor",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 10,
+          "variantId": 6145,
+          "figure": "ignitor-series-2",
+          "name": "Ignitor",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 11,
+          "variantId": 6145,
+          "figure": "flameslinger-series-2",
+          "name": "Flameslinger",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 12,
+          "variantId": 6145,
+          "figure": "zap-series-2",
+          "name": "Zap",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 14,
+          "variantId": 6145,
+          "figure": "gill-grunt-series-2",
+          "name": "Gill Grunt",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 15,
+          "variantId": 6145,
+          "figure": "slam-bam-series-2",
+          "name": "Slam Bam",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 16,
+          "variantId": 6145,
+          "figure": "spyro-series-2",
+          "name": "Spyro",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 18,
+          "variantId": 6145,
+          "figure": "double-trouble-series-2",
+          "name": "Double Trouble",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 19,
+          "variantId": 6145,
+          "figure": "trigger-happy-series-2",
+          "name": "Trigger Happy",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 20,
+          "variantId": 6145,
+          "figure": "drobot-series-2",
+          "name": "Drobot",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 21,
+          "variantId": 6145,
+          "figure": "drill-sergeant-series-2",
+          "name": "Drill Sergeant",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 23,
+          "variantId": 6145,
+          "figure": "wrecking-ball-series-2",
+          "name": "Wrecking Ball",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 25,
+          "variantId": 6145,
+          "figure": "zook-series-2",
+          "name": "Zook",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 26,
+          "variantId": 6145,
+          "figure": "stealth-elf-series-2",
+          "name": "Stealth Elf",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 27,
+          "variantId": 6145,
+          "figure": "stump-smash-series-2",
+          "name": "Stump Smash",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 29,
+          "variantId": 6145,
+          "figure": "hex-series-2",
+          "name": "Hex",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 30,
+          "variantId": 6145,
+          "figure": "chop-chop-series-2",
+          "name": "Chop Chop",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 32,
+          "variantId": 6145,
+          "figure": "cynder-series-2",
+          "name": "Cynder",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        }
+      ],
+      "variants": [
+        {
+          "characterId": 100,
+          "variantId": 5123,
+          "figure": "legendary-jet-vac",
+          "name": "Legendary Jet-Vac",
+          "element": "Air",
+          "variant": "Legendary",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 100,
+          "variantId": 4614,
+          "figure": "lightcore-jet-vac",
+          "name": "LightCore Jet-Vac",
+          "element": "Air",
+          "variant": "LightCore",
+          "gameOfOrigin": "Giants",
+          "gimmick": "LightCore"
+        },
+        {
+          "characterId": 0,
+          "variantId": 7170,
+          "figure": "polar-whirlwind",
+          "name": "Polar Whirlwind",
+          "element": "Air",
+          "variant": "Polar",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 102,
+          "variantId": 5634,
+          "figure": "granite-crusher",
+          "name": "Granite Crusher",
+          "element": "Earth",
+          "variant": "Granite",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Giant"
+        },
+        {
+          "characterId": 103,
+          "variantId": 5122,
+          "figure": "jade-flashwing",
+          "name": "Jade Flashwing",
+          "element": "Earth",
+          "variant": "Jade",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 7,
+          "variantId": 4614,
+          "figure": "lightcore-prism-break",
+          "name": "LightCore Prism Break",
+          "element": "Earth",
+          "variant": "LightCore",
+          "gameOfOrigin": "Giants",
+          "gimmick": "LightCore"
+        },
+        {
+          "characterId": 105,
+          "variantId": 5122,
+          "figure": "molten-hot-dog",
+          "name": "Molten Hot Dog",
+          "element": "Fire",
+          "variant": "Molten",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 10,
+          "variantId": 7171,
+          "figure": "legendary-ignitor",
+          "name": "Legendary Ignitor",
+          "element": "Fire",
+          "variant": "Legendary",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 9,
+          "variantId": 4614,
+          "figure": "lightcore-eruptor",
+          "name": "LightCore Eruptor",
+          "element": "Fire",
+          "variant": "LightCore",
+          "gameOfOrigin": "Giants",
+          "gimmick": "LightCore"
+        },
+        {
+          "characterId": 106,
+          "variantId": 5635,
+          "figure": "legendary-lightcore-chill",
+          "name": "Legendary LightCore Chill",
+          "element": "Water",
+          "variant": "Legendary LightCore",
+          "gameOfOrigin": "Giants",
+          "gimmick": "LightCore"
+        },
+        {
+          "characterId": 106,
+          "variantId": 4614,
+          "figure": "lightcore-chill",
+          "name": "LightCore Chill",
+          "element": "Water",
+          "variant": "LightCore",
+          "gameOfOrigin": "Giants",
+          "gimmick": "LightCore"
+        },
+        {
+          "characterId": 15,
+          "variantId": 7171,
+          "figure": "legendary-slam-bam",
+          "name": "Legendary Slam Bam",
+          "element": "Water",
+          "variant": "Legendary",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 108,
+          "variantId": 5122,
+          "figure": "punch-pop-fizz",
+          "name": "Punch Pop Fizz",
+          "element": "Magic",
+          "variant": "Punch",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 108,
+          "variantId": 4614,
+          "figure": "lightcore-pop-fizz",
+          "name": "LightCore Pop Fizz",
+          "element": "Magic",
+          "variant": "LightCore",
+          "gameOfOrigin": "Giants",
+          "gimmick": "LightCore"
+        },
+        {
+          "characterId": 109,
+          "variantId": 5634,
+          "figure": "scarlet-ninjini",
+          "name": "Scarlet Ninjini",
+          "element": "Magic",
+          "variant": "Scarlet",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Giant"
+        },
+        {
+          "characterId": 18,
+          "variantId": 7170,
+          "figure": "royal-double-trouble",
+          "name": "Royal Double Trouble",
+          "element": "Magic",
+          "variant": "Royal",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 110,
+          "variantId": 5635,
+          "figure": "legendary-bouncer",
+          "name": "Legendary Bouncer",
+          "element": "Tech",
+          "variant": "Legendary",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Giant"
+        },
+        {
+          "characterId": 20,
+          "variantId": 4614,
+          "figure": "lightcore-drobot",
+          "name": "LightCore Drobot",
+          "element": "Tech",
+          "variant": "LightCore",
+          "gameOfOrigin": "Giants",
+          "gimmick": "LightCore"
+        },
+        {
+          "characterId": 112,
+          "variantId": 5634,
+          "figure": "gnarly-tree-rex",
+          "name": "Gnarly Tree Rex",
+          "element": "Life",
+          "variant": "Gnarly",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Giant"
+        },
+        {
+          "characterId": 113,
+          "variantId": 4614,
+          "figure": "lightcore-shroomboom",
+          "name": "LightCore Shroomboom",
+          "element": "Life",
+          "variant": "LightCore",
+          "gameOfOrigin": "Giants",
+          "gimmick": "LightCore"
+        },
+        {
+          "characterId": 26,
+          "variantId": 7171,
+          "figure": "legendary-stealth-elf",
+          "name": "Legendary Stealth Elf",
+          "element": "Life",
+          "variant": "Legendary",
+          "gameOfOrigin": "Giants",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 29,
+          "variantId": 4614,
+          "figure": "lightcore-hex",
+          "name": "LightCore Hex",
+          "element": "Undead",
+          "variant": "LightCore",
+          "gameOfOrigin": "Giants",
+          "gimmick": "LightCore"
+        }
+      ]
+    },
+    {
+      "year": 2,
+      "normalFigures": [
+        {
+          "characterId": 3000,
+          "variantId": 8192,
+          "figure": "scratch",
+          "name": "Scratch",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 3001,
+          "variantId": 8192,
+          "figure": "pop-thorn",
+          "name": "Pop Thorn",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 3002,
+          "variantId": 8192,
+          "figure": "slobber-tooth",
+          "name": "Slobber Tooth",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 3003,
+          "variantId": 8192,
+          "figure": "scorp",
+          "name": "Scorp",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 3004,
+          "variantId": 8192,
+          "figure": "fryno",
+          "name": "Fryno",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 3005,
+          "variantId": 8192,
+          "figure": "smolderdash",
+          "name": "Smolderdash",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 3006,
+          "variantId": 8192,
+          "figure": "bumble-blast",
+          "name": "Bumble Blast",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 3007,
+          "variantId": 8192,
+          "figure": "zoo-lou",
+          "name": "Zoo Lou",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 3008,
+          "variantId": 8192,
+          "figure": "dune-bug",
+          "name": "Dune Bug",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 3009,
+          "variantId": 8192,
+          "figure": "star-strike",
+          "name": "Star Strike",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 3010,
+          "variantId": 8192,
+          "figure": "countdown",
+          "name": "Countdown",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 3011,
+          "variantId": 8192,
+          "figure": "wind-up",
+          "name": "Wind-Up",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 3012,
+          "variantId": 8192,
+          "figure": "roller-brawl",
+          "name": "Roller Brawl",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 3013,
+          "variantId": 8192,
+          "figure": "grim-creeper",
+          "name": "Grim Creeper",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 3014,
+          "variantId": 8192,
+          "figure": "rip-tide",
+          "name": "Rip Tide",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 3015,
+          "variantId": 8192,
+          "figure": "punk-shock",
+          "name": "Punk Shock",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 0,
+          "variantId": 10245,
+          "figure": "whirlwind-series-3",
+          "name": "Whirlwind",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 100,
+          "variantId": 10245,
+          "figure": "jet-vac-series-2",
+          "name": "Jet-Vac",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 5,
+          "variantId": 10245,
+          "figure": "terrafin-series-3",
+          "name": "Terrafin",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 7,
+          "variantId": 10245,
+          "figure": "prism-break-series-3",
+          "name": "Prism Break",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 9,
+          "variantId": 10245,
+          "figure": "eruptor-series-3",
+          "name": "Eruptor",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 105,
+          "variantId": 10245,
+          "figure": "hot-dog-series-2",
+          "name": "Hot Dog",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 24,
+          "variantId": 10245,
+          "figure": "camo-series-2",
+          "name": "Camo",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 26,
+          "variantId": 10245,
+          "figure": "stealth-elf-series-3",
+          "name": "Stealth Elf",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 16,
+          "variantId": 10245,
+          "figure": "spyro-series-3",
+          "name": "Spyro",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 108,
+          "variantId": 10245,
+          "figure": "pop-fizz-series-2",
+          "name": "Pop Fizz",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 19,
+          "variantId": 10245,
+          "figure": "trigger-happy-series-3",
+          "name": "Trigger Happy",
+          "element": "Tech",
+          "variant": "Normal",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 111,
+          "variantId": 10245,
+          "figure": "sprocket-series-2",
+          "name": "Sprocket",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 30,
+          "variantId": 10245,
+          "figure": "chop-chop-series-3",
+          "name": "Chop Chop",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 32,
+          "variantId": 10245,
+          "figure": "cynder-series-3",
+          "name": "Cynder",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 14,
+          "variantId": 10245,
+          "figure": "gill-grunt-series-3",
+          "name": "Gill Grunt",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 106,
+          "variantId": 10245,
+          "figure": "chill-series-2",
+          "name": "Chill",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 2000,
+          "variantId": 8192,
+          "figure": "wash-buckler",
+          "name": "Wash Buckler",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "SWAP Force"
+        },
+        {
+          "characterId": 2001,
+          "variantId": 8192,
+          "figure": "blast-zone",
+          "name": "Blast Zone",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "SWAP Force"
+        },
+        {
+          "characterId": 2002,
+          "variantId": 8192,
+          "figure": "rubble-rouser",
+          "name": "Rubble Rouser",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "SWAP Force"
+        },
+        {
+          "characterId": 2003,
+          "variantId": 8192,
+          "figure": "doom-stone",
+          "name": "Doom Stone",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "SWAP Force"
+        },
+        {
+          "characterId": 2004,
+          "variantId": 8192,
+          "figure": "free-ranger",
+          "name": "Free Ranger",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "SWAP Force"
+        },
+        {
+          "characterId": 2005,
+          "variantId": 8192,
+          "figure": "boom-jet",
+          "name": "Boom Jet",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "SWAP Force"
+        },
+        {
+          "characterId": 2006,
+          "variantId": 8192,
+          "figure": "grilla-drilla",
+          "name": "Grilla Drilla",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "SWAP Force"
+        },
+        {
+          "characterId": 2007,
+          "variantId": 8192,
+          "figure": "hoot-loop",
+          "name": "Hoot Loop",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "SWAP Force"
+        },
+        {
+          "characterId": 2008,
+          "variantId": 8192,
+          "figure": "magna-charge",
+          "name": "Magna Charge",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "SWAP Force"
+        },
+        {
+          "characterId": 2009,
+          "variantId": 8192,
+          "figure": "night-shift",
+          "name": "Night Shift",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "SWAP Force"
+        },
+        {
+          "characterId": 2010,
+          "variantId": 8192,
+          "figure": "stink-bomb",
+          "name": "Stink Bomb",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "SWAP Force"
+        },
+        {
+          "characterId": 2011,
+          "variantId": 8192,
+          "figure": "trap-shadow",
+          "name": "Trap Shadow",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "SWAP Force"
+        },
+        {
+          "characterId": 2012,
+          "variantId": 8192,
+          "figure": "spy-rise",
+          "name": "Spy Rise",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "SWAP Force"
+        },
+        {
+          "characterId": 2013,
+          "variantId": 8192,
+          "figure": "fire-kraken",
+          "name": "Fire Kraken",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "SWAP Force"
+        },
+        {
+          "characterId": 2014,
+          "variantId": 8192,
+          "figure": "rattle-shake",
+          "name": "Rattle Shake",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "SWAP Force"
+        },
+        {
+          "characterId": 2015,
+          "variantId": 8192,
+          "figure": "freeze-blade",
+          "name": "Freeze Blade",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "SWAP Force"
+        }
+      ],
+      "variants": [
+        {
+          "characterId": 2004,
+          "variantId": 9219,
+          "figure": "legendary-free-ranger",
+          "name": "Legendary Free Ranger",
+          "element": "Air",
+          "variant": "Legendary",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "SWAP Force"
+        },
+        {
+          "characterId": 2,
+          "variantId": 8710,
+          "figure": "lightcore-warnado",
+          "name": "LightCore Warnado",
+          "element": "Air",
+          "variant": "LightCore",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "LightCore"
+        },
+        {
+          "characterId": 3002,
+          "variantId": 9218,
+          "figure": "dark-slobber-tooth",
+          "name": "Dark Slobber Tooth",
+          "element": "Earth",
+          "variant": "Dark",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 103,
+          "variantId": 8710,
+          "figure": "lightcore-flashwing",
+          "name": "LightCore Flashwing",
+          "element": "Earth",
+          "variant": "LightCore",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "LightCore"
+        },
+        {
+          "characterId": 2001,
+          "variantId": 9218,
+          "figure": "dark-blast-zone",
+          "name": "Dark Blast Zone",
+          "element": "Fire",
+          "variant": "Dark",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "SWAP Force"
+        },
+        {
+          "characterId": 2013,
+          "variantId": 9218,
+          "figure": "jade-fire-kraken",
+          "name": "Jade Fire Kraken",
+          "element": "Fire",
+          "variant": "Jade",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "SWAP Force"
+        },
+        {
+          "characterId": 9,
+          "variantId": 11266,
+          "figure": "volcanic-eruptor",
+          "name": "Volcanic Eruptor",
+          "element": "Fire",
+          "variant": "Volcanic",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 3005,
+          "variantId": 8710,
+          "figure": "lightcore-smolderdash",
+          "name": "LightCore Smolderdash",
+          "element": "Fire",
+          "variant": "LightCore",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "LightCore"
+        },
+        {
+          "characterId": 3006,
+          "variantId": 9218,
+          "figure": "jolly-bumble-blast",
+          "name": "Jolly Bumble Blast",
+          "element": "Life",
+          "variant": "Jolly",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 3007,
+          "variantId": 9219,
+          "figure": "legendary-zoo-lou",
+          "name": "Legendary Zoo Lou",
+          "element": "Life",
+          "variant": "Legendary",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 26,
+          "variantId": 11266,
+          "figure": "dark-stealth-elf",
+          "name": "Dark Stealth Elf",
+          "element": "Life",
+          "variant": "Dark",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 3006,
+          "variantId": 8710,
+          "figure": "lightcore-bumble-blast",
+          "name": "LightCore Bumble Blast",
+          "element": "Life",
+          "variant": "LightCore",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "LightCore"
+        },
+        {
+          "characterId": 2007,
+          "variantId": 9218,
+          "figure": "enchanted-hoot-loop",
+          "name": "Enchanted Hoot Loop",
+          "element": "Magic",
+          "variant": "Enchanted",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "SWAP Force"
+        },
+        {
+          "characterId": 16,
+          "variantId": 11266,
+          "figure": "dark-spyro",
+          "name": "Dark Spyro",
+          "element": "Magic",
+          "variant": "Dark",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 3009,
+          "variantId": 9734,
+          "figure": "enchanted-lightcore-star-strike",
+          "name": "Enchanted LightCore Star Strike",
+          "element": "Magic",
+          "variant": "Enchanted LightCore",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "LightCore"
+        },
+        {
+          "characterId": 2008,
+          "variantId": 9218,
+          "figure": "nitro-magna-charge",
+          "name": "Nitro Magna Charge",
+          "element": "Tech",
+          "variant": "Nitro",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "SWAP Force"
+        },
+        {
+          "characterId": 3010,
+          "variantId": 9218,
+          "figure": "kickoff-countdown",
+          "name": "Kickoff Countdown",
+          "element": "Tech",
+          "variant": "Kickoff",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 19,
+          "variantId": 11266,
+          "figure": "springtime-trigger-happy",
+          "name": "Springtime Trigger Happy",
+          "element": "Tech",
+          "variant": "Springtime",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 3010,
+          "variantId": 8710,
+          "figure": "lightcore-countdown",
+          "name": "LightCore Countdown",
+          "element": "Tech",
+          "variant": "LightCore",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "LightCore"
+        },
+        {
+          "characterId": 2009,
+          "variantId": 9219,
+          "figure": "legendary-night-shift",
+          "name": "Legendary Night Shift",
+          "element": "Undead",
+          "variant": "Legendary",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "SWAP Force"
+        },
+        {
+          "characterId": 2014,
+          "variantId": 9218,
+          "figure": "quickdraw-rattle-shake",
+          "name": "Quickdraw Rattle Shake",
+          "element": "Undead",
+          "variant": "Quickdraw",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "SWAP Force"
+        },
+        {
+          "characterId": 3013,
+          "variantId": 9735,
+          "figure": "legendary-lightcore-grim-creeper",
+          "name": "Legendary LightCore Grim Creeper",
+          "element": "Undead",
+          "variant": "Legendary LightCore",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "LightCore"
+        },
+        {
+          "characterId": 2000,
+          "variantId": 9218,
+          "figure": "dark-wash-buckler",
+          "name": "Dark Wash Buckler",
+          "element": "Water",
+          "variant": "Dark",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "SWAP Force"
+        },
+        {
+          "characterId": 2015,
+          "variantId": 9218,
+          "figure": "nitro-freeze-blade",
+          "name": "Nitro Freeze Blade",
+          "element": "Water",
+          "variant": "Nitro",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "SWAP Force"
+        },
+        {
+          "characterId": 13,
+          "variantId": 8710,
+          "figure": "lightcore-wham-shell",
+          "name": "LightCore Wham-Shell",
+          "element": "Water",
+          "variant": "LightCore",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "LightCore"
+        }
+      ]
+    },
+    {
+      "year": 3,
+      "normalFigures": [
+        {
+          "characterId": 450,
+          "variantId": 12288,
+          "figure": "gusto",
+          "name": "Gusto",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap Master"
+        },
+        {
+          "characterId": 451,
+          "variantId": 12288,
+          "figure": "thunderbolt",
+          "name": "Thunderbolt",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap Master"
+        },
+        {
+          "characterId": 452,
+          "variantId": 12288,
+          "figure": "fling-kong",
+          "name": "Fling Kong",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 453,
+          "variantId": 12288,
+          "figure": "blades",
+          "name": "Blades",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 100,
+          "variantId": 14341,
+          "figure": "jet-vac-series-3",
+          "name": "Jet-Vac",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 506,
+          "variantId": 12288,
+          "figure": "breeze",
+          "name": "Breeze",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Mini"
+        },
+        {
+          "characterId": 508,
+          "variantId": 12288,
+          "figure": "pet-vac",
+          "name": "Pet-Vac",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Mini"
+        },
+        {
+          "characterId": 454,
+          "variantId": 12288,
+          "figure": "wallop",
+          "name": "Wallop",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap Master"
+        },
+        {
+          "characterId": 455,
+          "variantId": 12288,
+          "figure": "head-rush",
+          "name": "Head Rush",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap Master"
+        },
+        {
+          "characterId": 456,
+          "variantId": 12288,
+          "figure": "fist-bump",
+          "name": "Fist Bump",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 457,
+          "variantId": 12288,
+          "figure": "rocky-roll",
+          "name": "Rocky Roll",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 502,
+          "variantId": 12288,
+          "figure": "bop",
+          "name": "Bop",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Mini"
+        },
+        {
+          "characterId": 505,
+          "variantId": 12288,
+          "figure": "terrabite",
+          "name": "Terrabite",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Mini"
+        },
+        {
+          "characterId": 458,
+          "variantId": 12288,
+          "figure": "wildfire",
+          "name": "Wildfire",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap Master"
+        },
+        {
+          "characterId": 459,
+          "variantId": 12288,
+          "figure": "ka-boom",
+          "name": "Ka-Boom",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap Master"
+        },
+        {
+          "characterId": 460,
+          "variantId": 12288,
+          "figure": "trail-blazer",
+          "name": "Trail Blazer",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 461,
+          "variantId": 12288,
+          "figure": "torch",
+          "name": "Torch",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 3004,
+          "variantId": 13313,
+          "figure": "fryno-series-2",
+          "name": "Fryno",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 507,
+          "variantId": 12288,
+          "figure": "weeruptor",
+          "name": "Weeruptor",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Mini"
+        },
+        {
+          "characterId": 509,
+          "variantId": 12288,
+          "figure": "small-fry",
+          "name": "Small Fry",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Mini"
+        },
+        {
+          "characterId": 462,
+          "variantId": 12288,
+          "figure": "snap-shot",
+          "name": "Snap Shot",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap Master"
+        },
+        {
+          "characterId": 463,
+          "variantId": 12288,
+          "figure": "lob-star",
+          "name": "Lob-Star",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap Master"
+        },
+        {
+          "characterId": 464,
+          "variantId": 12288,
+          "figure": "flip-wreck",
+          "name": "Flip Wreck",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 465,
+          "variantId": 12288,
+          "figure": "echo",
+          "name": "Echo",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 14,
+          "variantId": 14345,
+          "figure": "gill-grunt-series-4",
+          "name": "Gill Grunt",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 511,
+          "variantId": 12288,
+          "figure": "gill-runt",
+          "name": "Gill Runt",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Mini"
+        },
+        {
+          "characterId": 541,
+          "variantId": 12288,
+          "figure": "thumpling",
+          "name": "Thumpling",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Mini"
+        },
+        {
+          "characterId": 466,
+          "variantId": 12288,
+          "figure": "blastermind",
+          "name": "Blastermind",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap Master"
+        },
+        {
+          "characterId": 467,
+          "variantId": 12288,
+          "figure": "enigma",
+          "name": "Enigma",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap Master"
+        },
+        {
+          "characterId": 468,
+          "variantId": 12288,
+          "figure": "deja-vu",
+          "name": "Déjà Vu",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 469,
+          "variantId": 12288,
+          "figure": "cobra-cadabra",
+          "name": "Cobra Cadabra",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 108,
+          "variantId": 14341,
+          "figure": "pop-fizz-series-3",
+          "name": "Pop Fizz",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 503,
+          "variantId": 12288,
+          "figure": "spry",
+          "name": "Spry",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Mini"
+        },
+        {
+          "characterId": 542,
+          "variantId": 12288,
+          "figure": "mini-jini",
+          "name": "Mini-Jini",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Mini"
+        },
+        {
+          "characterId": 470,
+          "variantId": 12288,
+          "figure": "jawbreaker",
+          "name": "Jawbreaker",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap Master"
+        },
+        {
+          "characterId": 471,
+          "variantId": 12288,
+          "figure": "gearshift",
+          "name": "Gearshift",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap Master"
+        },
+        {
+          "characterId": 472,
+          "variantId": 12288,
+          "figure": "chopper",
+          "name": "Chopper",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 473,
+          "variantId": 12288,
+          "figure": "tread-head",
+          "name": "Tread Head",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 510,
+          "variantId": 12288,
+          "figure": "drobit",
+          "name": "Drobit",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Mini"
+        },
+        {
+          "characterId": 519,
+          "variantId": 12288,
+          "figure": "trigger-snappy",
+          "name": "Trigger Snappy",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Mini"
+        },
+        {
+          "characterId": 474,
+          "variantId": 12288,
+          "figure": "bushwhack",
+          "name": "Bushwhack",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap Master"
+        },
+        {
+          "characterId": 475,
+          "variantId": 12288,
+          "figure": "tuff-luck",
+          "name": "Tuff Luck",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap Master"
+        },
+        {
+          "characterId": 476,
+          "variantId": 12288,
+          "figure": "food-fight",
+          "name": "Food Fight",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 477,
+          "variantId": 12288,
+          "figure": "high-five",
+          "name": "High Five",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 113,
+          "variantId": 14337,
+          "figure": "shroomboom-series-2",
+          "name": "Shroomboom",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 526,
+          "variantId": 12288,
+          "figure": "whisper-elf",
+          "name": "Whisper Elf",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Mini"
+        },
+        {
+          "characterId": 540,
+          "variantId": 12288,
+          "figure": "barkley",
+          "name": "Barkley",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Mini"
+        },
+        {
+          "characterId": 478,
+          "variantId": 12288,
+          "figure": "krypt-king",
+          "name": "Krypt King",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap Master"
+        },
+        {
+          "characterId": 479,
+          "variantId": 12288,
+          "figure": "short-cut",
+          "name": "Short Cut",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap Master"
+        },
+        {
+          "characterId": 480,
+          "variantId": 12288,
+          "figure": "bat-spin",
+          "name": "Bat Spin",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 481,
+          "variantId": 12288,
+          "figure": "funny-bone",
+          "name": "Funny Bone",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 504,
+          "variantId": 12288,
+          "figure": "hijinx",
+          "name": "Hijinx",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Mini"
+        },
+        {
+          "characterId": 543,
+          "variantId": 12288,
+          "figure": "eye-small",
+          "name": "Eye-Small",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Mini"
+        },
+        {
+          "characterId": 482,
+          "variantId": 12288,
+          "figure": "knight-light",
+          "name": "Knight Light",
+          "element": "Light",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap Master"
+        },
+        {
+          "characterId": 483,
+          "variantId": 12288,
+          "figure": "spotlight",
+          "name": "Spotlight",
+          "element": "Light",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 484,
+          "variantId": 12288,
+          "figure": "knight-mare",
+          "name": "Knight Mare",
+          "element": "Dark",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap Master"
+        },
+        {
+          "characterId": 485,
+          "variantId": 12288,
+          "figure": "blackout",
+          "name": "Blackout",
+          "element": "Dark",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Core Skylander"
+        }
+      ],
+      "variants": [
+        {
+          "characterId": 453,
+          "variantId": 13315,
+          "figure": "legendary-blades",
+          "name": "Legendary Blades",
+          "element": "Air",
+          "variant": "Legendary",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 508,
+          "variantId": 13314,
+          "figure": "power-punch-pet-vac",
+          "name": "Power Punch Pet-Vac",
+          "element": "Air",
+          "variant": "Power Punch",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Mini"
+        },
+        {
+          "characterId": 455,
+          "variantId": 13314,
+          "figure": "nitro-head-rush",
+          "name": "Nitro Head Rush",
+          "element": "Earth",
+          "variant": "Nitro",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap Master"
+        },
+        {
+          "characterId": 458,
+          "variantId": 13314,
+          "figure": "dark-wildfire",
+          "name": "Dark Wildfire",
+          "element": "Fire",
+          "variant": "Dark",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap Master"
+        },
+        {
+          "characterId": 507,
+          "variantId": 13314,
+          "figure": "eggsellent-weeruptor",
+          "name": "Eggsellent Weeruptor",
+          "element": "Fire",
+          "variant": "Eggsellent",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Mini"
+        },
+        {
+          "characterId": 462,
+          "variantId": 13314,
+          "figure": "dark-snap-shot",
+          "name": "Dark Snap Shot",
+          "element": "Water",
+          "variant": "Dark",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap Master"
+        },
+        {
+          "characterId": 463,
+          "variantId": 13314,
+          "figure": "winterfest-lob-star",
+          "name": "Winterfest Lob-Star",
+          "element": "Water",
+          "variant": "Winterfest",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap Master"
+        },
+        {
+          "characterId": 468,
+          "variantId": 13315,
+          "figure": "legendary-deja-vu",
+          "name": "Legendary Déjà Vu",
+          "element": "Magic",
+          "variant": "Legendary",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 469,
+          "variantId": 13314,
+          "figure": "king-cobra-cadabra",
+          "name": "King Cobra Cadabra",
+          "element": "Magic",
+          "variant": "King",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 108,
+          "variantId": 15362,
+          "figure": "love-potion-pop-fizz",
+          "name": "Love Potion Pop Fizz",
+          "element": "Magic",
+          "variant": "Love Potion",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 470,
+          "variantId": 13315,
+          "figure": "legendary-jawbreaker",
+          "name": "Legendary Jawbreaker",
+          "element": "Tech",
+          "variant": "Legendary",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap Master"
+        },
+        {
+          "characterId": 474,
+          "variantId": 13315,
+          "figure": "legendary-bushwhack",
+          "name": "Legendary Bushwhack",
+          "element": "Life",
+          "variant": "Legendary",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap Master"
+        },
+        {
+          "characterId": 476,
+          "variantId": 13314,
+          "figure": "dark-food-fight",
+          "name": "Dark Food Fight",
+          "element": "Life",
+          "variant": "Dark",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Core Skylander"
+        },
+        {
+          "characterId": 540,
+          "variantId": 13314,
+          "figure": "gnarly-barkley",
+          "name": "Gnarly Barkley",
+          "element": "Life",
+          "variant": "Gnarly",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Mini"
+        },
+        {
+          "characterId": 478,
+          "variantId": 13314,
+          "figure": "nitro-krypt-king",
+          "name": "Nitro Krypt King",
+          "element": "Undead",
+          "variant": "Nitro",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap Master"
+        }
+      ]
+    },
+    {
+      "year": 4,
+      "normalFigures": [
+        {
+          "characterId": 3406,
+          "variantId": 16640,
+          "figure": "stormblade",
+          "name": "Stormblade",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3413,
+          "variantId": 16640,
+          "figure": "hurricane-jet-vac",
+          "name": "Hurricane Jet-Vac",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3411,
+          "variantId": 16640,
+          "figure": "smash-hit",
+          "name": "Smash Hit",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3416,
+          "variantId": 16640,
+          "figure": "shark-shooter-terrafin",
+          "name": "Shark Shooter Terrafin",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3412,
+          "variantId": 16640,
+          "figure": "spitfire",
+          "name": "Spitfire",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3421,
+          "variantId": 16640,
+          "figure": "lava-lance-eruptor",
+          "name": "Lava Lance Eruptor",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3424,
+          "variantId": 16670,
+          "figure": "hammer-slam-bowser",
+          "name": "Hammer Slam Bowser",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3422,
+          "variantId": 16670,
+          "figure": "deep-dive-gill-grunt",
+          "name": "Deep Dive Gill Grunt",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3425,
+          "variantId": 16670,
+          "figure": "dive-clops",
+          "name": "Dive-Clops",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3402,
+          "variantId": 16640,
+          "figure": "splat",
+          "name": "Splat",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3420,
+          "variantId": 16640,
+          "figure": "big-bubble-pop-fizz",
+          "name": "Big Bubble Pop Fizz",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3401,
+          "variantId": 16640,
+          "figure": "high-volt",
+          "name": "High Volt",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3414,
+          "variantId": 16640,
+          "figure": "double-dare-trigger-happy",
+          "name": "Double Dare Trigger Happy",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3415,
+          "variantId": 16640,
+          "figure": "super-shot-stealth-elf",
+          "name": "Super Shot Stealth Elf",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3423,
+          "variantId": 16670,
+          "figure": "turbo-charge-donkey-kong",
+          "name": "Turbo Charge Donkey Kong",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3428,
+          "variantId": 16640,
+          "figure": "thrillipede",
+          "name": "Thrillipede",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3400,
+          "variantId": 16640,
+          "figure": "fiesta",
+          "name": "Fiesta",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3417,
+          "variantId": 16640,
+          "figure": "bone-bash-roller-brawl",
+          "name": "Bone Bash Roller Brawl",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3426,
+          "variantId": 16640,
+          "figure": "astroblast",
+          "name": "Astroblast",
+          "element": "Light",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3427,
+          "variantId": 16640,
+          "figure": "nightfall",
+          "name": "Nightfall",
+          "element": "Dark",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        }
+      ],
+      "variants": [
+        {
+          "characterId": 3413,
+          "variantId": 17667,
+          "name": "Legendary Hurricane Jet-Vac",
+          "element": "Air",
+          "variant": "Legendary"
+        },
+        {
+          "characterId": 3411,
+          "variantId": 17666,
+          "name": "Steel Plated Smash Hit",
+          "element": "Earth",
+          "variant": "Steel Plated"
+        },
+        {
+          "characterId": 3412,
+          "variantId": 17666,
+          "name": "Dark Spitfire",
+          "element": "Fire",
+          "variant": "Dark"
+        },
+        {
+          "characterId": 3424,
+          "variantId": 17696,
+          "name": "Dark Hammer Slam Bowser",
+          "element": "Fire",
+          "variant": "Dark"
+        },
+        {
+          "characterId": 3425,
+          "variantId": 17696,
+          "name": "Missile-Tow Dive-Clops",
+          "element": "Water",
+          "variant": "Missile-Tow"
+        },
+        {
+          "characterId": 3402,
+          "variantId": 17666,
+          "name": "Power Blue Splat",
+          "element": "Magic",
+          "variant": "Power Blue"
+        },
+        {
+          "characterId": 3420,
+          "variantId": 17666,
+          "name": "Birthday Bash Big Bubble Pop Fizz",
+          "element": "Magic",
+          "variant": "Birthday Bash"
+        },
+        {
+          "characterId": 3414,
+          "variantId": 17666,
+          "name": "Power Blue Double Dare Trigger Happy",
+          "element": "Tech",
+          "variant": "Power Blue"
+        },
+        {
+          "characterId": 3415,
+          "variantId": 17666,
+          "name": "Dark Super Shot Stealth Elf",
+          "element": "Life",
+          "variant": "Dark"
+        },
+        {
+          "characterId": 3423,
+          "variantId": 17696,
+          "name": "Dark Turbo Charge Donkey Kong",
+          "element": "Life",
+          "variant": "Dark"
+        },
+        {
+          "characterId": 3428,
+          "variantId": 17666,
+          "name": "Eggcited Thrillipede",
+          "element": "Life",
+          "variant": "Eggcited"
+        },
+        {
+          "characterId": 3400,
+          "variantId": 17666,
+          "name": "Frightful Fiesta",
+          "element": "Undead",
+          "variant": "Frightful"
+        },
+        {
+          "characterId": 3417,
+          "variantId": 17667,
+          "name": "Legendary Bone Bash Roller Brawl",
+          "element": "Undead",
+          "variant": "Legendary"
+        },
+        {
+          "characterId": 3426,
+          "variantId": 17667,
+          "name": "Legendary Astroblast",
+          "element": "Light",
+          "variant": "Legendary"
+        }
+      ]
+    },
+    {
+      "year": 5,
+      "normalFigures": [
+        {
+          "characterId": 607,
+          "variantId": 20480,
+          "figure": "air-strike",
+          "name": "Air Strike",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 628,
+          "variantId": 20480,
+          "figure": "wild-storm",
+          "name": "Wild Storm",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 622,
+          "variantId": 20480,
+          "figure": "bad-juju",
+          "name": "Bad Juju",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 602,
+          "variantId": 20480,
+          "figure": "tri-tip",
+          "name": "Tri-Tip",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 606,
+          "variantId": 20480,
+          "figure": "barbella",
+          "name": "Barbella",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 613,
+          "variantId": 20480,
+          "figure": "golden-queen",
+          "name": "Golden Queen",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 608,
+          "variantId": 20480,
+          "figure": "ember",
+          "name": "Ember",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 620,
+          "variantId": 20480,
+          "figure": "flare-wolf",
+          "name": "Flare Wolf",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 612,
+          "variantId": 20480,
+          "figure": "tae-kwon-crow",
+          "name": "Tae Kwon Crow",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 601,
+          "variantId": 20480,
+          "figure": "king-pen",
+          "name": "King Pen",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 629,
+          "variantId": 20480,
+          "figure": "tidepool",
+          "name": "Tidepool",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 623,
+          "variantId": 20480,
+          "figure": "grave-clobber",
+          "name": "Grave Clobber",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 616,
+          "variantId": 20480,
+          "figure": "mysticat",
+          "name": "Mysticat",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 618,
+          "variantId": 20480,
+          "figure": "buckshot",
+          "name": "Buckshot",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 615,
+          "variantId": 20480,
+          "figure": "pain-yatta",
+          "name": "Pain-Yatta",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 625,
+          "variantId": 20480,
+          "figure": "ro-bow",
+          "name": "Ro-Bow",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 626,
+          "variantId": 20480,
+          "figure": "chain-reaction",
+          "name": "Chain Reaction",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 631,
+          "variantId": 20480,
+          "figure": "dr-neo-cortex",
+          "name": "Dr. Neo Cortex",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 610,
+          "variantId": 20480,
+          "figure": "dr-krankcase",
+          "name": "Dr. Krankcase",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 604,
+          "variantId": 20480,
+          "figure": "boom-bloom",
+          "name": "Boom Bloom",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 609,
+          "variantId": 20480,
+          "figure": "ambush",
+          "name": "Ambush",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 630,
+          "variantId": 20480,
+          "figure": "crash-bandicoot",
+          "name": "Crash Bandicoot",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 621,
+          "variantId": 20480,
+          "figure": "chompy-mage",
+          "name": "Chompy Mage",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 603,
+          "variantId": 20480,
+          "figure": "chopscotch",
+          "name": "Chopscotch",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 605,
+          "variantId": 20480,
+          "figure": "pit-boss",
+          "name": "Pit Boss",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 614,
+          "variantId": 20480,
+          "figure": "wolfgang",
+          "name": "Wolfgang",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 619,
+          "variantId": 20480,
+          "figure": "aurora",
+          "name": "Aurora",
+          "element": "Light",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 624,
+          "variantId": 20480,
+          "figure": "blaster-tron",
+          "name": "Blaster-Tron",
+          "element": "Light",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 617,
+          "variantId": 20480,
+          "figure": "starcast",
+          "name": "Starcast",
+          "element": "Dark",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 611,
+          "variantId": 20480,
+          "figure": "hood-sickle",
+          "name": "Hood Sickle",
+          "element": "Dark",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 627,
+          "variantId": 20480,
+          "figure": "kaos",
+          "name": "Kaos",
+          "element": "No Element",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        }
+      ],
+      "variants": [
+        {
+          "characterId": 607,
+          "variantId": 21506,
+          "figure": "egg-bomber-air-strike",
+          "name": "Egg Bomber Air Strike",
+          "element": "Air",
+          "variant": "Egg Bomber",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 622,
+          "variantId": 21506,
+          "figure": "mystical-bad-juju",
+          "name": "Mystical Bad Juju",
+          "element": "Air",
+          "variant": "Mystical",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 602,
+          "variantId": 21507,
+          "figure": "legendary-tri-tip",
+          "name": "Legendary Tri-Tip",
+          "element": "Earth",
+          "variant": "Legendary",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 613,
+          "variantId": 21506,
+          "figure": "dark-golden-queen",
+          "name": "Dark Golden Queen",
+          "element": "Earth",
+          "variant": "Dark",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 620,
+          "variantId": 21506,
+          "figure": "hard-boiled-flare-wolf",
+          "name": "Hard-Boiled Flare Wolf",
+          "element": "Fire",
+          "variant": "Hard-Boiled",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 612,
+          "variantId": 21506,
+          "figure": "mystical-tae-kwon-crow",
+          "name": "Mystical Tae Kwon Crow",
+          "element": "Fire",
+          "variant": "Mystical",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 601,
+          "variantId": 21506,
+          "figure": "dark-king-pen",
+          "name": "Dark King Pen",
+          "element": "Water",
+          "variant": "Dark",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 618,
+          "variantId": 21506,
+          "figure": "heartbreaker-buckshot",
+          "name": "Heartbreaker Buckshot",
+          "element": "Magic",
+          "variant": "Heartbreaker",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 621,
+          "variantId": 21506,
+          "figure": "jingle-bell-chompy-mage",
+          "name": "Jingle Bell Chompy Mage",
+          "element": "Life",
+          "variant": "Jingle Bell",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 603,
+          "variantId": 21506,
+          "figure": "candy-coated-chopscotch",
+          "name": "Candy-Coated Chopscotch",
+          "element": "Undead",
+          "variant": "Candy-Coated",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 605,
+          "variantId": 21507,
+          "figure": "legendary-pit-boss",
+          "name": "Legendary Pit Boss",
+          "element": "Undead",
+          "variant": "Legendary",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 614,
+          "variantId": 21506,
+          "figure": "dark-wolfgang",
+          "name": "Dark Wolfgang",
+          "element": "Undead",
+          "variant": "Dark",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 619,
+          "variantId": 21506,
+          "figure": "solar-flare-aurora",
+          "name": "Solar Flare Aurora",
+          "element": "Light",
+          "variant": "Solar Flare",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        },
+        {
+          "characterId": 611,
+          "variantId": 21506,
+          "figure": "steel-plated-hood-sickle",
+          "name": "Steel Plated Hood Sickle",
+          "element": "Dark",
+          "variant": "Steel Plated",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "Sensei"
+        }
+      ]
+    }
+  ]
+}

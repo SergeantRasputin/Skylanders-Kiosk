@@ -94,6 +94,7 @@ namespace Com.Skylanders.Kiosk
                 {
                     bool alreadyExists = targetGame.NormalFigures.Any(skylander =>
                     skylander.CharacterId == readSkylander.CharacterId);
+                    Console.WriteLine(alreadyExists);
                     if (alreadyExists == false)
                     {
                         targetGame.NormalFigures.Add(readSkylander);

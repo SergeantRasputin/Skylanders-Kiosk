@@ -7,8 +7,9 @@
         mc:Ignorable="d"
         Title="statDisplay" Height="450" Width="800">
     <Grid>
-        <Image Height="100" Width="100" Margin="60,49,640,285"/>
+        <Image x:Name="PortraitImage" Margin="74,37,558,249"/>
         <TextBox x:Name="Stats" TextWrapping="Wrap" Text="TextBox" Margin="340,0,10,0"/>
+        <Image x:Name="FigureImage" Margin="74,225,558,61"/>
 
     </Grid>
 </Window>

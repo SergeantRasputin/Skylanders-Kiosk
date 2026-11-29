@@ -67,7 +67,6 @@ namespace Com.Skylanders.Kiosk
             internal int GetPlatform()
             {
                 byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0x9, 0x25));
-                Debug.WriteLine(decryptedBlock[0x3]);
                 return (decryptedBlock[0x3]);
             }
             internal int GetHatId()
@@ -154,22 +153,18 @@ namespace Com.Skylanders.Kiosk
 
                 if (decryptedBlock8[0x9] == 255 && decryptedBlock24[0x9] == 0)
                 {
-                    Debug.WriteLine("24");
                     return 0x24;
                 }
                 if (decryptedBlock8[0x9] == 0 && decryptedBlock24[0x9] == 255)
                 {
-                    Debug.WriteLine("8");
                     return 0x8;
                 }
                 if (decryptedBlock8[0x9] > decryptedBlock24[0x9])
                 {
-                    Debug.WriteLine("8");
                     return 0x8;
                 }
                 else
                 {
-                    Debug.WriteLine("24");
                     return 0x24;
                 }
             }
