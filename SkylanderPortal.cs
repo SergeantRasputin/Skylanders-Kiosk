@@ -412,10 +412,10 @@ namespace Com.Skylanders.Kiosk
                     {
                         //reading a figure
                         SkylanderOnPortal skylander = new SkylanderOnPortal();
-                        //the wall (what blocks need to be read)
+                        //the wall(what blocks need to be read)
                         for (int j = 0; j < dataBlocks.Length; j++)
                         {
-                            ReadSkylander(i, j, skylander.dataBlocks[j]);
+                            ReadSkylander(i, dataBlocks[j], skylander.dataBlocks[dataBlocks[j]]);
                             Thread.Sleep(50);
                         }
                         //ReadSkylander(i, 0, skylander.dataBlocks[0]);
