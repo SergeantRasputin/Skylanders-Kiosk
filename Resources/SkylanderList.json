@@ -2481,6 +2481,556 @@
           "variant": "Normal",
           "gameOfOrigin": "Trap Team",
           "gimmick": "Core Skylander"
+        },
+	{
+          "characterId": 210,
+          "variantId": 12290,
+          "figure": "magic-log-holder",
+          "name": "Biter's Bane",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 210,
+          "variantId": 12296,
+          "figure": "magic-skull",
+          "name": "Sorcerous Skull",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 210,
+          "variantId": 12299,
+          "figure": "magic-axe",
+          "name": "Axe of Illusion",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 210,
+          "variantId": 12302,
+          "figure": "magic-hourglass",
+          "name": "Arcane Hourglass",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 210,
+          "variantId": 12306,
+          "figure": "magic-totem",
+          "name": "Spell Slapper",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 210,
+          "variantId": 12309,
+          "figure": "magic-rocket",
+          "name": "Rune Rocket",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 211,
+          "variantId": 12289,
+          "figure": "water-tiki",
+          "name": "Tidal Tiki",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 211,
+          "variantId": 12290,
+          "figure": "water-log-holder",
+          "name": "Wet Walter",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 211,
+          "variantId": 12294,
+          "figure": "water-jughead",
+          "name": "Flood Flask",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 211,
+          "variantId": 12295,
+          "figure": "water-angel",
+          "name": "Soaking Staff",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 211,
+          "variantId": 12299,
+          "figure": "water-axe",
+          "name": "Aqua Axe",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 211,
+          "variantId": 12310,
+          "figure": "water-flying-helmet",
+          "name": "Frost Helm",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 212,
+          "variantId": 12291,
+          "figure": "air-toucan",
+          "name": "Breezy Bird",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 212,
+          "variantId": 12294,
+          "figure": "air-jughead",
+          "name": "Drafty Decanter",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 212,
+          "variantId": 12302,
+          "figure": "air-hourglass",
+          "name": "Tempest Timer",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 212,
+          "variantId": 12304,
+          "figure": "air-snake",
+          "name": "Cloudy Cobra",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 212,
+          "variantId": 12305,
+          "figure": "air-screamer",
+          "name": "Storm Warning",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 212,
+          "variantId": 12312,
+          "figure": "air-sword",
+          "name": "Cyclone Sabre",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 213,
+          "variantId": 12292,
+          "figure": "undead-orb",
+          "name": "Spirit Sphere",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 213,
+          "variantId": 12296,
+          "figure": "undead-skull",
+          "name": "Spectral Skull",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 213,
+          "variantId": 12299,
+          "figure": "undead-axe",
+          "name": "Haunted Hatchet",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 213,
+          "variantId": 12300,
+          "figure": "undead-hand",
+          "name": "Grim Gripper",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 213,
+          "variantId": 12304,
+          "figure": "undead-snake",
+          "name": "Spooky Snake",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 213,
+          "variantId": 12311,
+          "figure": "undead-captains-hat",
+          "name": "Dream Piercer",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 214,
+          "variantId": 12289,
+          "figure": "tech-tiki",
+          "name": "Tech Totem",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 214,
+          "variantId": 12295,
+          "figure": "tech-angel",
+          "name": "Automatic Angel",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 214,
+          "variantId": 12297,
+          "figure": "tech-scepter",
+          "name": "Factory Flower",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 214,
+          "variantId": 12300,
+          "figure": "tech-hand",
+          "name": "Grabbing Gadget",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 214,
+          "variantId": 12310,
+          "figure": "tech-flying-helmet",
+          "name": "Makers Mana",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 214,
+          "variantId": 12314,
+          "figure": "tech-handstand",
+          "name": "Topsy Techy",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 215,
+          "variantId": 12293,
+          "figure": "fire-torch",
+          "name": "Eternal Flame",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 215,
+          "variantId": 12297,
+          "figure": "fire-scepter",
+          "name": "Fire Flower",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 215,
+          "variantId": 12305,
+          "figure": "fire-screamer",
+          "name": "Scorching Stopper",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 215,
+          "variantId": 12306,
+          "figure": "fire-totem",
+          "name": "Searing Spinner",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 215,
+          "variantId": 12311,
+          "figure": "fire-captains-hat",
+          "name": "Spark Spear",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 215,
+          "variantId": 12315,
+          "figure": "fire-yawn",
+          "name": "Blazing Belch",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 216,
+          "variantId": 12291,
+          "figure": "earth-toucan",
+          "name": "Rock Hawk",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 216,
+          "variantId": 12292,
+          "figure": "earth-orb",
+          "name": "Banded Boulder",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 216,
+          "variantId": 12298,
+          "figure": "earth-hammer",
+          "name": "Slag Hammer",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 216,
+          "variantId": 12302,
+          "figure": "earth-hourglass",
+          "name": "Dust of Time",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 216,
+          "variantId": 12306,
+          "figure": "earth-totem",
+          "name": "Spinning Sandstorm",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 216,
+          "variantId": 12314,
+          "figure": "earth-handstand",
+          "name": "Rubble Trouble",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 217,
+          "variantId": 12291,
+          "figure": "life-toucan",
+          "name": "Oak Eagle",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 217,
+          "variantId": 12293,
+          "figure": "life-torch",
+          "name": "Emerald Energy",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 217,
+          "variantId": 12298,
+          "figure": "life-hammer",
+          "name": "Weed Whacker",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 217,
+          "variantId": 12304,
+          "figure": "life-snake",
+          "name": "Seed Serpent",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 217,
+          "variantId": 12312,
+          "figure": "life-sword",
+          "name": "Jade Blade",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 217,
+          "variantId": 12315,
+          "figure": "life-yawn",
+          "name": "Shrub Shrieker",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 218,
+          "variantId": 12308,
+          "figure": "dark-spider",
+          "name": "Shadow Spider",
+          "element": "Dark",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 218,
+          "variantId": 12312,
+          "figure": "dark-sword",
+          "name": "Dark Dagger",
+          "element": "Dark",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 218,
+          "variantId": 12314,
+          "figure": "dark-handstand",
+          "name": "Ghastly Grimace",
+          "element": "Dark",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 219,
+          "variantId": 12303,
+          "figure": "light-hawk",
+          "name": "Heavenly Hawk",
+          "element": "Light",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 219,
+          "variantId": 12309,
+          "figure": "light-rocket",
+          "name": "Shining Ship",
+          "element": "Light",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 219,
+          "variantId": 12315,
+          "figure": "light-yawn",
+          "name": "Beam Scream",
+          "element": "Light",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
+        },
+        {
+          "characterId": 220,
+          "variantId": 12318,
+          "figure": "kaos-trap",
+          "name": "The Kaos Trap",
+          "element": "Kaos",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Trap"
         }
       ],
       "variants": [

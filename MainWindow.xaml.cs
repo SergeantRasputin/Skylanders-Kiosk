@@ -498,5 +498,13 @@ namespace Com.Skylanders.Kiosk
             statDisplay statScreen = new statDisplay(mySkylanderPortal);
             statScreen.Show();
         }
+
+        private void Button_Click_1(object sender, RoutedEventArgs e)
+        {
+            foreach (var skylander in mySkylanderPortal.skylandersOnPortal)
+            {
+                skylander.GetVillain(0x9, 0x25);
+            }
+        }
     }
 }

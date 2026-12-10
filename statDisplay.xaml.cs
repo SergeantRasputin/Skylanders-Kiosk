@@ -40,10 +40,10 @@ namespace Com.Skylanders.Kiosk
             foreach (var skylander in mySkylanderPortal.skylandersOnPortal)
             {
                 Stats.Text = "";
-                Stats.Text = "Name: " + SkylandersDatabase.GetFigureName(skylander.characterId, skylander.variantId) + Environment.NewLine +
+                Stats.Text = "Name: " + SkylandersDatabase.GetName(skylander.characterId, skylander.variantId) + Environment.NewLine +
                              "Nickname: " + skylander.GetNickname() + Environment.NewLine +
                              "Gold: " + skylander.GetMoney() + Environment.NewLine +
-                             "Experience: " + skylander.GetExperience()+ Environment.NewLine +
+                             "Experience: " + skylander.GetExperience() + Environment.NewLine +
                              "Time on the portal: " + skylander.GetCumulativeTime() + Environment.NewLine +
                              "Last place on the portal: " + skylander.GetLastUsedDate() + Environment.NewLine +
                              "PLatform used on: " + skylander.GetPlatform() + Environment.NewLine +
@@ -53,7 +53,10 @@ namespace Com.Skylanders.Kiosk
                              "Variant ID: " + skylander.variantId + Environment.NewLine +
                              "Hat ID: " + skylander.GetHatId() + Environment.NewLine +
                              "Deco ID: " + skylander.GetDecoId() + Environment.NewLine +
-                             "Area Sequence: " + skylander.DetermineAreaInUse() + Environment.NewLine;
+                             "Area Sequence: " + skylander.DetermineAreaInUse() + Environment.NewLine +
+                             "Figure name: " + SkylandersDatabase.GetFigureName(skylander.characterId, skylander.variantId) + Environment.NewLine;
+
+                Challenges.Text = string.Join(Environment.NewLine, skylander.GetCompletedChallenges());
 
                 Debug.WriteLine(SkylandersDatabase.GetFigureName(skylander.characterId, skylander.variantId));
                 string figureName = SkylandersDatabase.GetFigureName(skylander.characterId, skylander.variantId);
@@ -86,9 +89,5 @@ namespace Com.Skylanders.Kiosk
                 DisplayStats(mySkylanderPortal);
             }
         }
-
-
-
-
     }
 }

@@ -1,12 +1,13 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Reflection.Metadata.Ecma335;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.Json;
 using System.Threading;
 using System.Windows.Documents;
-using System.Text.Json;
-using System.Reflection.Metadata.Ecma335;
 
 namespace Com.Skylanders.Kiosk
 {
@@ -23,6 +24,66 @@ namespace Com.Skylanders.Kiosk
         int lastReadSkylandersRequest = 0;
 
         long lastMonitor = 0;
+
+        static string[] heroicChallenges = [
+            "Chompy Chomp-Down",
+            "This Bomb's for You",
+            "Jump For It!",
+            "Where Art Thou, Paintings",
+            "Lair of the Giant Spiders",
+            "Fight, Teleport, Fight Some More!",
+            "The Three Teleporters",
+            "Stop, Sheep Thieves!",
+            "Mining for Charms",
+            "Dungeoness Creeps",
+            "Mining is the Key",
+            "Mission Achomplished",
+            "Pod Gauntlet",
+            "Time's A-Wastin'",
+            "Save the Purple Chompies!",
+            "Spawner Cave",
+            "Arachnid Antechamber",
+            "Hobson's Choice",
+            "Isle of the Automatons",
+            "You Break It, You Buy It!",
+            "Minefield Mishap",
+            "Lobs O' Fun",
+            "Spell Punked!",
+            "Charm Hunt",
+            "Flip the Script",
+            "You've Stolen My Hearts!",
+            "Bombs to the Walls",
+            "Operation: Sheep Freedom",
+            "Jailbreak!",
+            "Environmentally Unfriendly",
+            "Chemical Cleanup",
+            "Break the Cats",
+
+            "Flame Pirates on Ice",
+            "Skylands Salute",
+            "S.A.B.R.I.N.A.",
+            "The Sky is Falling",
+            "Nort's Winter Classic",
+            "Break the Fakes!",
+            "Baking with Batterson",
+            "Blobber's Folly",
+            "empty",
+            "empty",
+            "empty",
+            "empty",
+            "empty",
+            "empty",
+            "Delivery Day",
+            "Give a Hoot",
+            "Zombie Dance Party",
+            "Shepherd's Pie",
+            "Watermelon's Eleven",
+            "A Real Goat Getter",
+            "Wooly Bullies",
+            "The Great Pancake Slalom",
+            "Shoot First, Shoot Later",
+            "The King's Breech"
+        ];
 
         internal bool PortalConnected { get { return portalConnected; } }
 
@@ -145,6 +206,67 @@ namespace Com.Skylanders.Kiosk
                 int year = (decryptedBlock[0x5] << 8 | decryptedBlock[0x4]);
                 return ("Last Reset: " + hour + ":" + minute + " - " + day + "/" + month + "/" + year);
             }
+
+            internal string[] GetCompletedChallenges()
+            {
+                List<string> completedChallenges = [];
+                byte[] decryptedBlockSSA = DecryptBlock(DetermineBlockToRead(0xD, 0x29));
+                byte[] decryptedBlockSG = DecryptBlock(DetermineBlockToRead(0x12, 0x2E));
+                byte[] challenges = [decryptedBlockSSA[0x6], decryptedBlockSSA[0x7], decryptedBlockSSA[0x8], decryptedBlockSSA[0x9], decryptedBlockSG[0x4], decryptedBlockSG[0x5], decryptedBlockSG[0x6]];
+                BitArray bits = new BitArray(challenges);
+                for (int i = 0; i < bits.Length; i++)
+                {
+                    if (bits[i] == true)
+                    {
+                        completedChallenges.Add(heroicChallenges[i]);
+                    }
+
+                }
+                return completedChallenges.ToArray();
+            }
+
+            internal int GetTrinketID()
+            {
+                byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0x11, 0x2D));
+                return decryptedBlock[0x0];
+            }
+
+
+
+            //Traps
+
+            internal int GetIsVillainVariant()
+            {
+                byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0x8, 0x24));
+                return decryptedBlock[0x0];
+            }
+
+            internal int GetNumberCaptured()
+            {
+                byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0x8, 0x24));
+                return decryptedBlock[0x1];
+            }
+
+            internal string[] GetVillain(byte block1, byte block2)
+            {
+                byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(block1, block2));
+                byte[] nameBlock1 = DecryptBlock(DetermineBlockToRead((byte)(block1 + 0x1), (byte)(block2 + 0x1)));
+                byte[] nameBlock2 = DecryptBlock(DetermineBlockToRead((byte)(block1 + 0x3), (byte)(block2 + 0x3)));
+                int villainID = decryptedBlock[0x0];
+                int isEvolved = decryptedBlock[0x1];
+                int hatID = decryptedBlock[0x2];
+                int trinketID = decryptedBlock[0x3];
+
+                byte[] fullNameBytes = [
+                ..decryptedBlock[0x4..0x10],
+                ..nameBlock1,
+                ..nameBlock2[0x0..0x4]
+                ];
+                string nickname = System.Text.Encoding.Unicode.GetString(fullNameBytes).TrimEnd('\0');
+                return new string[] { nickname, villainID.ToString(), isEvolved.ToString(), hatID.ToString(), trinketID.ToString() };
+            }
+
+
 
             internal byte DetermineAreaInUse()
             {

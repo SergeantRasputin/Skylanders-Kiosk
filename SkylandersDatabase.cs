@@ -63,4 +63,27 @@ public class SkylandersDatabase
 
         return "No figure with this character and variant ID were found";
     }
+    public static string GetName(int characterId, int variantId)
+    {
+        foreach (GameEntry game in skylanderData.Games)
+        {
+            foreach (SkylanderFigure figure in game.NormalFigures)
+            {
+                if (figure.CharacterId == characterId && figure.VariantId == variantId)
+                {
+                    return figure.Name;
+                }
+            }
+
+            foreach (SkylanderFigure figure in game.Variants)
+            {
+                if (figure.CharacterId == characterId && figure.VariantId == variantId)
+                {
+                    return figure.Name;
+                }
+            }
+        }
+
+        return "No figure with this character and variant ID were found";
+    }
 }
