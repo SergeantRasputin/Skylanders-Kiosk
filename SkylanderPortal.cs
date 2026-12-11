@@ -8,6 +8,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Windows.Documents;
+using System.Windows.Media.Animation;
 
 namespace Com.Skylanders.Kiosk
 {
@@ -85,6 +86,19 @@ namespace Com.Skylanders.Kiosk
             "The King's Breech"
         ];
 
+        static string[] allVehicleFlags = [
+            "Shield level 1",
+            "Shield level 2",
+            "Shield level 3",
+            "Shield level 4",
+            "Shield level 5",
+            "Weapon level 1",
+            "Weapon level 2",
+            "Weapon level 3",
+            "Weapon level 4",
+            "Weapon level 5"
+        ];
+
         internal bool PortalConnected { get { return portalConnected; } }
 
         private static long NowMillis()
@@ -120,12 +134,12 @@ namespace Com.Skylanders.Kiosk
                 int Total2013 = (decryptedBlock20122013[0xB] << 24) | (decryptedBlock20122013[0xA] << 16) | (decryptedBlock20122013[0x9] << 8) | decryptedBlock20122013[0x8];
                 return total2011 + total2012 + Total2013;
             }
-            internal int GetCumulativeTime()
+            internal int GetCumulativeTime() //For vehicles and normal figures
             {
                 byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0x8, 0x24));
                 return (((decryptedBlock[0x8] << 8) | decryptedBlock[0x7] << 8) | decryptedBlock[0x6] << 8 | decryptedBlock[0x5]);
             }
-            internal int GetPlatform()
+            internal int GetPlatform() //needs updating so it uses the other platform fields but then should be able to be used for vehicles
             {
                 byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0x9, 0x25));
                 return (decryptedBlock[0x3]);
@@ -167,7 +181,7 @@ namespace Com.Skylanders.Kiosk
                 string nickname = System.Text.Encoding.Unicode.GetString(decryptedBlockHalf1);
                 return nickname.TrimEnd('\0');
             }
-            internal string GetLastUsedDate()
+            internal string GetLastUsedDate() //can be used for vehicles and normal figures
             {
                 byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0xD, 0x29));
                 
@@ -183,7 +197,7 @@ namespace Com.Skylanders.Kiosk
                 byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0xD, 0x29));
                 return (decryptedBlock[0xB] << 8 | decryptedBlock[0xA]);
             }
-            internal string GetLastBuildDate()
+            internal string GetLastBuildDate() //can be used for vehicles and normal figures
             {
                 byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0xD, 0x29));
                 int year = 2000 + (decryptedBlock[0xC]);
@@ -191,12 +205,12 @@ namespace Com.Skylanders.Kiosk
                 int day = (decryptedBlock[0xE]);
                 return ("Last Build Date: " + day + "/" + month + "/" + year);
             }
-            internal int GetTimesOwnerChanged()
+            internal int GetTimesOwnerChanged() //can be used for vehicles and normal figures
             {
                 byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0xD, 0x29));
                 return decryptedBlock[0xF];
             }
-            internal string GetLastResetDate()
+            internal string GetLastResetDate() //can be used for vehicles and normal figures
             {
                 byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0xE, 0x2A));
                 int minute = (decryptedBlock[0x0]);
@@ -247,7 +261,7 @@ namespace Com.Skylanders.Kiosk
                 return decryptedBlock[0x1];
             }
 
-            internal string[] GetVillain(byte block1, byte block2)
+            internal ArrayList GetVillain(byte block1, byte block2)
             {
                 byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(block1, block2));
                 byte[] nameBlock1 = DecryptBlock(DetermineBlockToRead((byte)(block1 + 0x1), (byte)(block2 + 0x1)));
@@ -263,9 +277,44 @@ namespace Com.Skylanders.Kiosk
                 ..nameBlock2[0x0..0x4]
                 ];
                 string nickname = System.Text.Encoding.Unicode.GetString(fullNameBytes).TrimEnd('\0');
-                return new string[] { nickname, villainID.ToString(), isEvolved.ToString(), hatID.ToString(), trinketID.ToString() };
+                return new ArrayList() { nickname, villainID, isEvolved, hatID, trinketID };
             }
 
+
+            //Vehicle
+
+            internal ArrayList GetVehicle()
+            {
+                byte[] SSCRBlock = DecryptBlock(DetermineBlockToRead(0x8, 0x24));
+                byte[] vehicleModsBlock = DecryptBlock(DetermineBlockToRead(0x9, 0x25));
+                byte[] modFlagsBlock = DecryptBlock(DetermineBlockToRead(0xC, 0x28));
+                byte[] gearbitsBlock = DecryptBlock(DetermineBlockToRead(0x11, 0x2D));
+
+                int SSCRXP = (SSCRBlock[0x3] << 24) | (SSCRBlock[0x2] <<16) | (SSCRBlock[0x1] <<8) | (SSCRBlock[0x0]);
+                int vehicleDecoration = vehicleModsBlock[0x8];
+                int vehicleTopper = vehicleModsBlock[0x9];
+                int vehicleNeon = vehicleModsBlock[0xA];
+                int vehicleShout = vehicleModsBlock[0xB];
+                int gearbits = (gearbitsBlock[0x9] << 8) | (gearbitsBlock[0x8]);
+                return new ArrayList() { SSCRXP, vehicleDecoration, vehicleTopper, vehicleNeon, vehicleShout, gearbits };
+            }
+
+            internal String[] GetVehicleFlags()
+            {
+                List<string> purchasedUpgrades = [];
+                byte[] vehicleModsBlock = DecryptBlock(DetermineBlockToRead(0x9, 0x25));
+                byte[] vehicleFlags = [vehicleModsBlock[0x0], vehicleModsBlock[0x1]];
+                BitArray bits = new BitArray(vehicleFlags);
+                for (int i = 0; i < bits.Length; i++)
+                {
+                    if (bits[i] == true)
+                    {
+                        purchasedUpgrades.Add(allVehicleFlags[i]);
+                    }
+
+                }
+                return purchasedUpgrades.ToArray();
+            }
 
 
             internal byte DetermineAreaInUse()

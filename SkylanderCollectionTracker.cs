@@ -45,6 +45,42 @@ namespace Com.Skylanders.Kiosk
 
             [JsonPropertyName("LastUsedDate")]
             public string LastUsedDate { get; set; }
+
+            [JsonPropertyName("completedHeroics")]
+            public string[] completedHeroics { get; set; }
+
+            [JsonPropertyName("isEvolved")]
+            public int isEvolved { get; set; }
+
+            [JsonPropertyName("villainId")]
+            public int villainId { get; set; }
+
+            [JsonPropertyName("trinketId")]
+            public int trinketId { get; set; }
+
+            [JsonPropertyName("SSCRXP")]
+            public int SSCRXP { get; set; }
+
+            [JsonPropertyName("vehicle flags")]
+            public string[] vehicleFlags { get; set; }
+
+            [JsonPropertyName("vehicle decoration")]
+            public int vehicleDecoration { get; set; }
+
+            [JsonPropertyName("vehicle Topper")]
+            public int vehicleTopper { get; set; }
+
+            [JsonPropertyName("vehicle Neon")]
+            public int vehicleNeon { get; set; }
+
+            [JsonPropertyName("vehicle Shout")]
+            public int vehicleShout { get; set; }
+
+            [JsonPropertyName("mod Flags")]
+            public int modFlags { get; set; }
+
+            [JsonPropertyName("gearbits")]
+            public int gearbits { get; set; }
         }
         public class GameEntry
         {
@@ -56,6 +92,15 @@ namespace Com.Skylanders.Kiosk
 
             [JsonPropertyName("variants")]
             public List<SkylanderData> Variants { get; set; } = new();
+
+            [JsonPropertyName("traps")]
+            public List<SkylanderData> Traps { get; set; } = new();
+
+            [JsonPropertyName("vehicles")]
+            public List<SkylanderData> Vehicles { get; set; } = new();
+
+            [JsonPropertyName("CYOS")]
+            public List<SkylanderData> CYOS { get; set; } = new();
         }
         public class SkylandersCollectionRoot
         {
@@ -65,8 +110,11 @@ namespace Com.Skylanders.Kiosk
 
 
 
-        public static async Task SaveFigureData( int targetYear, int decoId, SkylanderData readSkylander)
+        public static async Task SaveFigureData( int targetYear, int decoId, SkylanderData readSkylander, int gimmick)
         {
+            int trapHash = String.GetHashCode("Trap");
+            int vehicleHash = String.GetHashCode("Vehicle");
+            int CYOSHash = String.GetHashCode("CYOS");
             var options = new JsonSerializerOptions { WriteIndented = true };
             SkylandersCollectionRoot root;
             using (FileStream filestream = new FileStream(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "OwnedSkylanders.json"), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None))
@@ -80,7 +128,7 @@ namespace Com.Skylanders.Kiosk
                     root = new SkylandersCollectionRoot();
                 }
                 var targetGame = root.Games.FirstOrDefault(g => g.Year == targetYear);
-                if (decoId != 0 && decoId != 1 && decoId != 9 && decoId != 10 && decoId != 11)
+                if (decoId != 0 && decoId != 1 && decoId != 9 && decoId != 10 && decoId != 11 && gimmick != trapHash && gimmick != vehicleHash && gimmick != CYOSHash)
                 {
                     bool alreadyExists = targetGame.Variants.Any(skylander =>
                     skylander.CharacterId == readSkylander.CharacterId &&
@@ -88,6 +136,33 @@ namespace Com.Skylanders.Kiosk
                     if (alreadyExists == false)
                     {
                         targetGame.Variants.Add(readSkylander);
+                    }
+                }
+                else if (gimmick == trapHash)
+                {
+                    bool alreadyExists = targetGame.Traps.Any(skylander =>
+                    skylander.CharacterId == readSkylander.CharacterId);
+                    if (alreadyExists == false)
+                    {
+                        targetGame.Traps.Add(readSkylander);
+                    }
+                }
+                else if (gimmick == vehicleHash)
+                {
+                    bool alreadyExists = targetGame.Vehicles.Any(skylander =>
+                    skylander.CharacterId == readSkylander.CharacterId);
+                    if (alreadyExists == false)
+                    {
+                        targetGame.Vehicles.Add(readSkylander);
+                    }
+                }
+                else if (gimmick == CYOSHash)
+                {
+                    bool alreadyExists = targetGame.CYOS.Any(skylander =>
+                    skylander.CharacterId == readSkylander.CharacterId);
+                    if (alreadyExists == false)
+                    {
+                        targetGame.CYOS.Add(readSkylander);
                     }
                 }
                 else

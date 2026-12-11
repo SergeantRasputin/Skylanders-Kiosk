@@ -6,11 +6,11 @@
         xmlns:local="clr-namespace:Com.Skylanders.Kiosk"
         mc:Ignorable="d"
         Title="statDisplay" Height="730" Width="1402">
-    <Grid>
+    <Grid RenderTransformOrigin="0.425,0.62">
         <Image x:Name="PortraitImage" Margin="74,37,993,403"/>
-        <TextBox x:Name="Stats" TextWrapping="Wrap" Text="TextBox" Margin="622,0,305,336"/>
         <Image x:Name="FigureImage" Margin="72,353,1006,59"/>
-        <TextBox x:Name="Challenges" HorizontalAlignment="Left" Margin="622,448,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="475" Height="215"/>
+        <TextBlock x:Name="Stats" HorizontalAlignment="Left" Margin="503,46,0,0" TextWrapping="Wrap" Text="TextBlock" VerticalAlignment="Top" Height="256" Width="578"/>
+        <TextBlock x:Name="Challenges" HorizontalAlignment="Left" Margin="503,387,0,0" TextWrapping="Wrap" Text="TextBlock" VerticalAlignment="Top" Height="200" Width="578"/>
 
     </Grid>
 </Window>

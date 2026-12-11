@@ -26,6 +26,10 @@ namespace Com.Skylanders.Kiosk
 
         string configFile = "KioskConfig.ini";
 
+        int trapHash = String.GetHashCode("Trap");
+        int vehicleHash = String.GetHashCode("Vehicle");
+        int CYOSHash = String.GetHashCode("CYOS");
+
         long lastTime = NowMillis();
         SkylanderPortal mySkylanderPortal;
         SkylanderPortal.SkylanderOnPortal currentSkylanderPlayingMedia = null;
@@ -281,8 +285,25 @@ namespace Com.Skylanders.Kiosk
 
             foreach (var skylander in mySkylanderPortal.skylandersOnPortal)
             {
-                var newEntry = new SkylanderCollectionTracker.SkylanderData { CharacterId = skylander.characterId, VariantId = skylander.variantId, Xp = skylander.GetExperience(), Gold = skylander.GetMoney(), HatId = skylander.GetHatId(), decoId = skylander.GetDecoId(), cumulativeTime = skylander.GetCumulativeTime(), areaSequence = skylander.DetermineAreaInUse(), platform = skylander.GetPlatform(), nickname = skylander.GetNickname(), LastUsedDate = skylander.GetLastUsedDate() };
-                await SkylanderCollectionTracker.SaveFigureData(skylander.GetYearCode(), skylander.GetDecoId(), newEntry);
+                if(String.GetHashCode(SkylandersDatabase.GetGimmick(skylander.characterId, skylander.variantId)) == trapHash)
+                {
+                    var newEntry = new SkylanderCollectionTracker.SkylanderData { CharacterId = skylander.characterId, VariantId = skylander.variantId, nickname = (string)skylander.GetVillain(0x9, 0x25)[0], HatId = (int)(skylander.GetVillain(0x9, 0x25)[3]), trinketId = (int)(skylander.GetVillain(0x9, 0x25)[4]), villainId = (int)(skylander.GetVillain(0x9, 0x25)[1]), isEvolved = (int)(skylander.GetVillain(0x9, 0x25)[2]), decoId = skylander.GetDecoId() };
+                    await SkylanderCollectionTracker.SaveFigureData(skylander.GetYearCode(), skylander.GetDecoId(), newEntry, String.GetHashCode(SkylandersDatabase.GetGimmick(skylander.characterId, skylander.variantId)));
+                }
+                else if (String.GetHashCode(SkylandersDatabase.GetGimmick(skylander.characterId, skylander.variantId)) == vehicleHash)
+                {
+                    var newEntry = new SkylanderCollectionTracker.SkylanderData { CharacterId = skylander.characterId, VariantId = skylander.variantId, vehicleFlags = skylander.GetVehicleFlags(), SSCRXP = (int)skylander.GetVehicle()[0], vehicleDecoration = (int)skylander.GetVehicle()[1], vehicleTopper = (int)skylander.GetVehicle()[2], vehicleNeon = (int)skylander.GetVehicle()[3], vehicleShout = (int)skylander.GetVehicle()[4], gearbits = (int)skylander.GetVehicle()[5] };
+                    await SkylanderCollectionTracker.SaveFigureData(skylander.GetYearCode(), skylander.GetDecoId(), newEntry, String.GetHashCode(SkylandersDatabase.GetGimmick(skylander.characterId, skylander.variantId)));
+                }
+                else if (String.GetHashCode(SkylandersDatabase.GetGimmick(skylander.characterId, skylander.variantId)) == CYOSHash)
+                {
+                    //saves CYOS Data
+                }
+                else
+                {
+                    var newEntry = new SkylanderCollectionTracker.SkylanderData { CharacterId = skylander.characterId, VariantId = skylander.variantId, Xp = skylander.GetExperience(), Gold = skylander.GetMoney(), HatId = skylander.GetHatId(), decoId = skylander.GetDecoId(), cumulativeTime = skylander.GetCumulativeTime(), areaSequence = skylander.DetermineAreaInUse(), platform = skylander.GetPlatform(), nickname = skylander.GetNickname(), LastUsedDate = skylander.GetLastUsedDate(), completedHeroics = skylander.GetCompletedChallenges() };
+                    await SkylanderCollectionTracker.SaveFigureData(skylander.GetYearCode(), skylander.GetDecoId(), newEntry, 0);
+                }
             }
 
             if (!mySkylanderPortal.UpdateStatus())

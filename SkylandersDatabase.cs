@@ -42,6 +42,10 @@ public class SkylandersDatabase
 
     public static string GetFigureName(int characterId, int variantId)
     {
+        if (characterId >= 1000 && characterId <= 1015)
+        {
+            characterId += 1000;
+        }
         foreach (GameEntry game in skylanderData.Games)
         {
             foreach (SkylanderFigure figure in game.NormalFigures)
@@ -65,6 +69,10 @@ public class SkylandersDatabase
     }
     public static string GetName(int characterId, int variantId)
     {
+        if(characterId >= 1000 && characterId <= 1015)
+        {
+            characterId += 1000;
+        }
         foreach (GameEntry game in skylanderData.Games)
         {
             foreach (SkylanderFigure figure in game.NormalFigures)
@@ -80,6 +88,30 @@ public class SkylandersDatabase
                 if (figure.CharacterId == characterId && figure.VariantId == variantId)
                 {
                     return figure.Name;
+                }
+            }
+        }
+
+        return "No figure with this character and variant ID were found";
+    }
+
+    public static string GetGimmick(int characterId, int variantId)
+    {
+        foreach (GameEntry game in skylanderData.Games)
+        {
+            foreach (SkylanderFigure figure in game.NormalFigures)
+            {
+                if (figure.CharacterId == characterId && figure.VariantId == variantId)
+                {
+                    return figure.Gimmick;
+                }
+            }
+
+            foreach (SkylanderFigure figure in game.Variants)
+            {
+                if (figure.CharacterId == characterId && figure.VariantId == variantId)
+                {
+                    return figure.Gimmick;
                 }
             }
         }

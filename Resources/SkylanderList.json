@@ -1496,7 +1496,7 @@
           "gimmick": "Core Skylander"
         },
         {
-          "characterId": 2000,
+          "characterId": 2015,
           "variantId": 8192,
           "figure": "wash-buckler",
           "name": "Wash Buckler",
@@ -1506,7 +1506,7 @@
           "gimmick": "SWAP Force"
         },
         {
-          "characterId": 2001,
+          "characterId": 2004,
           "variantId": 8192,
           "figure": "blast-zone",
           "name": "Blast Zone",
@@ -1536,7 +1536,7 @@
           "gimmick": "SWAP Force"
         },
         {
-          "characterId": 2004,
+          "characterId": 2001,
           "variantId": 8192,
           "figure": "free-ranger",
           "name": "Free Ranger",
@@ -1546,7 +1546,7 @@
           "gimmick": "SWAP Force"
         },
         {
-          "characterId": 2005,
+          "characterId": 2000,
           "variantId": 8192,
           "figure": "boom-jet",
           "name": "Boom Jet",
@@ -1556,7 +1556,7 @@
           "gimmick": "SWAP Force"
         },
         {
-          "characterId": 2006,
+          "characterId": 2007,
           "variantId": 8192,
           "figure": "grilla-drilla",
           "name": "Grilla Drilla",
@@ -1566,7 +1566,7 @@
           "gimmick": "SWAP Force"
         },
         {
-          "characterId": 2007,
+          "characterId": 2008,
           "variantId": 8192,
           "figure": "hoot-loop",
           "name": "Hoot Loop",
@@ -1576,7 +1576,7 @@
           "gimmick": "SWAP Force"
         },
         {
-          "characterId": 2008,
+          "characterId": 2010,
           "variantId": 8192,
           "figure": "magna-charge",
           "name": "Magna Charge",
@@ -1586,7 +1586,7 @@
           "gimmick": "SWAP Force"
         },
         {
-          "characterId": 2009,
+          "characterId": 2012,
           "variantId": 8192,
           "figure": "night-shift",
           "name": "Night Shift",
@@ -1596,7 +1596,7 @@
           "gimmick": "SWAP Force"
         },
         {
-          "characterId": 2010,
+          "characterId": 2006,
           "variantId": 8192,
           "figure": "stink-bomb",
           "name": "Stink Bomb",
@@ -1606,7 +1606,7 @@
           "gimmick": "SWAP Force"
         },
         {
-          "characterId": 2011,
+          "characterId": 2009,
           "variantId": 8192,
           "figure": "trap-shadow",
           "name": "Trap Shadow",
@@ -1616,7 +1616,7 @@
           "gimmick": "SWAP Force"
         },
         {
-          "characterId": 2012,
+          "characterId": 2011,
           "variantId": 8192,
           "figure": "spy-rise",
           "name": "Spy Rise",
@@ -1626,7 +1626,7 @@
           "gimmick": "SWAP Force"
         },
         {
-          "characterId": 2013,
+          "characterId": 2005,
           "variantId": 8192,
           "figure": "fire-kraken",
           "name": "Fire Kraken",
@@ -1636,7 +1636,7 @@
           "gimmick": "SWAP Force"
         },
         {
-          "characterId": 2014,
+          "characterId": 2013,
           "variantId": 8192,
           "figure": "rattle-shake",
           "name": "Rattle Shake",
@@ -1646,7 +1646,7 @@
           "gimmick": "SWAP Force"
         },
         {
-          "characterId": 2015,
+          "characterId": 2014,
           "variantId": 8192,
           "figure": "freeze-blade",
           "name": "Freeze Blade",
@@ -1658,7 +1658,7 @@
       ],
       "variants": [
         {
-          "characterId": 2004,
+          "characterId": 2001,
           "variantId": 9219,
           "figure": "legendary-free-ranger",
           "name": "Legendary Free Ranger",
@@ -1698,7 +1698,7 @@
           "gimmick": "LightCore"
         },
         {
-          "characterId": 2001,
+          "characterId": 2004,
           "variantId": 9218,
           "figure": "dark-blast-zone",
           "name": "Dark Blast Zone",
@@ -1778,7 +1778,7 @@
           "gimmick": "LightCore"
         },
         {
-          "characterId": 2007,
+          "characterId": 2008,
           "variantId": 9218,
           "figure": "enchanted-hoot-loop",
           "name": "Enchanted Hoot Loop",
@@ -1808,7 +1808,7 @@
           "gimmick": "LightCore"
         },
         {
-          "characterId": 2008,
+          "characterId": 2010,
           "variantId": 9218,
           "figure": "nitro-magna-charge",
           "name": "Nitro Magna Charge",
@@ -1848,7 +1848,7 @@
           "gimmick": "LightCore"
         },
         {
-          "characterId": 2009,
+          "characterId": 2012,
           "variantId": 9219,
           "figure": "legendary-night-shift",
           "name": "Legendary Night Shift",
@@ -1858,7 +1858,7 @@
           "gimmick": "SWAP Force"
         },
         {
-          "characterId": 2014,
+          "characterId": 2013,
           "variantId": 9218,
           "figure": "quickdraw-rattle-shake",
           "name": "Quickdraw Rattle Shake",
@@ -1878,7 +1878,7 @@
           "gimmick": "LightCore"
         },
         {
-          "characterId": 2000,
+          "characterId": 2015,
           "variantId": 9218,
           "figure": "dark-wash-buckler",
           "name": "Dark Wash Buckler",
@@ -1888,7 +1888,7 @@
           "gimmick": "SWAP Force"
         },
         {
-          "characterId": 2015,
+          "characterId": 2014,
           "variantId": 9218,
           "figure": "nitro-freeze-blade",
           "name": "Nitro Freeze Blade",
@@ -3388,7 +3388,208 @@
           "variant": "Normal",
           "gameOfOrigin": "SuperChargers",
           "gimmick": "SuperCharger"
+        },
+	      {
+          "characterId": 3220,
+          "variantId": 16384,
+          "figure": "jet-stream",
+          "name": "Jet Stream",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3221,
+          "variantId": 16384,
+          "figure": "tomb-buggy",
+          "name": "Tomb Buggy",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3222,
+          "variantId": 16384,
+          "figure": "reef-ripper",
+          "name": "Reef Ripper",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3223,
+          "variantId": 16384,
+          "figure": "burn-cycle",
+          "name": "Burn-Cycle",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3224,
+          "variantId": 16384,
+          "figure": "hot-streak",
+          "name": "Hot Streak",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3225,
+          "variantId": 16384,
+          "figure": "shark-tank",
+          "name": "Shark Tank",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3226,
+          "variantId": 16384,
+          "figure": "thump-truck",
+          "name": "Thump Truck",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3227,
+          "variantId": 16384,
+          "figure": "crypt-crusher",
+          "name": "Crypt Crusher",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3228,
+          "variantId": 16384,
+          "figure": "stealth-stinger",
+          "name": "Stealth Stinger",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3231,
+          "variantId": 16384,
+          "figure": "dive-bomber",
+          "name": "Dive Bomber",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3232,
+          "variantId": 16384,
+          "figure": "sky-slicer",
+          "name": "Sky Slicer",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3233,
+          "variantId": 16384,
+          "figure": "clown-cruiser",
+          "name": "Clown Cruiser",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3234,
+          "variantId": 16384,
+          "figure": "gold-rusher",
+          "name": "Gold Rusher",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3235,
+          "variantId": 16384,
+          "figure": "shield-striker",
+          "name": "Shield Striker",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3236,
+          "variantId": 16384,
+          "figure": "sun-runner",
+          "name": "Sun Runner",
+          "element": "Light",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3237,
+          "variantId": 16384,
+          "figure": "sea-shadow",
+          "name": "Sea Shadow",
+          "element": "Dark",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3238,
+          "variantId": 16384,
+          "figure": "splatter-splasher",
+          "name": "Splatter Splasher",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3239,
+          "variantId": 16384,
+          "figure": "soda-skimmer",
+          "name": "Soda Skimmer",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3240,
+          "variantId": 16384,
+          "figure": "barrel-blaster",
+          "name": "Barrel Blaster",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3241,
+          "variantId": 16384,
+          "figure": "buzz-wing",
+          "name": "Buzz Wing",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
         }
+
       ],
       "variants": [
         {
@@ -3488,6 +3689,156 @@
           "name": "Legendary Astroblast",
           "element": "Light",
           "variant": "Legendary"
+        },
+      {
+          "characterId": 3221,
+          "variantId": 16414,
+          "figure": "bronze-tomb-buggy",
+          "name": "Bronze Tomb Buggy",
+          "element": "Undead",
+          "variant": "Chase",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3223,
+          "variantId": 16414,
+          "figure": "patina-burn-cycle",
+          "name": "Patina Burn-Cycle",
+          "element": "Fire",
+          "variant": "Chase",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3224,
+          "variantId": 17410,
+          "figure": "dark-hot-streak",
+          "name": "Dark Hot Streak",
+          "element": "Fire",
+          "variant": "In-Game",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3224,
+          "variantId": 16388,
+          "figure": "event-exclusive-hot-streak",
+          "name": "Event Exclusive Hot Streak",
+          "element": "Fire",
+          "variant": "In-Game",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3224,
+          "variantId": 17438,
+          "figure": "golden-hot-streak",
+          "name": "Golden Hot Streak",
+          "element": "Fire",
+          "variant": "In-Game",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3228,
+          "variantId": 17410,
+          "figure": "nitro-stealth-stinger",
+          "name": "Nitro Stealth Stinger",
+          "element": "Life",
+          "variant": "In-Game",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3231,
+          "variantId": 17410,
+          "figure": "spring-ahead-dive-bomber",
+          "name": "Spring Ahead Dive Bomber",
+          "element": "Water",
+          "variant": "In-Game",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3233,
+          "variantId": 17410,
+          "figure": "dark-clown-cruiser",
+          "name": "Dark Clown Cruiser",
+          "element": "Air",
+          "variant": "In-Game",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3234,
+          "variantId": 17410,
+          "figure": "power-blue-gold-rusher",
+          "name": "Power Blue Gold Rusher",
+          "element": "Tech",
+          "variant": "In-Game",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3235,
+          "variantId": 16414,
+          "figure": "patina-shield-striker",
+          "name": "Patina Shield Striker",
+          "element": "Tech",
+          "variant": "Chase",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3236,
+          "variantId": 17311,
+          "figure": "legendary-sun-runner",
+          "name": "Legendary Sun Runner",
+          "element": "Light",
+          "variant": "In-Game",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3237,
+          "variantId": 17410,
+          "figure": "dark-sea-shadow",
+          "name": "Dark Sea Shadow",
+          "element": "Dark",
+          "variant": "In-Game",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3238,
+          "variantId": 17410,
+          "figure": "power-blue-splatter-splasher",
+          "name": "Power Blue Splatter Splasher",
+          "element": "Magic",
+          "variant": "In-Game",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3239,
+          "variantId": 17410,
+          "figure": "nitro-soda-skimmer",
+          "name": "Nitro Soda Skimmer",
+          "element": "Magic",
+          "variant": "In-Game",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3240,
+          "variantId": 17410,
+          "figure": "dark-barrel-blaster",
+          "name": "Dark Barrel Blaster",
+          "element": "Tech",
+          "variant": "In-Game",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
         }
       ]
     },
