@@ -287,21 +287,137 @@ namespace Com.Skylanders.Kiosk
             {
                 if(String.GetHashCode(SkylandersDatabase.GetGimmick(skylander.characterId, skylander.variantId)) == trapHash)
                 {
-                    var newEntry = new SkylanderCollectionTracker.SkylanderData { CharacterId = skylander.characterId, VariantId = skylander.variantId, nickname = (string)skylander.GetVillain(0x9, 0x25)[0], HatId = (int)(skylander.GetVillain(0x9, 0x25)[3]), trinketId = (int)(skylander.GetVillain(0x9, 0x25)[4]), villainId = (int)(skylander.GetVillain(0x9, 0x25)[1]), isEvolved = (int)(skylander.GetVillain(0x9, 0x25)[2]), decoId = skylander.GetDecoId() };
-                    await SkylanderCollectionTracker.SaveFigureData(skylander.GetYearCode(), skylander.GetDecoId(), newEntry, String.GetHashCode(SkylandersDatabase.GetGimmick(skylander.characterId, skylander.variantId)));
+                    var newEntry = new SkylanderCollectionTracker.Trap { CharacterId = skylander.characterId,
+                        VariantId = skylander.variantId,
+                        nickname = (string)skylander.GetVillain(0x9, 0x25)[0],
+                        HatId = (int)(skylander.GetVillain(0x9, 0x25)[3]),
+                        trinketId = (int)(skylander.GetVillain(0x9, 0x25)[4]),
+                        villainId = (int)(skylander.GetVillain(0x9, 0x25)[1]),
+                        isEvolved = (int)(skylander.GetVillain(0x9, 0x25)[2]),
+                        decoId = skylander.GetDecoId() };
+
+                    await SkylanderCollectionTracker.SaveFigureData(skylander.GetYearCode(),
+                        skylander.GetDecoId(),
+                        newEntry,
+                        String.GetHashCode(SkylandersDatabase.GetGimmick(skylander.characterId, skylander.variantId)));
                 }
                 else if (String.GetHashCode(SkylandersDatabase.GetGimmick(skylander.characterId, skylander.variantId)) == vehicleHash)
                 {
-                    var newEntry = new SkylanderCollectionTracker.SkylanderData { CharacterId = skylander.characterId, VariantId = skylander.variantId, vehicleFlags = skylander.GetVehicleFlags(), SSCRXP = (int)skylander.GetVehicle()[0], vehicleDecoration = (int)skylander.GetVehicle()[1], vehicleTopper = (int)skylander.GetVehicle()[2], vehicleNeon = (int)skylander.GetVehicle()[3], vehicleShout = (int)skylander.GetVehicle()[4], gearbits = (int)skylander.GetVehicle()[5] };
+                    var newEntry = new SkylanderCollectionTracker.Vehicle { CharacterId = skylander.characterId,
+                        VariantId = skylander.variantId,
+                        vehicleFlags = skylander.GetVehicleFlags(),
+                        SSCRXP = (int)skylander.GetVehicle()[0], vehicleDecoration = (int)skylander.GetVehicle()[1],
+                        vehicleTopper = (int)skylander.GetVehicle()[2], vehicleNeon = (int)skylander.GetVehicle()[3],
+                        vehicleShout = (int)skylander.GetVehicle()[4], gearbits = (int)skylander.GetVehicle()[5] };
+
                     await SkylanderCollectionTracker.SaveFigureData(skylander.GetYearCode(), skylander.GetDecoId(), newEntry, String.GetHashCode(SkylandersDatabase.GetGimmick(skylander.characterId, skylander.variantId)));
                 }
                 else if (String.GetHashCode(SkylandersDatabase.GetGimmick(skylander.characterId, skylander.variantId)) == CYOSHash)
                 {
-                    //saves CYOS Data
+                    int[] CYOSData = skylander.GetCYOSData();
+                    var newEntry = new SkylanderCollectionTracker.CYOS
+                    {
+                        CharacterId = skylander.characterId,
+                        VariantId = skylander.variantId,
+                        Gold = skylander.GetMoney(),
+                        cumulativeTime = skylander.GetCumulativeTime(),
+                        platform = skylander.GetPlatform(),
+                        element = skylander.GetCYOSElement(),
+                        nickname = skylander.GetCYOSName(),
+                        LastUsedDate = skylander.GetLastUsedDate(),
+                        numberOFTimesOWnerChanged = skylander.GetTimesOwnerChanged(),
+                        LastResetDate = skylander.GetLastResetDate(),
+                        primaryWeapon = CYOSData[0],
+                        secondaryWeapon = CYOSData[1],
+                        backpack = CYOSData[2],
+                        headgear = CYOSData[3],
+                        legGuards = CYOSData[4],
+                        armGuards = CYOSData[5],
+                        shoulderGuards = CYOSData[6],
+                        ears = CYOSData[7],
+                        lowerBodyScale = CYOSData[8],
+                        upperBodyScale = CYOSData[9],
+                        height = CYOSData[10],
+                        muscleScale = CYOSData[11],
+                        headScale = CYOSData[12],
+                        tailWidth = CYOSData[13],
+                        head = CYOSData[14],
+                        torso = CYOSData[15],
+                        arms = CYOSData[16],
+                        legs = CYOSData[17],
+                        tail = CYOSData[18],
+                        headColour1 = CYOSData[19],
+                        headColour2 = CYOSData[20],
+                        headColour3 = CYOSData[21],
+                        headColour4 = CYOSData[22],
+                        headColour5 = CYOSData[23],
+                        earColourUnused = CYOSData[24],
+                        armColour1 = CYOSData[25],
+                        armColour2 = CYOSData[26],
+                        armColour3 = CYOSData[27],
+                        armColour4 = CYOSData[28],
+                        armColour5 = CYOSData[29],
+                        torsoColour1 = CYOSData[30],
+                        torsoColour2 = CYOSData[31],
+                        torsoColour3 = CYOSData[32],
+                        torsoColour4 = CYOSData[33],
+                        torsoColour5 = CYOSData[34],
+                        legColour1 = CYOSData[35],
+                        legColour2 = CYOSData[36],
+                        legColour3 = CYOSData[37],
+                        legColour4 = CYOSData[38],
+                        legColour5 = CYOSData[39],
+                        eyeColour1 = CYOSData[40],
+                        eyeColour2 = CYOSData[41],
+                        tailColour1 = CYOSData[42],
+                        tailColour2 = CYOSData[43],
+                        earColour1 = CYOSData[44],
+                        earColour2 = CYOSData[45],
+                        earColour3 = CYOSData[46],
+                        headgearColour1 = CYOSData[47],
+                        headgearColour2 = CYOSData[48],
+                        headgearColour3 = CYOSData[49],
+                        armGuardsColour1 = CYOSData[50],
+                        armGuardsColour2 = CYOSData[51],
+                        armGuardsColour3 = CYOSData[52],
+                        shoulderGuardsColour1 = CYOSData[53],
+                        shoulderGuardsColour2 = CYOSData[54],
+                        shoulderGuardsColour3 = CYOSData[55],
+                        backpackColour1 = CYOSData[56],
+                        backpackColour2 = CYOSData[57],
+                        backpackColour3 = CYOSData[58],
+                        legGuardsColour1 = CYOSData[59],
+                        legGuardsColour2 = CYOSData[60],
+                        legGuardsColour3 = CYOSData[61],
+                        secondPowerFlags = CYOSData[62],
+                        tertiaryPowerFlags = CYOSData[63],
+                        battleClass = CYOSData[64],
+                        aura = CYOSData[65],
+                        soundEffects = CYOSData[66],
+                        eyes = CYOSData[67],
+                        catchphrase1 = CYOSData[68],
+                        catchphrase2 = CYOSData[69],
+                        music = CYOSData[70],
+                        voice = CYOSData[71],
+                        primaryPowerFlags = CYOSData[72]
+                    };
+                    await SkylanderCollectionTracker.SaveFigureData(skylander.GetYearCode(), skylander.GetDecoId(), newEntry, String.GetHashCode(SkylandersDatabase.GetGimmick(skylander.characterId, skylander.variantId)));
                 }
                 else
                 {
-                    var newEntry = new SkylanderCollectionTracker.SkylanderData { CharacterId = skylander.characterId, VariantId = skylander.variantId, Xp = skylander.GetExperience(), Gold = skylander.GetMoney(), HatId = skylander.GetHatId(), decoId = skylander.GetDecoId(), cumulativeTime = skylander.GetCumulativeTime(), areaSequence = skylander.DetermineAreaInUse(), platform = skylander.GetPlatform(), nickname = skylander.GetNickname(), LastUsedDate = skylander.GetLastUsedDate(), completedHeroics = skylander.GetCompletedChallenges() };
+                    var newEntry = new SkylanderCollectionTracker.SkylanderData { CharacterId = skylander.characterId,
+                        VariantId = skylander.variantId,
+                        Xp = skylander.GetExperience(),
+                        Gold = skylander.GetMoney(),
+                        HatId = skylander.GetHatId(),
+                        decoId = skylander.GetDecoId(),
+                        cumulativeTime = skylander.GetCumulativeTime(),
+                        areaSequence = skylander.DetermineAreaInUse(),
+                        platform = skylander.GetPlatform(),
+                        nickname = skylander.GetNickname(),
+                        LastUsedDate = skylander.GetLastUsedDate(),
+                        completedHeroics = skylander.GetCompletedChallenges() };
+
                     await SkylanderCollectionTracker.SaveFigureData(skylander.GetYearCode(), skylander.GetDecoId(), newEntry, 0);
                 }
             }
@@ -524,7 +640,7 @@ namespace Com.Skylanders.Kiosk
         {
             foreach (var skylander in mySkylanderPortal.skylandersOnPortal)
             {
-                skylander.GetVillain(0x9, 0x25);
+                skylander.GetCYOSData();
             }
         }
     }

@@ -1,4 +1,5 @@
 using System;
+using System.Buffers.Binary;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -8,6 +9,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Windows.Documents;
+using System.Windows.Input;
 using System.Windows.Media.Animation;
 
 namespace Com.Skylanders.Kiosk
@@ -120,7 +122,7 @@ namespace Com.Skylanders.Kiosk
             internal int GetIsSuperCharger() { return ((variantId >> 0xb) & 0x1); }
             internal int GetDecoId() { return variantId & 0xFF; }
 
-            internal int GetMoney()
+            internal int GetMoney() //can be used for CYOS and normal figures
             {
                 byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0x8, 0x24));
                 return (decryptedBlock[0x4] << 8) | decryptedBlock[0x3];
@@ -134,12 +136,12 @@ namespace Com.Skylanders.Kiosk
                 int Total2013 = (decryptedBlock20122013[0xB] << 24) | (decryptedBlock20122013[0xA] << 16) | (decryptedBlock20122013[0x9] << 8) | decryptedBlock20122013[0x8];
                 return total2011 + total2012 + Total2013;
             }
-            internal int GetCumulativeTime() //For vehicles and normal figures
+            internal int GetCumulativeTime() //For vehicles and normal figures and CYOS
             {
                 byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0x8, 0x24));
                 return (((decryptedBlock[0x8] << 8) | decryptedBlock[0x7] << 8) | decryptedBlock[0x6] << 8 | decryptedBlock[0x5]);
             }
-            internal int GetPlatform() //needs updating so it uses the other platform fields but then should be able to be used for vehicles
+            internal int GetPlatform() //needs updating so it uses the other platform fields but then should be able to be used for vehicles and CYOS
             {
                 byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0x9, 0x25));
                 return (decryptedBlock[0x3]);
@@ -181,7 +183,7 @@ namespace Com.Skylanders.Kiosk
                 string nickname = System.Text.Encoding.Unicode.GetString(decryptedBlockHalf1);
                 return nickname.TrimEnd('\0');
             }
-            internal string GetLastUsedDate() //can be used for vehicles and normal figures
+            internal string GetLastUsedDate() //can be used for vehicles and normal figures and CYOS
             {
                 byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0xD, 0x29));
                 
@@ -205,12 +207,12 @@ namespace Com.Skylanders.Kiosk
                 int day = (decryptedBlock[0xE]);
                 return ("Last Build Date: " + day + "/" + month + "/" + year);
             }
-            internal int GetTimesOwnerChanged() //can be used for vehicles and normal figures
+            internal int GetTimesOwnerChanged() //can be used for vehicles and normal figures and CYOS
             {
                 byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0xD, 0x29));
                 return decryptedBlock[0xF];
             }
-            internal string GetLastResetDate() //can be used for vehicles and normal figures
+            internal string GetLastResetDate() //can be used for vehicles and normal figures and CYOS
             {
                 byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0xE, 0x2A));
                 int minute = (decryptedBlock[0x0]);
@@ -315,6 +317,161 @@ namespace Com.Skylanders.Kiosk
                 }
                 return purchasedUpgrades.ToArray();
             }
+
+
+            //CYOS
+
+            internal String GetCYOSName()
+            {
+                byte[] decryptedBlockHalf1 = DecryptBlock(DetermineBlockToRead(0xA, 0x26));
+                byte[] decryptedBlockHalf2 = DecryptBlock(DetermineBlockToRead(0xC, 0x28));
+                byte[] fullNameBytes = [
+                ..decryptedBlockHalf1,
+                ..decryptedBlockHalf2,
+                ];
+                return System.Text.Encoding.UTF8.GetString(fullNameBytes).TrimEnd('\0');
+            }
+
+            internal int GetCYOSElement()
+            {
+                byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0x9, 0x25));
+                int element = decryptedBlock[0x9];
+                
+                return decryptedBlock[0x9];
+            }
+
+            internal int[] GetCYOSData()
+            {
+                byte[] decryptedBlockData1 = DecryptBlock(DetermineBlockToRead(0x11, 0x2D));
+                byte[] decryptedBlockData2 = DecryptBlock(DetermineBlockToRead(0x12, 0x2E));
+                byte[] decryptedBlockData3 = DecryptBlock(DetermineBlockToRead(0x14, 0x30));
+                byte[] decryptedBlockData4 = DecryptBlock(DetermineBlockToRead(0x15, 0x31));
+                byte[] decryptedBlockData5 = DecryptBlock(DetermineBlockToRead(0x16, 0x32));
+                byte[] decryptedBlockData6 = DecryptBlock(DetermineBlockToRead(0x18, 0x34));
+
+                byte[] cyosStream = [
+                .. decryptedBlockData1[0xC..],
+                .. decryptedBlockData2,
+                .. decryptedBlockData3,
+                .. decryptedBlockData4,
+                .. decryptedBlockData5,
+                decryptedBlockData6[0x0],
+                0, 0, 0];
+
+                int shift = 0;
+
+                ushort ReadNextBits(int bitCount = 10)
+                {
+                    int byteIdx = shift / 8;
+                    int bitShift = shift % 8;
+                    shift += bitCount;
+
+                    uint window = BinaryPrimitives.ReadUInt32LittleEndian(cyosStream.AsSpan(byteIdx, 4));
+                    uint mask = (1u << bitCount) - 1;
+                    return (ushort)((window >> bitShift) & mask);
+                }
+                int primaryWeapon = ReadNextBits();
+                int secondaryWeapon = ReadNextBits();
+                int backpack = ReadNextBits();
+                int headgear = ReadNextBits();
+                int legGuards = ReadNextBits();
+                int armGuards = ReadNextBits();
+                int shoulderGuards = ReadNextBits();
+                int ears = ReadNextBits();
+                int lowerBodyScale = ReadNextBits(4);
+                int upperBodyScale = ReadNextBits(4);
+                int height = ReadNextBits(4);
+                int muscleScale = ReadNextBits(4);
+                int headScale = ReadNextBits(4);
+                int tailWidth = ReadNextBits(4);
+                int head = ReadNextBits();
+                int torso = ReadNextBits();
+                int arms = ReadNextBits();
+                int legs = ReadNextBits();
+                int tail = ReadNextBits(7);
+                int headColour1 = ReadNextBits(7);
+                int headColour2 = ReadNextBits(7);
+                int headColour3 = ReadNextBits(7);
+                int headColour4 = ReadNextBits(7);
+                int headColour5 = ReadNextBits(7);
+                int earColourUnused = ReadNextBits(7);
+                int armColour1 = ReadNextBits(7);
+                int armColour2 = ReadNextBits(7);
+                int armColour3 = ReadNextBits(7);
+                int armColour4 = ReadNextBits(7);
+                int armColour5 = ReadNextBits(7);
+                int torsoColour1 = ReadNextBits(7);
+                int torsoColour2 = ReadNextBits(7);
+                int torsoColour3 = ReadNextBits(7);
+                int torsoColour4 = ReadNextBits(7);
+                int torsoColour5 = ReadNextBits(7);
+                int legColour1 = ReadNextBits(7);
+                int legColour2 = ReadNextBits(7);
+                int legColour3 = ReadNextBits(7);
+                int legColour4 = ReadNextBits(7);
+                int legColour5 = ReadNextBits(7);
+                int eyeColour1 = ReadNextBits(7);
+                int eyeColour2 = ReadNextBits(7);
+                int tailColour1 = ReadNextBits(7);
+                int tailColour2 = ReadNextBits(7);
+                int earColour1 = ReadNextBits(7);
+                int earColour2 = ReadNextBits(7);
+                int earColour3 = ReadNextBits(7);
+                int headgearColour1 = ReadNextBits(7);
+                int headgearColour2 = ReadNextBits(7);
+                int headgearColour3 = ReadNextBits(7);
+                int armGuardsColour1 = ReadNextBits(7);
+                int armGuardsColour2 = ReadNextBits(7);
+                int armGuardsColour3 = ReadNextBits(7);
+                int shoulderGuardsColour1 = ReadNextBits(7);
+                int shoulderGuardsColour2 = ReadNextBits(7);
+                int shoulderGuardsColour3 = ReadNextBits(7);
+                int backpackColour1 = ReadNextBits(7);
+                int backpackColour2 = ReadNextBits(7);
+                int backpackColour3 = ReadNextBits(7);
+                int legGuardsColour1 = ReadNextBits(7);
+                int legGuardsColour2 = ReadNextBits(7);
+                int legGuardsColour3 = ReadNextBits(7);
+                int secondPowerFlags = ReadNextBits(10);
+                int tertiaryPowerFlags = ReadNextBits(10);
+                int battleClass = ReadNextBits(7);
+                int aura = ReadNextBits(6);
+                int soundEffects = ReadNextBits(8);
+                int eyes = ReadNextBits(6);
+                int catchphrase1 = ReadNextBits(8);
+                int catchphrase2 = ReadNextBits(8);
+                int music = ReadNextBits(8);
+                int voice = ReadNextBits(8);
+                int voiceFilter = ReadNextBits(7);
+                int primaryPowerFlags = ReadNextBits(9);
+
+                
+
+
+                return new int[]
+                {
+                    primaryWeapon, secondaryWeapon, backpack, headgear, legGuards, armGuards, shoulderGuards, ears, //0, 1, 2, 3, 4, 5, 6, 7
+                    lowerBodyScale, upperBodyScale, height, muscleScale, headScale, tailWidth, //8, 9, 10, 11, 12, 13
+                    head, torso, arms, legs, tail, //14, 15, 16, 17, 18
+                    headColour1, headColour2, headColour3, headColour4, headColour5, earColourUnused, //19, 20, 21, 22, 23, 24
+                    armColour1, armColour2, armColour3, armColour4, armColour5, //25, 26, 27, 28, 29
+                    torsoColour1, torsoColour2, torsoColour3, torsoColour4, torsoColour5, //30, 31, 32, 33, 34
+                    legColour1, legColour2, legColour3, legColour4, legColour5, //35, 36, 37, 38, 39
+                    eyeColour1, eyeColour2, //40, 41
+                    tailColour1, tailColour2, //42, 43
+                    earColour1, earColour2, earColour3, //44, 45, 46
+                    headgearColour1, headgearColour2, headgearColour3, //47, 48, 49
+                    armGuardsColour1, armGuardsColour2, armGuardsColour3, //50, 51, 52
+                    shoulderGuardsColour1, shoulderGuardsColour2, shoulderGuardsColour3, //53, 54, 55
+                    backpackColour1, backpackColour2, backpackColour3, //56, 57, 58
+                    legGuardsColour1, legGuardsColour2, legGuardsColour3, //59, 60, 61
+                    secondPowerFlags, tertiaryPowerFlags, battleClass, aura, soundEffects, eyes, //62, 63, 64, 65, 66, 67
+                    catchphrase1, catchphrase2, music, voice, voiceFilter, primaryPowerFlags //68, 69, 70, 71, 72
+                };
+            }
+                           
+
+
 
 
             internal byte DetermineAreaInUse()
@@ -554,7 +711,8 @@ namespace Com.Skylanders.Kiosk
             int changes = lastReadSkylandersRequest ^ lastStatusRequest;
             int[] dataBlocks = {
                 0, 1, 0x24, 0x8, 0x9, 0x25, 0x11, 0x2D, 0xA, 0x26, 0xC,
-                0x28, 0xD, 0x29, 0xE, 0x2A, 0x12, 0x2E, 0x14, 0x30
+                0x28, 0xD, 0x29, 0xE, 0x2A, 0x12, 0x2E, 0x14, 0x30, 0x15,
+                0x16, 0x18, 0x31, 0x32, 0x34
             };
 
             for (int i = 0; i < 16; i++)

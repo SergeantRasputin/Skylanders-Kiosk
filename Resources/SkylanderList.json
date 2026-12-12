@@ -4154,6 +4154,266 @@
           "variant": "Normal",
           "gameOfOrigin": "Imaginators",
           "gimmick": "Sensei"
+        },
+        {
+          "characterId": 680,
+          "variantId": 20996,
+          "figure": "magic-creation-crystal-pyramid",
+          "name": "Magic Creation Crystal (Pyramid)",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "CYOS"
+        },
+        {
+          "characterId": 680,
+          "variantId": 21000,
+          "figure": "magic-creation-crystal-lantern",
+          "name": "Magic Creation Crystal (Lantern)",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "CYOS"
+        },
+        {
+          "characterId": 680,
+          "variantId": 21019,
+          "figure": "magic-creation-crystal-claw",
+          "name": "Magic Creation Crystal (Claw)",
+          "element": "Magic",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "CYOS"
+        },
+        {
+          "characterId": 681,
+          "variantId": 21012,
+          "figure": "water-creation-crystal-armor",
+          "name": "Water Creation Crystal (Armor)",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "CYOS"
+        },
+        {
+          "characterId": 681,
+          "variantId": 21016,
+          "figure": "water-creation-crystal-fanged",
+          "name": "Water Creation Crystal (Fanged)",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "CYOS"
+        },
+        {
+          "characterId": 681,
+          "variantId": 21020,
+          "figure": "water-creation-crystal-rocket",
+          "name": "Water Creation Crystal (Rocket)",
+          "element": "Water",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "CYOS"
+        },
+        {
+          "characterId": 682,
+          "variantId": 20994,
+          "figure": "air-creation-crystal-angel",
+          "name": "Air Creation Crystal (Angel)",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "CYOS"
+        },
+        {
+          "characterId": 682,
+          "variantId": 20999,
+          "figure": "air-creation-crystal-lantern",
+          "name": "Air Creation Crystal (Lantern)",
+          "element": "Air",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "CYOS"
+        },
+        {
+          "characterId": 683,
+          "variantId": 21001,
+          "figure": "undead-creation-crystal-lantern",
+          "name": "Undead Creation Crystal (Lantern)",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "CYOS"
+        },
+        {
+          "characterId": 683,
+          "variantId": 21015,
+          "figure": "undead-creation-crystal-fanged",
+          "name": "Undead Creation Crystal (Fanged)",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "CYOS"
+        },
+        {
+          "characterId": 683,
+          "variantId": 21017,
+          "figure": "undead-creation-crystal-claw",
+          "name": "Undead Creation Crystal (Claw)",
+          "element": "Undead",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "CYOS"
+        },
+        {
+          "characterId": 684,
+          "variantId": 21005,
+          "figure": "tech-creation-crystal-reactor",
+          "name": "Tech Creation Crystal (Reactor)",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "CYOS"
+        },
+        {
+          "characterId": 684,
+          "variantId": 21013,
+          "figure": "tech-creation-crystal-armor",
+          "name": "Tech Creation Crystal (Armor)",
+          "element": "Tech",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "CYOS"
+        },
+        {
+          "characterId": 685,
+          "variantId": 21007,
+          "figure": "fire-creation-crystal-reactor",
+          "name": "Fire Creation Crystal (Reactor)",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "CYOS"
+        },
+        {
+          "characterId": 685,
+          "variantId": 21009,
+          "figure": "fire-creation-crystal-acorn",
+          "name": "Fire Creation Crystal (Acorn)",
+          "element": "Fire",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "CYOS"
+        },
+        {
+          "characterId": 686,
+          "variantId": 21011,
+          "figure": "earth-creation-crystal-armor",
+          "name": "Earth Creation Crystal (Armor)",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "CYOS"
+        },
+        {
+          "characterId": 686,
+          "variantId": 21021,
+          "figure": "earth-creation-crystal-rocket",
+          "name": "Earth Creation Crystal (Rocket)",
+          "element": "Earth",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "CYOS"
+        },
+        {
+          "characterId": 687,
+          "variantId": 21008,
+          "figure": "life-creation-crystal-acorn",
+          "name": "Life Creation Crystal (Acorn)",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "CYOS"
+        },
+        {
+          "characterId": 687,
+          "variantId": 21018,
+          "figure": "life-creation-crystal-claw",
+          "name": "Life Creation Crystal (Claw)",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "CYOS"
+        },
+        {
+          "characterId": 687,
+          "variantId": 21022,
+          "figure": "life-creation-crystal-rocket",
+          "name": "Life Creation Crystal (Rocket)",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "CYOS"
+        },
+        {
+          "characterId": 687,
+          "variantId": 21023,
+          "figure": "life-creation-crystal-rune",
+          "name": "Life Creation Crystal (Rune)",
+          "element": "Life",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "CYOS"
+        },
+        {
+          "characterId": 688,
+          "variantId": 20998,
+          "figure": "dark-creation-crystal-pyramid",
+          "name": "Dark Creation Crystal (Pyramid)",
+          "element": "Dark",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "CYOS"
+        },
+        {
+          "characterId": 688,
+          "variantId": 21002,
+          "figure": "dark-creation-crystal-rune",
+          "name": "Dark Creation Crystal (Rune)",
+          "element": "Dark",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "CYOS"
+        },
+        {
+          "characterId": 688,
+          "variantId": 21006,
+          "figure": "dark-creation-crystal-reactor",
+          "name": "Dark Creation Crystal (Reactor)",
+          "element": "Dark",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "CYOS"
+        },
+        {
+          "characterId": 689,
+          "variantId": 21003,
+          "figure": "light-creation-crystal-rune",
+          "name": "Light Creation Crystal (Rune)",
+          "element": "Light",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "CYOS"
+        },
+        {
+          "characterId": 689,
+          "variantId": 21014,
+          "figure": "light-creation-crystal-fanged",
+          "name": "Light Creation Crystal (Fanged)",
+          "element": "Light",
+          "variant": "Normal",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "CYOS"
         }
       ],
       "variants": [
@@ -4296,6 +4556,36 @@
           "variant": "Steel Plated",
           "gameOfOrigin": "Imaginators",
           "gimmick": "Sensei"
+        },
+        {
+          "characterId": 680,
+          "variantId": 22024,
+          "figure": "legendary-magic-creation-crystal-lantern",
+          "name": "Legendary Magic Creation Crystal (Lantern)",
+          "element": "Magic",
+          "variant": "Legendary",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "CYOS"
+        },
+        {
+          "characterId": 687,
+          "variantId": 22032,
+          "figure": "legendary-life-creation-crystal-acorn",
+          "name": "Legendary Life Creation Crystal (Acorn)",
+          "element": "Life",
+          "variant": "Legendary",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "CYOS"
+        },
+        {
+          "characterId": 689,
+          "variantId": 22038,
+          "figure": "legendary-light-creation-crystal-fanged",
+          "name": "Legendary Light Creation Crystal (Fanged)",
+          "element": "Light",
+          "variant": "Legendary",
+          "gameOfOrigin": "Imaginators",
+          "gimmick": "CYOS"
         }
       ]
     }

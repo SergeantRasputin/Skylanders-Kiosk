@@ -5,11 +5,11 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Com.Skylanders.Kiosk"
         mc:Ignorable="d"
-        Title="statDisplay" Height="730" Width="1402">
+        Title="statDisplay" Height="1129" Width="1402">
     <Grid RenderTransformOrigin="0.425,0.62">
         <Image x:Name="PortraitImage" Margin="74,37,993,403"/>
         <Image x:Name="FigureImage" Margin="72,353,1006,59"/>
-        <TextBlock x:Name="Stats" HorizontalAlignment="Left" Margin="503,46,0,0" TextWrapping="Wrap" Text="TextBlock" VerticalAlignment="Top" Height="256" Width="578"/>
+        <TextBlock x:Name="Stats" HorizontalAlignment="Left" Margin="503,46,0,0" TextWrapping="Wrap" Text="TextBlock" VerticalAlignment="Top" Height="915" Width="578"/>
         <TextBlock x:Name="Challenges" HorizontalAlignment="Left" Margin="503,387,0,0" TextWrapping="Wrap" Text="TextBlock" VerticalAlignment="Top" Height="200" Width="578"/>
 
     </Grid>
