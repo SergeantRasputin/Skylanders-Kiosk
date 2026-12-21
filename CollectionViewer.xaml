@@ -6,7 +6,55 @@
         xmlns:local="clr-namespace:Com.Skylanders.Kiosk"
         mc:Ignorable="d"
         Title="CollectionViewer" Height="450" Width="800">
-    <Grid>
-        
-    </Grid>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <ItemsControl x:Name="Collection" Margin="10">
+            <ItemsControl.GroupStyle>
+                <GroupStyle>
+                    <GroupStyle.HeaderTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Name}" 
+                                   FontSize="20" 
+                                   FontWeight="Bold" 
+                                   Margin="0,16,0,8" />
+                        </DataTemplate>
+                    </GroupStyle.HeaderTemplate>
+                    <GroupStyle.Panel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Vertical" />
+                        </ItemsPanelTemplate>
+                    </GroupStyle.Panel>
+                </GroupStyle>
+            </ItemsControl.GroupStyle>
+
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Button Click="SkylanderButton_Click"
+                        Tag="{Binding}"
+                        Cursor="Hand"
+                        Width="90" Height="90" Margin="6">
+                        <Button.ToolTip>
+                            <ToolTip>
+                                <StackPanel Margin="2">
+                                    <TextBlock Text="{Binding DisplayTitle}" FontWeight="Bold" FontSize="14" />
+                                    <TextBlock Text="{Binding Gold, StringFormat='Gold: {0:N0}'}" />
+                                    <TextBlock Text="{Binding Xp, StringFormat='XP: {0:N0}'}" />
+                                </StackPanel>
+                            </ToolTip>
+                        </Button.ToolTip>
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Image Source="{Binding ImagePath}" Stretch="Uniform" />
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </ScrollViewer>
 </Window>

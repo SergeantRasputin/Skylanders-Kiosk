@@ -37,7 +37,8 @@
                            FontFamily="Verdana" FontWeight="Bold" FontSize="28"
                            Margin="0,0,0,10" />
             </StackPanel>
-            <Button Content="Button" HorizontalAlignment="Center" Margin="0,430,0,0" VerticalAlignment="Top" Width="184" Click="Button_Click_1"/>
+            <Button Content="Editor" HorizontalAlignment="Center" Margin="0,430,0,0" VerticalAlignment="Top" Width="184" Click="Button_Click_1"/>
+            <Button Content="Collection" HorizontalAlignment="Center" Margin="0,464,0,0" VerticalAlignment="Top" Width="184" Click="Button_Click_2"/>
 
         </Grid>
     </Grid>

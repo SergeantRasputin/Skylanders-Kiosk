@@ -58,6 +58,9 @@ namespace Com.Skylanders.Kiosk
             [JsonPropertyName("LastResetDate")]
             public string LastResetDate { get; set; }
 
+            [JsonPropertyName("Character")]
+            public string Character { get; set; }
+
         }
 
         public class Vehicle : SkylanderData

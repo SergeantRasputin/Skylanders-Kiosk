@@ -28,6 +28,7 @@ public class SkylandersDatabase
         public string Variant { get; set; }
         public string GameOfOrigin { get; set; }
         public string Gimmick { get; set; }
+        
     }
 
     private static SkylanderListRoot skylanderData;
@@ -142,4 +143,6 @@ public class SkylandersDatabase
 
         return "No figure with this character and variant ID were found";
     }
+
+    
 }

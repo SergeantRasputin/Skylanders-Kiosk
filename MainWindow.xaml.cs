@@ -31,7 +31,7 @@ namespace Com.Skylanders.Kiosk
         int CYOSHash = String.GetHashCode("CYOS");
 
         long lastTime = NowMillis();
-        SkylanderPortal mySkylanderPortal;
+        public static SkylanderPortal mySkylanderPortal;
         SkylanderPortal.SkylanderOnPortal currentSkylanderPlayingMedia = null;
 
         int lastIdleVideo = -1;
@@ -230,7 +230,7 @@ namespace Com.Skylanders.Kiosk
 
                         if (nameEntry != null)
                         {
-                            skylanderNames[textIndex].Text = nameEntry.GetName() + " " + skylander.GetMoney();
+                            skylanderNames[textIndex].Text = SkylandersDatabase.GetName(skylander.characterId, skylander.variantId) + " " + skylander.GetMoney();
                             skylanderNames[textIndex].Foreground =
                                 (nameEntry.GetHasVideo() == SkylanderNameDatabase.SkylanderEntry.VideoFileStatus.MISSING
                                     ? Brushes.Red : Brushes.White);
@@ -294,7 +294,8 @@ namespace Com.Skylanders.Kiosk
                         trinketId = (int)(skylander.GetVillain(0x9, 0x25)[4]),
                         villainId = (int)(skylander.GetVillain(0x9, 0x25)[1]),
                         isEvolved = (int)(skylander.GetVillain(0x9, 0x25)[2]),
-                        decoId = skylander.GetDecoId() };
+                        decoId = skylander.GetDecoId(),
+                        Character = SkylandersDatabase.GetName(skylander.characterId, skylander.variantId)};
 
                     await SkylanderCollectionTracker.SaveFigureData(skylander.GetYearCode(),
                         skylander.GetDecoId(),
@@ -308,7 +309,8 @@ namespace Com.Skylanders.Kiosk
                         vehicleFlags = skylander.GetVehicleFlags(),
                         SSCRXP = (int)skylander.GetVehicle()[0], vehicleDecoration = (int)skylander.GetVehicle()[1],
                         vehicleTopper = (int)skylander.GetVehicle()[2], vehicleNeon = (int)skylander.GetVehicle()[3],
-                        vehicleShout = (int)skylander.GetVehicle()[4], gearbits = (int)skylander.GetVehicle()[5] };
+                        vehicleShout = (int)skylander.GetVehicle()[4], gearbits = (int)skylander.GetVehicle()[5],
+                        Character = SkylandersDatabase.GetName(skylander.characterId, skylander.variantId)};
 
                     await SkylanderCollectionTracker.SaveFigureData(skylander.GetYearCode(), skylander.GetDecoId(), newEntry, String.GetHashCode(SkylandersDatabase.GetGimmick(skylander.characterId, skylander.variantId)));
                 }
@@ -399,7 +401,8 @@ namespace Com.Skylanders.Kiosk
                         catchphrase2 = CYOSData[69],
                         music = CYOSData[70],
                         voice = CYOSData[71],
-                        primaryPowerFlags = CYOSData[72]
+                        primaryPowerFlags = CYOSData[72],
+                        Character = SkylandersDatabase.GetName(skylander.characterId, skylander.variantId)
                     };
                     await SkylanderCollectionTracker.SaveFigureData(skylander.GetYearCode(), skylander.GetDecoId(), newEntry, String.GetHashCode(SkylandersDatabase.GetGimmick(skylander.characterId, skylander.variantId)));
                 }
@@ -412,11 +415,13 @@ namespace Com.Skylanders.Kiosk
                         HatId = skylander.GetHatId(),
                         decoId = skylander.GetDecoId(),
                         cumulativeTime = skylander.GetCumulativeTime(),
-                        areaSequence = skylander.DetermineAreaInUse(),
+                        //areaSequence = skylander.DetermineAreaInUse(),
                         platform = skylander.GetPlatform(),
                         nickname = skylander.GetNickname(),
                         LastUsedDate = skylander.GetLastUsedDate(),
-                        completedHeroics = skylander.GetCompletedChallenges() };
+                        completedHeroics = skylander.GetCompletedChallenges(),
+                        Character = SkylandersDatabase.GetName(skylander.characterId, skylander.variantId)
+                    };
 
                     await SkylanderCollectionTracker.SaveFigureData(skylander.GetYearCode(), skylander.GetDecoId(), newEntry, 0);
                 }
@@ -640,8 +645,17 @@ namespace Com.Skylanders.Kiosk
         {
             foreach (var skylander in mySkylanderPortal.skylandersOnPortal)
             {
-                skylander.GetCYOSData();
+                Editor editorScreen = new Editor(mySkylanderPortal);
+                editorScreen.Show();
+                //skylander.EditGold(32000);
+                //mySkylanderPortal.WriteRegion1(skylander);
             }
+        }
+
+        private void Button_Click_2(object sender, RoutedEventArgs e)
+        {
+            CollectionViewer collectionScreen = new CollectionViewer();
+            collectionScreen.Show();
         }
     }
 }

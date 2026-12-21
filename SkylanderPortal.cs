@@ -122,47 +122,89 @@ namespace Com.Skylanders.Kiosk
             internal int GetIsSuperCharger() { return ((variantId >> 0xb) & 0x1); }
             internal int GetDecoId() { return variantId & 0xFF; }
 
+            bool HasBeenReset()
+            {
+                byte[] decryptedBlockA = decryptedBlocks[0x8];
+                byte[] decryptedBlockB = decryptedBlocks[0x24];
+
+                if (decryptedBlockA[9] == decryptedBlockB[9])
+                {
+                    return true;
+                }
+
+                return false;
+            }
+            internal bool HasRegion2()
+            {
+                byte[] block = decryptedBlocks[DetermineBlockToRead(0x9, 0x25)];
+                return (block[0x06] & 1) != 0;
+            }
+
             internal int GetMoney() //can be used for CYOS and normal figures
             {
-                byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0x8, 0x24));
+                if (HasBeenReset())
+                {
+                    return 0;
+                }
+
+                byte[] decryptedBlock = decryptedBlocks[DetermineBlockToRead(0x8, 0x24)];
                 return (decryptedBlock[0x4] << 8) | decryptedBlock[0x3];
             }
             internal int GetExperience()
             {
-                byte[] decryptedBlock2011 = DecryptBlock(DetermineBlockToRead(0x8, 0x24));
-                byte[] decryptedBlock20122013 = DecryptBlock(DetermineBlockToRead(0x11, 0x2D));
-                int total2011 = (decryptedBlock2011[0x2] << 8) | (decryptedBlock2011[0x1] << 8) | (decryptedBlock2011[0x0]);
+                if (HasBeenReset())
+                {
+                    return 0;
+                }
+
+                byte[] decryptedBlock2011 = decryptedBlocks[DetermineBlockToRead(0x8, 0x24)];
+                byte[] decryptedBlock20122013 = decryptedBlocks[DetermineBlockToRead(0x11, 0x2D)];
+                int total2011 = (decryptedBlock2011[0x2] << 16) | (decryptedBlock2011[0x1] << 8) | (decryptedBlock2011[0x0]);
                 int total2012 = (decryptedBlock20122013[0x4] << 8 | decryptedBlock20122013[0x3]);
                 int Total2013 = (decryptedBlock20122013[0xB] << 24) | (decryptedBlock20122013[0xA] << 16) | (decryptedBlock20122013[0x9] << 8) | decryptedBlock20122013[0x8];
                 return total2011 + total2012 + Total2013;
             }
             internal int GetCumulativeTime() //For vehicles and normal figures and CYOS
             {
-                byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0x8, 0x24));
+                if (HasBeenReset())
+                {
+                    return 0;
+                }
+
+                byte[] decryptedBlock = decryptedBlocks[DetermineBlockToRead(0x8, 0x24)];
                 return (((decryptedBlock[0x8] << 8) | decryptedBlock[0x7] << 8) | decryptedBlock[0x6] << 8 | decryptedBlock[0x5]);
             }
             internal int GetPlatform() //needs updating so it uses the other platform fields but then should be able to be used for vehicles and CYOS
             {
-                byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0x9, 0x25));
+                byte[] decryptedBlock = decryptedBlocks[DetermineBlockToRead(0x9, 0x25)];
                 return (decryptedBlock[0x3]);
             }
             internal int GetHatId()
             {
-                byte[] decryptedBlock2011 = DecryptBlock(DetermineBlockToRead(0x9, 0x25));
+                if (HasBeenReset())
+                {
+                    return 0;
+                }
+
+                byte[] decryptedBlock2011 = decryptedBlocks[DetermineBlockToRead(0x9, 0x25)];
                 int hatId2011 = (decryptedBlock2011[0x5] << 8 | decryptedBlock2011[0x4]);
 
-                byte[] decryptedBlock2012 = DecryptBlock(DetermineBlockToRead(0x11, 0x2D));
+                byte[] decryptedBlock2012 = decryptedBlocks[DetermineBlockToRead(0x11, 0x2D)];
                 int hatId2012 = (decryptedBlock2012[0x5]);
 
-                byte[] decryptedBlock20132014 = DecryptBlock(DetermineBlockToRead(0x11, 0x2D));
+                byte[] decryptedBlock20132014 = decryptedBlocks[DetermineBlockToRead(0x11, 0x2D)];
                 int hatId20132014 = (decryptedBlock20132014[0xC]);
 
-                byte[] decryptedBlock2015 = DecryptBlock(DetermineBlockToRead(0x11, 0x2D));
+                byte[] decryptedBlock2015 = decryptedBlocks[DetermineBlockToRead(0x11, 0x2D)];
                 int hatId2015 = (decryptedBlock2015[0xE]);
 
                 if (hatId2011 > 0)
                 {
                     return hatId2011;
+                }
+                if (!HasRegion2())
+                {
+                    return 0;
                 }
                 if (hatId2012 > 0)
                 {
@@ -174,19 +216,44 @@ namespace Com.Skylanders.Kiosk
                 }
                 else
                 {
-                    return hatId2015 + 256;
+                    return hatId2015 > 0 ? hatId2015 + 256 : 0;
                 }
+            }
+
+            internal int GetHatId2011()
+            {
+                byte[] block = decryptedBlocks[DetermineBlockToRead(0x9, 0x25)];
+                return BinaryPrimitives.ReadUInt16LittleEndian(block.AsSpan(0x04, 2));
+            }
+
+            internal bool SetHat(int hatId)
+            {
+                if (hatId < 0 || hatId > ushort.MaxValue)
+                    throw new ArgumentOutOfRangeException(nameof(hatId));
+
+                byte[] block2011 = decryptedBlocks[DetermineBlockToRead(0x9, 0x25)];
+                BinaryPrimitives.WriteUInt16LittleEndian(block2011.AsSpan(0x04, 2), (ushort)hatId);
+
+                if (!HasRegion2())
+                    return false;   
+
+                byte[] block2012 = decryptedBlocks[DetermineBlockToRead(0x11, 0x2D)];
+                bool region2Changed = block2012[0x05] != 0 || block2012[0x0C] != 0 || block2012[0x0E] != 0;
+                block2012[0x05] = 0;  
+                block2012[0x0C] = 0; 
+                block2012[0x0E] = 0;
+                return region2Changed;
             }
             internal string GetNickname()
             {
-                byte[] decryptedBlockHalf1 = DecryptBlock(DetermineBlockToRead(0xA, 0x26));
+                byte[] decryptedBlockHalf1 = decryptedBlocks[DetermineBlockToRead(0xA, 0x26)];
                 string nickname = System.Text.Encoding.Unicode.GetString(decryptedBlockHalf1);
                 return nickname.TrimEnd('\0');
             }
             internal string GetLastUsedDate() //can be used for vehicles and normal figures and CYOS
             {
-                byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0xD, 0x29));
-                
+                byte[] decryptedBlock = decryptedBlocks[DetermineBlockToRead(0xD, 0x29)];
+
                 int minute = (decryptedBlock[0x0]);
                 int hour = (decryptedBlock[0x1]);
                 int day = decryptedBlock[0x2];
@@ -196,12 +263,17 @@ namespace Com.Skylanders.Kiosk
             }
             internal int GetHeroPoints()
             {
-                byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0xD, 0x29));
+                if (HasBeenReset())
+                {
+                    return 0;
+                }
+
+                byte[] decryptedBlock = decryptedBlocks[DetermineBlockToRead(0xD, 0x29)];
                 return (decryptedBlock[0xB] << 8 | decryptedBlock[0xA]);
             }
             internal string GetLastBuildDate() //can be used for vehicles and normal figures
             {
-                byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0xD, 0x29));
+                byte[] decryptedBlock = decryptedBlocks[DetermineBlockToRead(0xD, 0x29)];
                 int year = 2000 + (decryptedBlock[0xC]);
                 int month = (decryptedBlock[0xD]);
                 int day = (decryptedBlock[0xE]);
@@ -209,12 +281,12 @@ namespace Com.Skylanders.Kiosk
             }
             internal int GetTimesOwnerChanged() //can be used for vehicles and normal figures and CYOS
             {
-                byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0xD, 0x29));
+                byte[] decryptedBlock = decryptedBlocks[DetermineBlockToRead(0xD, 0x29)];
                 return decryptedBlock[0xF];
             }
             internal string GetLastResetDate() //can be used for vehicles and normal figures and CYOS
             {
-                byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0xE, 0x2A));
+                byte[] decryptedBlock = decryptedBlocks[DetermineBlockToRead(0xE, 0x2A)];
                 int minute = (decryptedBlock[0x0]);
                 int hour = (decryptedBlock[0x1]);
                 int day = decryptedBlock[0x2];
@@ -222,12 +294,11 @@ namespace Com.Skylanders.Kiosk
                 int year = (decryptedBlock[0x5] << 8 | decryptedBlock[0x4]);
                 return ("Last Reset: " + hour + ":" + minute + " - " + day + "/" + month + "/" + year);
             }
-
             internal string[] GetCompletedChallenges()
             {
                 List<string> completedChallenges = [];
-                byte[] decryptedBlockSSA = DecryptBlock(DetermineBlockToRead(0xD, 0x29));
-                byte[] decryptedBlockSG = DecryptBlock(DetermineBlockToRead(0x12, 0x2E));
+                byte[] decryptedBlockSSA = decryptedBlocks[DetermineBlockToRead(0xD, 0x29)];
+                byte[] decryptedBlockSG = decryptedBlocks[DetermineBlockToRead(0x12, 0x2E)];
                 byte[] challenges = [decryptedBlockSSA[0x6], decryptedBlockSSA[0x7], decryptedBlockSSA[0x8], decryptedBlockSSA[0x9], decryptedBlockSG[0x4], decryptedBlockSG[0x5], decryptedBlockSG[0x6]];
                 BitArray bits = new BitArray(challenges);
                 for (int i = 0; i < bits.Length; i++)
@@ -243,31 +314,30 @@ namespace Com.Skylanders.Kiosk
 
             internal int GetTrinketID()
             {
-                byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0x11, 0x2D));
+                byte[] decryptedBlock = decryptedBlocks[DetermineBlockToRead(0x11, 0x2D)];
                 return decryptedBlock[0x0];
             }
 
 
 
             //Traps
-
             internal int GetIsVillainVariant()
             {
-                byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0x8, 0x24));
+                byte[] decryptedBlock = decryptedBlocks[DetermineBlockToRead(0x8, 0x24)];
                 return decryptedBlock[0x0];
             }
 
             internal int GetNumberCaptured()
             {
-                byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0x8, 0x24));
+                byte[] decryptedBlock = decryptedBlocks[DetermineBlockToRead(0x8, 0x24)];
                 return decryptedBlock[0x1];
             }
 
             internal ArrayList GetVillain(byte block1, byte block2)
             {
-                byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(block1, block2));
-                byte[] nameBlock1 = DecryptBlock(DetermineBlockToRead((byte)(block1 + 0x1), (byte)(block2 + 0x1)));
-                byte[] nameBlock2 = DecryptBlock(DetermineBlockToRead((byte)(block1 + 0x3), (byte)(block2 + 0x3)));
+                byte[] decryptedBlock = decryptedBlocks[DetermineBlockToRead(block1, block2)];
+                byte[] nameBlock1 = decryptedBlocks[DetermineBlockToRead((byte)(block1 + 0x1), (byte)(block2 + 0x1))];
+                byte[] nameBlock2 = decryptedBlocks[DetermineBlockToRead((byte)(block1 + 0x3), (byte)(block2 + 0x3))];
                 int villainID = decryptedBlock[0x0];
                 int isEvolved = decryptedBlock[0x1];
                 int hatID = decryptedBlock[0x2];
@@ -284,15 +354,14 @@ namespace Com.Skylanders.Kiosk
 
 
             //Vehicle
-
             internal ArrayList GetVehicle()
             {
-                byte[] SSCRBlock = DecryptBlock(DetermineBlockToRead(0x8, 0x24));
-                byte[] vehicleModsBlock = DecryptBlock(DetermineBlockToRead(0x9, 0x25));
-                byte[] modFlagsBlock = DecryptBlock(DetermineBlockToRead(0xC, 0x28));
-                byte[] gearbitsBlock = DecryptBlock(DetermineBlockToRead(0x11, 0x2D));
+                byte[] SSCRBlock = decryptedBlocks[DetermineBlockToRead(0x8, 0x24)];
+                byte[] vehicleModsBlock = decryptedBlocks[DetermineBlockToRead(0x9, 0x25)];
+                byte[] modFlagsBlock = decryptedBlocks[DetermineBlockToRead(0xC, 0x28)];
+                byte[] gearbitsBlock = decryptedBlocks[DetermineBlockToRead(0x11, 0x2D)];
 
-                int SSCRXP = (SSCRBlock[0x3] << 24) | (SSCRBlock[0x2] <<16) | (SSCRBlock[0x1] <<8) | (SSCRBlock[0x0]);
+                int SSCRXP = (SSCRBlock[0x3] << 24) | (SSCRBlock[0x2] << 16) | (SSCRBlock[0x1] << 8) | (SSCRBlock[0x0]);
                 int vehicleDecoration = vehicleModsBlock[0x8];
                 int vehicleTopper = vehicleModsBlock[0x9];
                 int vehicleNeon = vehicleModsBlock[0xA];
@@ -304,7 +373,7 @@ namespace Com.Skylanders.Kiosk
             internal String[] GetVehicleFlags()
             {
                 List<string> purchasedUpgrades = [];
-                byte[] vehicleModsBlock = DecryptBlock(DetermineBlockToRead(0x9, 0x25));
+                byte[] vehicleModsBlock = decryptedBlocks[DetermineBlockToRead(0x9, 0x25)];
                 byte[] vehicleFlags = [vehicleModsBlock[0x0], vehicleModsBlock[0x1]];
                 BitArray bits = new BitArray(vehicleFlags);
                 for (int i = 0; i < bits.Length; i++)
@@ -323,8 +392,8 @@ namespace Com.Skylanders.Kiosk
 
             internal String GetCYOSName()
             {
-                byte[] decryptedBlockHalf1 = DecryptBlock(DetermineBlockToRead(0xA, 0x26));
-                byte[] decryptedBlockHalf2 = DecryptBlock(DetermineBlockToRead(0xC, 0x28));
+                byte[] decryptedBlockHalf1 = decryptedBlocks[DetermineBlockToRead(0xA, 0x26)];
+                byte[] decryptedBlockHalf2 = decryptedBlocks[DetermineBlockToRead(0xC, 0x28)];
                 byte[] fullNameBytes = [
                 ..decryptedBlockHalf1,
                 ..decryptedBlockHalf2,
@@ -334,20 +403,20 @@ namespace Com.Skylanders.Kiosk
 
             internal int GetCYOSElement()
             {
-                byte[] decryptedBlock = DecryptBlock(DetermineBlockToRead(0x9, 0x25));
+                byte[] decryptedBlock = decryptedBlocks[DetermineBlockToRead(0x9, 0x25)];
                 int element = decryptedBlock[0x9];
-                
+
                 return decryptedBlock[0x9];
             }
 
             internal int[] GetCYOSData()
             {
-                byte[] decryptedBlockData1 = DecryptBlock(DetermineBlockToRead(0x11, 0x2D));
-                byte[] decryptedBlockData2 = DecryptBlock(DetermineBlockToRead(0x12, 0x2E));
-                byte[] decryptedBlockData3 = DecryptBlock(DetermineBlockToRead(0x14, 0x30));
-                byte[] decryptedBlockData4 = DecryptBlock(DetermineBlockToRead(0x15, 0x31));
-                byte[] decryptedBlockData5 = DecryptBlock(DetermineBlockToRead(0x16, 0x32));
-                byte[] decryptedBlockData6 = DecryptBlock(DetermineBlockToRead(0x18, 0x34));
+                byte[] decryptedBlockData1 = decryptedBlocks[DetermineBlockToRead(0x11, 0x2D)];
+                byte[] decryptedBlockData2 = decryptedBlocks[DetermineBlockToRead(0x12, 0x2E)];
+                byte[] decryptedBlockData3 = decryptedBlocks[DetermineBlockToRead(0x14, 0x30)];
+                byte[] decryptedBlockData4 = decryptedBlocks[DetermineBlockToRead(0x15, 0x31)];
+                byte[] decryptedBlockData5 = decryptedBlocks[DetermineBlockToRead(0x16, 0x32)];
+                byte[] decryptedBlockData6 = decryptedBlocks[DetermineBlockToRead(0x18, 0x34)];
 
                 byte[] cyosStream = [
                 .. decryptedBlockData1[0xC..],
@@ -445,7 +514,7 @@ namespace Com.Skylanders.Kiosk
                 int voiceFilter = ReadNextBits(7);
                 int primaryPowerFlags = ReadNextBits(9);
 
-                
+
 
 
                 return new int[]
@@ -469,46 +538,88 @@ namespace Com.Skylanders.Kiosk
                     catchphrase1, catchphrase2, music, voice, voiceFilter, primaryPowerFlags //68, 69, 70, 71, 72
                 };
             }
-                           
 
-
-
-
-            internal byte DetermineAreaInUse()
+            public void EditGold(ushort newGold)
             {
-                byte[] decryptedBlock8 = DecryptBlock(0x8);
-                byte[] decryptedBlock24 = DecryptBlock(0x24);
+                int blockToUse = DetermineBlockToRead(0x8, 0x24);
+                BinaryPrimitives.WriteUInt16LittleEndian(decryptedBlocks[blockToUse].AsSpan(0x03, 2), newGold);
+            }
 
-                if (decryptedBlock8[0x9] == 255 && decryptedBlock24[0x9] == 0)
+
+
+            internal byte DetermineAreaInUse(byte blockRange)
+            {
+                byte areaSequence1 = 0;
+                byte areaSequence2 = 0;
+                byte blockElement = 0;
+
+                if (blockRange <= 0x10)
                 {
-                    return 0x24;
-                }
-                if (decryptedBlock8[0x9] == 0 && decryptedBlock24[0x9] == 255)
-                {
-                    return 0x8;
-                }
-                if (decryptedBlock8[0x9] > decryptedBlock24[0x9])
-                {
-                    return 0x8;
+                    areaSequence1 = 0x8;
+                    areaSequence2 = 0x24;
+                    blockElement = 0x9;
                 }
                 else
                 {
-                    return 0x24;
+                    areaSequence1 = 0x11;
+                    areaSequence2 = 0x2D;
+                    blockElement = 0x2;
+                }
+
+                byte[] decryptedBlock1 = decryptedBlocks[areaSequence1];
+                byte[] decryptedBlock2 = decryptedBlocks[areaSequence2];
+
+                if (decryptedBlock1[blockElement] == 255 && decryptedBlock2[blockElement] == 0)
+                {
+                    return areaSequence2;
+                }
+                if (decryptedBlock1[blockElement] == 0 && decryptedBlock2[blockElement] == 255)
+                {
+                    return areaSequence1;
+                }
+                if (decryptedBlock1[blockElement] > decryptedBlock2[blockElement])
+                {
+                    return areaSequence1;
+                }
+                else
+                {
+                    return areaSequence2;
                 }
             }
             internal byte DetermineBlockToRead(byte block1, byte block2)
             {
-                if(DetermineAreaInUse() == 0x24)
+                if (DetermineAreaInUse(block1) <= block1)
                 {
-                    return block2;
+                    return block1;
                 }
                 else
                 {
-                    return block1;
+                    return block2;
                 }
             }
 
             internal byte[][] dataBlocks = CreateBlocks();
+
+            internal byte[][] decryptedBlocks = CreateBlocks();
+
+            internal static bool IsEncryptedBlock(int block)
+            {
+                return block >= 0x08 && block % 4 != 3;
+            }
+
+            internal void DecryptAllBlocks()
+            {
+                for (int block = 0; block < 64; block++)
+                    UpdateDecryptedBlock(block);
+            }
+
+            internal void UpdateDecryptedBlock(int block)
+            {
+                if (!IsEncryptedBlock(block) || IsAllZero(dataBlocks[block]))
+                    Array.Copy(dataBlocks[block], decryptedBlocks[block], 16);
+                else
+                    Array.Copy(DecryptBlock(block), decryptedBlocks[block], 16);
+            }
 
             private static byte[][] CreateBlocks()
             {
@@ -519,36 +630,56 @@ namespace Com.Skylanders.Kiosk
 
             internal byte[] DecryptBlock(int block)
             {
+                using (Aes cipher = Aes.Create())
+                {
+                    cipher.Mode = CipherMode.ECB;
+                    cipher.Padding = PaddingMode.None;
+                    cipher.Key = DeriveBlockKey(block);
+
+                    using (ICryptoTransform dec = cipher.CreateDecryptor())
+                    {
+                        return dec.TransformFinalBlock(dataBlocks[block], 0, 16);
+                    }
+                }
+            }
+
+            internal byte[] EncryptBlock(int block, byte[] decryptedData)
+            {
+                if (decryptedData == null || decryptedData.Length != 16)
+                    throw new ArgumentException("Data must be 16 bytes.", nameof(decryptedData));
+
+                using (Aes cipher = Aes.Create())
+                {
+                    cipher.Mode = CipherMode.ECB;
+                    cipher.Padding = PaddingMode.None;
+                    cipher.Key = DeriveBlockKey(block);
+
+                    using (ICryptoTransform enc = cipher.CreateEncryptor())
+                    {
+                        return enc.TransformFinalBlock(decryptedData, 0, 16);
+                    }
+                }
+            }
+
+            private byte[] DeriveBlockKey(int block)
+            {
                 byte[] key = new byte[86];
 
                 byte[] hashConst = new byte[] {
-                    //I think this part is cool
                     0x20, 0x43, 0x6F, 0x70, 0x79, 0x72, 0x69, 0x67, 0x68, 0x74, 0x20, 0x28, 0x43, 0x29, 0x20, 0x32, // " Copyright (C) 2"
                     0x30, 0x31, 0x30, 0x20, 0x41, 0x63, 0x74, 0x69, 0x76, 0x69, 0x73, 0x69, 0x6F, 0x6E, 0x2E, 0x20, // "010 Activision. "
                     0x41, 0x6C, 0x6C, 0x20, 0x52, 0x69, 0x67, 0x68, 0x74, 0x73, 0x20, 0x52, 0x65, 0x73, 0x65, 0x72, // "All Rights Reser"
-                    0x76, 0x65, 0x64, 0x2E, 0x20 };                                                                  // "ved. "
+                    0x76, 0x65, 0x64, 0x2E, 0x20                                                                  // "ved. "
+    };
 
                 Array.Copy(dataBlocks[0], 0, key, 0, 16);
                 Array.Copy(dataBlocks[1], 0, key, 16, 16);
                 key[32] = (byte)block;
                 Array.Copy(hashConst, 0, key, 33, 53);
 
-                byte[] digest;
                 using (MD5 md = MD5.Create())
                 {
-                    digest = md.ComputeHash(key);
-                }
-
-                using (Aes cipher = Aes.Create())
-                {
-                    cipher.Mode = CipherMode.ECB;             
-                    cipher.Padding = PaddingMode.None;        
-                    cipher.Key = digest;                      
-
-                    using (ICryptoTransform dec = cipher.CreateDecryptor())
-                    {
-                        return dec.TransformFinalBlock(dataBlocks[block], 0, 16);
-                    }
+                    return md.ComputeHash(key);
                 }
             }
         }
@@ -712,7 +843,8 @@ namespace Com.Skylanders.Kiosk
             int[] dataBlocks = {
                 0, 1, 0x24, 0x8, 0x9, 0x25, 0x11, 0x2D, 0xA, 0x26, 0xC,
                 0x28, 0xD, 0x29, 0xE, 0x2A, 0x12, 0x2E, 0x14, 0x30, 0x15,
-                0x16, 0x18, 0x31, 0x32, 0x34
+                0x16, 0x18, 0x31, 0x32, 0x34,
+                0x10, 0x2C 
             };
 
             for (int i = 0; i < 16; i++)
@@ -741,55 +873,16 @@ namespace Com.Skylanders.Kiosk
                     {
                         //reading a figure
                         SkylanderOnPortal skylander = new SkylanderOnPortal();
-                        //the wall(what blocks need to be read)
                         for (int j = 0; j < dataBlocks.Length; j++)
                         {
                             ReadSkylander(i, dataBlocks[j], skylander.dataBlocks[dataBlocks[j]]);
                             Thread.Sleep(50);
                         }
-                        //ReadSkylander(i, 0, skylander.dataBlocks[0]);
-                        //Thread.Sleep(50);
-                        //ReadSkylander(i, 1, skylander.dataBlocks[1]);
-                        //Thread.Sleep(50);
-                        //ReadSkylander(i, 0x24, skylander.dataBlocks[0x24]);
-                        //Thread.Sleep(50);
-                        //ReadSkylander(i, 0x8, skylander.dataBlocks[0x8]);
-                        //Thread.Sleep(50);
-                        //ReadSkylander(i, 0x9, skylander.dataBlocks[0x9]);
-                        //Thread.Sleep(50);
-                        //ReadSkylander(i, 0x25, skylander.dataBlocks[0x25]);
-                        //Thread.Sleep(50);
-                        //ReadSkylander(i, 0x11, skylander.dataBlocks[0x11]);
-                        //Thread.Sleep(50);
-                        //ReadSkylander(i, 0x2D, skylander.dataBlocks[0x2D]);
-                        //Thread.Sleep(50);
-                        //ReadSkylander(i, 0xA, skylander.dataBlocks[0xA]);
-                        //Thread.Sleep(50);
-                        //ReadSkylander(i, 0x26, skylander.dataBlocks[0x26]);
-                        //Thread.Sleep(50);
-                        //ReadSkylander(i, 0xC, skylander.dataBlocks[0xC]);
-                        //Thread.Sleep(50);
-                        //ReadSkylander(i, 0x28, skylander.dataBlocks[0x28]);
-                        //Thread.Sleep(50);
-                        //ReadSkylander(i, 0xD, skylander.dataBlocks[0xD]);
-                        //Thread.Sleep(50);
-                        //ReadSkylander(i, 0x29, skylander.dataBlocks[0x29]);
-                        //Thread.Sleep(50);
-                        //ReadSkylander(i, 0xE, skylander.dataBlocks[0xE]);
-                        //Thread.Sleep(50);
-                        //ReadSkylander(i, 0x2A, skylander.dataBlocks[0x2A]);
-                        //Thread.Sleep(50);
-                        //ReadSkylander(i, 0x12, skylander.dataBlocks[0x12]);
-                        //Thread.Sleep(50);
-                        //ReadSkylander(i, 0x2E, skylander.dataBlocks[0x2E]);
-                        //Thread.Sleep(50);
-                        //ReadSkylander(i, 0x14, skylander.dataBlocks[0x14]);
-                        //Thread.Sleep(50);
-                        //ReadSkylander(i, 0x30, skylander.dataBlocks[0x30]);
 
+                        skylander.DecryptAllBlocks();   // decrypt once; the accessors read decryptedBlocks
 
                         int money = skylander.GetMoney();
-                        
+
                         byte[] character = new byte[4];
                         character[0] = 0;
                         character[1] = 0;
@@ -813,8 +906,8 @@ namespace Com.Skylanders.Kiosk
                         int game = skylander.GetYearCode();
                         int decoId = skylander.GetDecoId();
 
-                        byte[] nameBlock1 = skylander.DecryptBlock(0xA);
-                        byte[] nameBlock2 = skylander.DecryptBlock(0xC);
+                        byte[] nameBlock1 = skylander.decryptedBlocks[0xA];
+                        byte[] nameBlock2 = skylander.decryptedBlocks[0xC];
 
                         byte[] all = new byte[30];
                         Array.Copy(nameBlock1, 0, all, 0, 16);
@@ -822,7 +915,7 @@ namespace Com.Skylanders.Kiosk
 
                         string name = Encoding.Unicode.GetString(all);
 
-                        byte[] firstUsedBlock = skylander.DecryptBlock(0xE);
+                        byte[] firstUsedBlock = skylander.decryptedBlocks[0xE];
 
                         Debug.WriteLine("Name (Block 0xA) = " + name);
 
@@ -938,6 +1031,279 @@ namespace Com.Skylanders.Kiosk
                 HidApi.hid_free_enumeration(list);
             }
             return present;
+        }
+
+        public static ushort ComputeCrc16CcittFalse(ReadOnlySpan<byte> data)
+        {
+            ushort crc = 0xFFFF;
+
+            foreach (byte b in data)
+            {
+                crc ^= (ushort)(b << 8);
+
+                for (int i = 0; i < 8; i++)
+                {
+                    if ((crc & 0x8000) != 0)
+                        crc = (ushort)((crc << 1) ^ 0x1021);
+                    else
+                        crc <<= 1;
+                }
+            }
+
+            return crc;
+        }
+
+        static readonly int[] region1BlockOffsets = { 0x0, 0x1, 0x2, 0x4, 0x5, 0x6, 0x8 };
+
+        public static void GenerateRegion1Checksums(byte[][] region1Blocks)
+        {
+            byte[] region = new byte[0x70];
+            for (int i = 0; i < 7; i++)
+                Array.Copy(region1Blocks[i], 0, region, i * 16, 16);
+
+            byte[] crcAData = new byte[0x30 + 0xE0];
+            Array.Copy(region, 0x40, crcAData, 0, 0x30);
+            BinaryPrimitives.WriteUInt16LittleEndian(region1Blocks[0].AsSpan(0x0A, 2), ComputeCrc16CcittFalse(crcAData));
+
+            BinaryPrimitives.WriteUInt16LittleEndian(region1Blocks[0].AsSpan(0x0C, 2), ComputeCrc16CcittFalse(region.AsSpan(0x10, 0x30)));
+
+            byte[] headerData = new byte[16];
+            Array.Copy(region1Blocks[0], headerData, 0x0E);
+            headerData[0x0E] = 0x05;
+            headerData[0x0F] = 0x00;
+            BinaryPrimitives.WriteUInt16LittleEndian(region1Blocks[0].AsSpan(0x0E, 2), ComputeCrc16CcittFalse(headerData));
+        }
+
+        public static void GenerateRegion2Checksum(byte[][] region2Blocks)
+        {
+            byte[] covered = new byte[2 + 0x3E];
+            covered[0] = 0x06;
+            covered[1] = 0x01;
+            byte[] region = new byte[0x40];
+            for (int i = 0; i < 4; i++)
+                Array.Copy(region2Blocks[i], 0, region, i * 16, 16);
+            Array.Copy(region, 0x02, covered, 2, 0x3E);
+            BinaryPrimitives.WriteUInt16LittleEndian(region2Blocks[0].AsSpan(0x00, 2), ComputeCrc16CcittFalse(covered));
+        }
+
+        private static bool IsAllZero(byte[] block)
+        {
+            foreach (byte b in block)
+                if (b != 0) return false;
+            return true;
+        }
+
+        static readonly int[] region2BlockOffsets = { 0x0, 0x1, 0x3, 0x4 };
+
+        private static byte[] BlockAsRead(SkylanderOnPortal skylander, int block)
+        {
+            return IsAllZero(skylander.dataBlocks[block]) ? new byte[16] : skylander.DecryptBlock(block);
+        }
+
+        private static int AreaInUseAsRead(SkylanderOnPortal skylander, int areaA, int areaB, int sequenceOffset)
+        {
+            byte sequenceA = BlockAsRead(skylander, areaA)[sequenceOffset];
+            byte sequenceB = BlockAsRead(skylander, areaB)[sequenceOffset];
+            byte difference = (byte)(sequenceA - sequenceB);
+            return (difference > 0 && difference < 0x80) ? areaA : areaB;
+        }
+
+        internal static (int[] blocks, byte[][] data) BuildRegion1Write(SkylanderOnPortal skylander)
+        {
+            int activeArea = AreaInUseAsRead(skylander, 0x8, 0x24, 0x09);
+            int targetArea = activeArea == 0x8 ? 0x24 : 0x8;
+
+            
+            skylander.decryptedBlocks[targetArea][0x9] = (byte)(skylander.decryptedBlocks[activeArea][0x9] + 1);
+
+            byte[][] asRead = new byte[7][];
+            for (int i = 0; i < 7; i++)
+                asRead[i] = BlockAsRead(skylander, activeArea + region1BlockOffsets[i]);
+            ushort storedA = BinaryPrimitives.ReadUInt16LittleEndian(asRead[0].AsSpan(0x0A, 2));
+            GenerateRegion1Checksums(asRead);
+            if (BinaryPrimitives.ReadUInt16LittleEndian(asRead[0].AsSpan(0x0A, 2)) != storedA)
+                throw new InvalidOperationException("Region 1 does not match the standard checksum layout (Creation Crystal, or unread blocks). Nothing written.");
+
+            byte[][] plain = new byte[7][];
+            for (int i = 0; i < 7; i++)
+                plain[i] = (byte[])skylander.decryptedBlocks[activeArea + region1BlockOffsets[i]].Clone();
+            
+            plain[0][0x09] = (byte)(asRead[0][0x09] + 1);
+                        
+            GenerateRegion1Checksums(plain);
+
+            int[] blocks = new int[7];
+            byte[][] data = new byte[7][];
+            for (int i = 0; i < 7; i++)
+            {
+                int source = (i + 1) % 7;
+                blocks[i] = targetArea + region1BlockOffsets[source];
+                data[i] = skylander.EncryptBlock(blocks[i], plain[source]);
+            }
+            return (blocks, data);
+        }
+
+        internal static (int[] blocks, byte[][] data) BuildRegion2Write(SkylanderOnPortal skylander)
+        {
+            int activeArea = AreaInUseAsRead(skylander, 0x11, 0x2D, 0x02);
+            int targetArea = activeArea == 0x11 ? 0x2D : 0x11;
+
+            byte[][] asRead = new byte[4][];
+            for (int i = 0; i < 4; i++)
+                asRead[i] = BlockAsRead(skylander, activeArea + region2BlockOffsets[i]);
+            ushort storedChecksum = BinaryPrimitives.ReadUInt16LittleEndian(asRead[0].AsSpan(0x00, 2));
+            GenerateRegion2Checksum(asRead);
+            if (BinaryPrimitives.ReadUInt16LittleEndian(asRead[0].AsSpan(0x00, 2)) != storedChecksum)
+                throw new InvalidOperationException("The region 2 area in use does not have a valid checksum (Creation Crystal, Spyro's Adventure or blank figure). Nothing written.");
+
+            byte[][] plain = new byte[4][];
+            for (int i = 0; i < 4; i++)
+                plain[i] = (byte[])skylander.decryptedBlocks[activeArea + region2BlockOffsets[i]].Clone();
+            plain[0][0x02] = (byte)(asRead[0][0x02] + 1);
+            GenerateRegion2Checksum(plain);
+
+            int[] blocks = new int[4];
+            byte[][] data = new byte[4][];
+            for (int i = 0; i < 4; i++)
+            {
+                int source = (i + 1) % 4;
+                blocks[i] = targetArea + region2BlockOffsets[source];
+                data[i] = skylander.EncryptBlock(blocks[i], plain[source]);
+            }
+            return (blocks, data);
+        }
+
+        private bool WriteRegionBlocks(SkylanderOnPortal skylander, int[] blocks, byte[][] data, int sourceArea, int[] offsets, string name)
+        {
+            bool written = true;
+            for (int i = 0; i < blocks.Length; i++)
+            {
+                if (!WriteSkylander(skylander.index, blocks[i], data[i]))
+                {
+                    Debug.WriteLine(string.Format("{0}: write to block 0x{1:X2} failed; the figure still uses its previous data.", name, blocks[i]));
+                    written = false;
+                    break;
+                }
+                Array.Copy(data[i], skylander.dataBlocks[blocks[i]], 16);
+                skylander.UpdateDecryptedBlock(blocks[i]);
+            }
+
+            foreach (int offset in offsets)
+                skylander.UpdateDecryptedBlock(sourceArea + offset);
+            return written;
+        }
+
+        public bool WriteRegion1(SkylanderOnPortal skylander)
+        {
+            int sourceArea = AreaInUseAsRead(skylander, 0x8, 0x24, 0x09);
+            var (blocks, data) = BuildRegion1Write(skylander);
+            return WriteRegionBlocks(skylander, blocks, data, sourceArea, region1BlockOffsets, "WriteRegion1");
+        }
+
+        public static byte[][] GetRegion1Blocks(SkylanderOnPortal skylander)
+        {
+            int activeArea = AreaInUseAsRead(skylander, 0x8, 0x24, 0x09);
+            byte[][] blocks = new byte[7][];
+            for (int i = 0; i < 7; i++)
+                blocks[i] = (byte[])skylander.decryptedBlocks[activeArea + region1BlockOffsets[i]].Clone();
+            return blocks;
+        }
+
+        public bool WriteRegion1(SkylanderOnPortal skylander, byte[][] editedRegion1Blocks)
+        {
+            int activeArea = AreaInUseAsRead(skylander, 0x8, 0x24, 0x09);
+            for (int i = 0; i < 7; i++)
+                Array.Copy(editedRegion1Blocks[i], skylander.decryptedBlocks[activeArea + region1BlockOffsets[i]], 16);
+
+            try
+            {
+                return WriteRegion1(skylander);
+            }
+            catch
+            {
+                foreach (int offset in region1BlockOffsets)
+                    skylander.UpdateDecryptedBlock(activeArea + offset);
+                throw;
+            }
+        }
+
+        public bool WriteRegion2(SkylanderOnPortal skylander)
+        {
+            int sourceArea = AreaInUseAsRead(skylander, 0x11, 0x2D, 0x02);
+            var (blocks, data) = BuildRegion2Write(skylander);
+            return WriteRegionBlocks(skylander, blocks, data, sourceArea, region2BlockOffsets, "WriteRegion2");
+        }
+
+        public static byte[][] GetRegion2Blocks(SkylanderOnPortal skylander)
+        {
+            int activeArea = AreaInUseAsRead(skylander, 0x11, 0x2D, 0x02);
+            byte[][] blocks = new byte[4][];
+            for (int i = 0; i < 4; i++)
+                blocks[i] = (byte[])skylander.decryptedBlocks[activeArea + region2BlockOffsets[i]].Clone();
+            return blocks;
+        }
+
+        public bool WriteRegion2(SkylanderOnPortal skylander, byte[][] editedRegion2Blocks)
+        {
+            if (editedRegion2Blocks == null || editedRegion2Blocks.Length != 4)
+                throw new ArgumentException("Region 2 is exactly 4 blocks.", nameof(editedRegion2Blocks));
+            foreach (byte[] block in editedRegion2Blocks)
+                if (block == null || block.Length != 16)
+                    throw new ArgumentException("Each region 2 block must be exactly 16 bytes.", nameof(editedRegion2Blocks));
+
+            int activeArea = AreaInUseAsRead(skylander, 0x11, 0x2D, 0x02);
+            for (int i = 0; i < 4; i++)
+                Array.Copy(editedRegion2Blocks[i], skylander.decryptedBlocks[activeArea + region2BlockOffsets[i]], 16);
+
+            try
+            {
+                return WriteRegion2(skylander);
+            }
+            catch
+            {
+                foreach (int offset in region2BlockOffsets)
+                    skylander.UpdateDecryptedBlock(activeArea + offset);
+                throw;
+            }
+        }
+
+        public bool WriteSkylander(int index, int block, byte[] blockData)
+        {
+            byte[] writeCommand = new byte[0x20];
+            byte[] readCommand = new byte[0x20];
+
+            writeCommand[0] = (byte)'W';
+            writeCommand[1] = (byte)(0x10 + index);
+            writeCommand[2] = (byte)(block);
+
+            Array.Copy(blockData, 0, writeCommand, 3, 16);
+
+            ReadPortalCheckOperation characterWriteCheckOperation =
+                (write, read) => ((read[0] == write[0] && (read[1] == write[1] || read[1] == 0x01) && read[2] == write[2]));
+
+            if (WriteCommand(writeCommand, readCommand, characterWriteCheckOperation, 50000))
+            {
+                byte[] tmpBlockData = new byte[16];
+
+                // Wait before reading the block as sometimes the portal can return a false positive and you get a block full of zeros!
+                Thread.Sleep(50);
+
+                ReadSkylander(index, block, tmpBlockData);
+
+                {
+
+                }
+                Debug.WriteLine("");
+
+                foreach (byte b in tmpBlockData)
+                    Debug.Write(string.Format("{0:X2} ", b));
+
+                Debug.WriteLine("");
+
+                return true;
+            }
+
+            return false;
         }
     }
 }

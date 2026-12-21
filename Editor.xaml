@@ -1,0 +1,52 @@
+﻿<Window x:Class="Com.Skylanders.Kiosk.Editor"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Com.Skylanders.Kiosk"
+        mc:Ignorable="d"
+        Title="Editor" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="142*"/>
+            <RowDefinition Height="75*"/>
+        </Grid.RowDefinitions>
+        <TextBox x:Name ="goldValue" HorizontalAlignment="Left" Margin="165,50,0,0" TextWrapping="Wrap"  VerticalAlignment="Top" Width="158"/>
+        <Button Content="Save" HorizontalAlignment="Left" Margin="25,50,0,0" VerticalAlignment="Top" Height="18" Width="107" Click="GoldWrite"/>
+        <TextBlock HorizontalAlignment="Left" Margin="165,35,0,0" TextWrapping="Wrap" Text="Enter gold value bellow" VerticalAlignment="Top" Width="158"/>
+        <Button Content="Save" HorizontalAlignment="Left" Margin="25,100,0,0" VerticalAlignment="Top" Width="107" Click="ExperienceSave"/>
+        <Button Content="Save" HorizontalAlignment="Left" Margin="25,150,0,0" VerticalAlignment="Top" Width="107" Click="CumulativeTimeSave"/>
+        <Button Content="Save" HorizontalAlignment="Left" Margin="25,200,0,0" VerticalAlignment="Top" Width="107" Click="HatValueSave"/>
+        <Button Content="Save" HorizontalAlignment="Left" Margin="25,250,0,0" VerticalAlignment="Top" Width="107" Click="NicknameSave"/>
+        <Button Content="Save" HorizontalAlignment="Left" Margin="25,30,0,0" VerticalAlignment="Top" Width="107" Click="LastUsedValueSave" Grid.Row="1"/>
+        <Button Content="Save" HorizontalAlignment="Left" Margin="25,80,0,0" VerticalAlignment="Top" Width="107" Click="HeroPointsValueSave" Grid.Row="1"/>
+        <Button Content="Save" HorizontalAlignment="Left" Margin="450,50,0,0" VerticalAlignment="Top" Width="107" Click="TimesOwnerChangedValueSave"/>
+        <Button Content="Save" HorizontalAlignment="Left" Margin="450,100,0,0" VerticalAlignment="Top" Width="107" Click="LastResetValueSave"/>
+        <Button Content="Save" HorizontalAlignment="Left" Margin="450,150,0,0" VerticalAlignment="Top" Width="107" Click="TrinketValueSave"/>
+        <TextBox x:Name ="experienceValue" HorizontalAlignment="Left" Margin="165,100,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="158"/>
+        <TextBox x:Name ="cumulativeTimeValue" HorizontalAlignment="Left" Margin="165,150,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="158"/>
+        <TextBox x:Name ="hatValue" HorizontalAlignment="Left" Margin="165,200,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="158"/>
+        <TextBox x:Name ="nicknameValue" HorizontalAlignment="Left" Margin="165,250,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="158"/>
+        <TextBox x:Name ="lastUsedValue" HorizontalAlignment="Left" Margin="165,30,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="158" Grid.Row="1"/>
+        <TextBox x:Name ="heroPointsValue" HorizontalAlignment="Left" Margin="165,80,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="158" Grid.Row="1"/>
+        <TextBox x:Name ="timesOwnerChangedValue" HorizontalAlignment="Left" Margin="590,50,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="158"/>
+        <TextBox x:Name ="lastResetValue" HorizontalAlignment="Left" Margin="590,100,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="158"/>
+        <TextBox x:Name ="trinketValue" HorizontalAlignment="Left" Margin="590,150,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="158"/>
+        <Button Content="Write" HorizontalAlignment="Center" Margin="0,30,0,0" Grid.Row="1" VerticalAlignment="Top" Click="sendWriteCommand"/>
+        <TextBlock HorizontalAlignment="Left" Margin="165,84,0,0" TextWrapping="Wrap" Text="Enter experiece value bellow" VerticalAlignment="Top" Width="158"/>
+        <TextBlock HorizontalAlignment="Left" Margin="165,0,0,0" TextWrapping="Wrap" Text="Enter cumulative time" VerticalAlignment="Center" Width="158"/>
+        <TextBlock HorizontalAlignment="Left" Margin="165,184,0,0" TextWrapping="Wrap" Text="Enter hat ID" VerticalAlignment="Top" RenderTransformOrigin="-0.142,-0.478" Width="158"/>
+        <TextBlock HorizontalAlignment="Left" Margin="165,234,0,0" TextWrapping="Wrap" Text="Enter nickname" VerticalAlignment="Top" Width="158"/>
+        <TextBlock HorizontalAlignment="Left" Margin="165,14,0,0" TextWrapping="Wrap" Text="Enter last time used" VerticalAlignment="Top" Width="158" Grid.Row="1"/>
+        <TextBlock HorizontalAlignment="Left" Margin="165,64,0,0" TextWrapping="Wrap" Text="Enter hero points" VerticalAlignment="Top" Width="158" Grid.Row="1"/>
+        <TextBlock HorizontalAlignment="Left" Margin="590,134,0,0" TextWrapping="Wrap" Text="Enter trinket ID" VerticalAlignment="Top" Width="158"/>
+        <TextBlock HorizontalAlignment="Left" Margin="590,84,0,0" TextWrapping="Wrap" Text="Enter last reset date ddmmy" VerticalAlignment="Top" Width="158"/>
+        <TextBlock HorizontalAlignment="Left" Margin="590,34,0,0" TextWrapping="Wrap" Text="Enter times owner changed" VerticalAlignment="Top" Width="158"/>
+        <TextBlock HorizontalAlignment="Left" Margin="25,113,0,0" TextWrapping="Wrap" Text="Any dates are in the format minute.hour.day.month.year. Example 53.19.7.9.2013" VerticalAlignment="Top" Grid.Row="1" Width="624"/>
+        <Button Content="Refresh" HorizontalAlignment="Left" Margin="437,30,0,0" Grid.Row="1" VerticalAlignment="Top" Click="Refresh"/>
+        <TextBlock x:Name ="writeStatus" HorizontalAlignment="Left" Margin="384,278,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Grid.RowSpan="2" Width="144"/>
+
+
+
+    </Grid>
+</Window>

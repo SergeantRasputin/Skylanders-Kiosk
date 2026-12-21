@@ -1654,7 +1654,99 @@
           "variant": "Normal",
           "gameOfOrigin": "SWAP Force",
           "gimmick": "SWAP Force"
+        },
+	      {
+          "characterId": 3300,
+          "variantId": 8192,
+          "figure": "sheep-wreck-island",
+          "name": "Sheep Wreck Island",
+          "element": "None",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Expansion Pack"
+        },
+	      {
+          "characterId": 3301,
+          "variantId": 8192,
+          "figure": "tower-of-time",
+          "name": "Tower Of Time",
+          "element": "None",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Expansion Pack"
+        },
+	      {
+          "characterId": 3302,
+          "variantId": 8192,
+          "figure": "fiery-forge",
+          "name": "Fiery Forge",
+          "element": "None",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Expansion Pack"
+        },
+	      {
+          "characterId": 3303,
+          "variantId": 8192,
+          "figure": "arkeyan-crossbow",
+          "name": "Arkeyan Crossbow",
+          "element": "None",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Expansion Pack"
+        },
+	      {
+    	    "characterId": 3200,
+    	    "variantId": 8192,
+    	    "figure": "battle-hammer",
+    	    "name": "Battle Hammer",
+    	    "element": "None",
+    	    "variant": "Normal",
+    	    "gameOfOrigin": "SWAP Force",
+    	    "gimmick": "Magic Item"
+  	    },
+        {
+          "characterId": 3201,
+          "variantId": 8192,
+          "figure": "sky-diamond",
+          "name": "Sky Diamond",
+          "element": "None",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Magic Item"
+        },
+        {
+          "characterId": 3202,
+          "variantId": 8192,
+          "figure": "platinum-sheep",
+          "name": "Platinum Sheep",
+          "element": "None",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Magic Item"
+        },
+        {
+          "characterId": 3203,
+          "variantId": 8192,
+          "figure": "groove-machine",
+          "name": "Groove Machine",
+          "element": "None",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Magic Item"
+        },
+        {
+          "characterId": 3204,
+          "variantId": 8192,
+          "figure": "ufo-hat",
+          "name": "UFO Hat",
+          "element": "None",
+          "variant": "Normal",
+          "gameOfOrigin": "SWAP Force",
+          "gimmick": "Magic Item"
         }
+
+
       ],
       "variants": [
         {
@@ -2084,9 +2176,9 @@
         },
         {
           "characterId": 3004,
-          "variantId": 13313,
+          "variantId": 14337,
           "figure": "fryno-series-2",
-          "name": "Fryno",
+          "name": "Hog Wild Fryno",
           "element": "Fire",
           "variant": "Normal",
           "gameOfOrigin": "Trap Team",
@@ -3031,6 +3123,86 @@
           "variant": "Normal",
           "gameOfOrigin": "Trap Team",
           "gimmick": "Trap"
+        },
+	      {
+          "characterId": 230,
+          "variantId": 12288,
+          "figure": "hand-of-fate",
+          "name": "Hand of Fate",
+          "element": "None",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Magic Item"
+        },
+        {
+          "characterId": 231,
+          "variantId": 12288,
+          "figure": "piggy-bank",
+          "name": "Piggy Bank",
+          "element": "None",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Magic Item"
+        },
+        {
+          "characterId": 232,
+          "variantId": 12288,
+          "figure": "rocket-ram",
+          "name": "Rocket Ram",
+          "element": "None",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Magic Item"
+        },
+        {
+          "characterId": 233,
+          "variantId": 12288,
+          "figure": "tiki-speaky",
+          "name": "Tiki Speaky",
+          "element": "None",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Magic Item"
+        },
+        {
+          "characterId": 305,
+          "variantId": 12288,
+          "figure": "mirror-of-mystery",
+          "name": "Mirror of Mystery",
+          "element": "None",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Magic Item"
+        },
+        {
+          "characterId": 306,
+          "variantId": 12288,
+          "figure": "nightmare-express",
+          "name": "Nightmare Express",
+          "element": "None",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Magic Item"
+        },
+        {
+          "characterId": 307,
+          "variantId": 12800,
+          "figure": "sunscraper-spire",
+          "name": "Sunscraper Spire",
+          "element": "None",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Magic Item"
+        },
+        {
+          "characterId": 308,
+          "variantId": 12800,
+          "figure": "midnight-museum",
+          "name": "Midnight Museum",
+          "element": "None",
+          "variant": "Normal",
+          "gameOfOrigin": "Trap Team",
+          "gimmick": "Magic Item"
         }
       ],
       "variants": [
@@ -3183,7 +3355,17 @@
           "variant": "Nitro",
           "gameOfOrigin": "Trap Team",
           "gimmick": "Trap Master"
-        }
+        },
+	      {
+    	    "characterId": 230,
+    	    "variantId": 13315,
+    	    "figure": "legendary-hand-of-fate",
+    	    "name": "Legendary Hand of Fate",
+    	    "element": "None",
+    	    "variant": "Legendary",
+    	    "gameOfOrigin": "Trap Team",
+    	    "gimmick": "Magic Item"
+ 	       }
       ]
     },
     {
@@ -3261,7 +3443,7 @@
         },
         {
           "characterId": 3422,
-          "variantId": 16670,
+          "variantId": 16640,
           "figure": "deep-dive-gill-grunt",
           "name": "Deep Dive Gill Grunt",
           "element": "Water",
@@ -3331,7 +3513,7 @@
         },
         {
           "characterId": 3423,
-          "variantId": 16670,
+          "variantId": 16640,
           "figure": "turbo-charge-donkey-kong",
           "name": "Turbo Charge Donkey Kong",
           "element": "Life",
@@ -3657,7 +3839,7 @@
         },
         {
           "characterId": 3423,
-          "variantId": 17696,
+          "variantId": 17666,
           "name": "Dark Turbo Charge Donkey Kong",
           "element": "Life",
           "variant": "Dark"
@@ -4158,7 +4340,7 @@
         {
           "characterId": 680,
           "variantId": 20996,
-          "figure": "magic-creation-crystal-pyramid",
+          "figure": "magic-pyramid",
           "name": "Magic Creation Crystal (Pyramid)",
           "element": "Magic",
           "variant": "Normal",
@@ -4168,7 +4350,7 @@
         {
           "characterId": 680,
           "variantId": 21000,
-          "figure": "magic-creation-crystal-lantern",
+          "figure": "magic-lantern",
           "name": "Magic Creation Crystal (Lantern)",
           "element": "Magic",
           "variant": "Normal",
@@ -4178,7 +4360,7 @@
         {
           "characterId": 680,
           "variantId": 21019,
-          "figure": "magic-creation-crystal-claw",
+          "figure": "magic-claw",
           "name": "Magic Creation Crystal (Claw)",
           "element": "Magic",
           "variant": "Normal",
@@ -4188,7 +4370,7 @@
         {
           "characterId": 681,
           "variantId": 21012,
-          "figure": "water-creation-crystal-armor",
+          "figure": "water-armor",
           "name": "Water Creation Crystal (Armor)",
           "element": "Water",
           "variant": "Normal",
@@ -4198,7 +4380,7 @@
         {
           "characterId": 681,
           "variantId": 21016,
-          "figure": "water-creation-crystal-fanged",
+          "figure": "water-fanged",
           "name": "Water Creation Crystal (Fanged)",
           "element": "Water",
           "variant": "Normal",
@@ -4208,7 +4390,7 @@
         {
           "characterId": 681,
           "variantId": 21020,
-          "figure": "water-creation-crystal-rocket",
+          "figure": "water-rocket",
           "name": "Water Creation Crystal (Rocket)",
           "element": "Water",
           "variant": "Normal",
@@ -4218,7 +4400,7 @@
         {
           "characterId": 682,
           "variantId": 20994,
-          "figure": "air-creation-crystal-angel",
+          "figure": "air-angel",
           "name": "Air Creation Crystal (Angel)",
           "element": "Air",
           "variant": "Normal",
@@ -4228,7 +4410,7 @@
         {
           "characterId": 682,
           "variantId": 20999,
-          "figure": "air-creation-crystal-lantern",
+          "figure": "air-lantern",
           "name": "Air Creation Crystal (Lantern)",
           "element": "Air",
           "variant": "Normal",
@@ -4238,7 +4420,7 @@
         {
           "characterId": 683,
           "variantId": 21001,
-          "figure": "undead-creation-crystal-lantern",
+          "figure": "undead-lantern",
           "name": "Undead Creation Crystal (Lantern)",
           "element": "Undead",
           "variant": "Normal",
@@ -4248,7 +4430,7 @@
         {
           "characterId": 683,
           "variantId": 21015,
-          "figure": "undead-creation-crystal-fanged",
+          "figure": "undead-fanged",
           "name": "Undead Creation Crystal (Fanged)",
           "element": "Undead",
           "variant": "Normal",
@@ -4258,7 +4440,7 @@
         {
           "characterId": 683,
           "variantId": 21017,
-          "figure": "undead-creation-crystal-claw",
+          "figure": "undead-claw",
           "name": "Undead Creation Crystal (Claw)",
           "element": "Undead",
           "variant": "Normal",
@@ -4268,7 +4450,7 @@
         {
           "characterId": 684,
           "variantId": 21005,
-          "figure": "tech-creation-crystal-reactor",
+          "figure": "tech-reactor",
           "name": "Tech Creation Crystal (Reactor)",
           "element": "Tech",
           "variant": "Normal",
@@ -4278,7 +4460,7 @@
         {
           "characterId": 684,
           "variantId": 21013,
-          "figure": "tech-creation-crystal-armor",
+          "figure": "tech-armor",
           "name": "Tech Creation Crystal (Armor)",
           "element": "Tech",
           "variant": "Normal",
@@ -4288,7 +4470,7 @@
         {
           "characterId": 685,
           "variantId": 21007,
-          "figure": "fire-creation-crystal-reactor",
+          "figure": "fire-reactor",
           "name": "Fire Creation Crystal (Reactor)",
           "element": "Fire",
           "variant": "Normal",
@@ -4298,7 +4480,7 @@
         {
           "characterId": 685,
           "variantId": 21009,
-          "figure": "fire-creation-crystal-acorn",
+          "figure": "fire-acorn",
           "name": "Fire Creation Crystal (Acorn)",
           "element": "Fire",
           "variant": "Normal",
@@ -4308,7 +4490,7 @@
         {
           "characterId": 686,
           "variantId": 21011,
-          "figure": "earth-creation-crystal-armor",
+          "figure": "earth-armor",
           "name": "Earth Creation Crystal (Armor)",
           "element": "Earth",
           "variant": "Normal",
@@ -4318,7 +4500,7 @@
         {
           "characterId": 686,
           "variantId": 21021,
-          "figure": "earth-creation-crystal-rocket",
+          "figure": "earth-rocket",
           "name": "Earth Creation Crystal (Rocket)",
           "element": "Earth",
           "variant": "Normal",
@@ -4328,7 +4510,7 @@
         {
           "characterId": 687,
           "variantId": 21008,
-          "figure": "life-creation-crystal-acorn",
+          "figure": "life-acorn",
           "name": "Life Creation Crystal (Acorn)",
           "element": "Life",
           "variant": "Normal",
@@ -4338,7 +4520,7 @@
         {
           "characterId": 687,
           "variantId": 21018,
-          "figure": "life-creation-crystal-claw",
+          "figure": "life-claw",
           "name": "Life Creation Crystal (Claw)",
           "element": "Life",
           "variant": "Normal",
@@ -4348,7 +4530,7 @@
         {
           "characterId": 687,
           "variantId": 21022,
-          "figure": "life-creation-crystal-rocket",
+          "figure": "life-rocket",
           "name": "Life Creation Crystal (Rocket)",
           "element": "Life",
           "variant": "Normal",
@@ -4358,7 +4540,7 @@
         {
           "characterId": 687,
           "variantId": 21023,
-          "figure": "life-creation-crystal-rune",
+          "figure": "life-rune",
           "name": "Life Creation Crystal (Rune)",
           "element": "Life",
           "variant": "Normal",
@@ -4368,7 +4550,7 @@
         {
           "characterId": 688,
           "variantId": 20998,
-          "figure": "dark-creation-crystal-pyramid",
+          "figure": "dark-pyramid",
           "name": "Dark Creation Crystal (Pyramid)",
           "element": "Dark",
           "variant": "Normal",
@@ -4378,7 +4560,7 @@
         {
           "characterId": 688,
           "variantId": 21002,
-          "figure": "dark-creation-crystal-rune",
+          "figure": "dark-rune",
           "name": "Dark Creation Crystal (Rune)",
           "element": "Dark",
           "variant": "Normal",
@@ -4388,7 +4570,7 @@
         {
           "characterId": 688,
           "variantId": 21006,
-          "figure": "dark-creation-crystal-reactor",
+          "figure": "dark-reactor",
           "name": "Dark Creation Crystal (Reactor)",
           "element": "Dark",
           "variant": "Normal",
@@ -4398,7 +4580,7 @@
         {
           "characterId": 689,
           "variantId": 21003,
-          "figure": "light-creation-crystal-rune",
+          "figure": "light-rune",
           "name": "Light Creation Crystal (Rune)",
           "element": "Light",
           "variant": "Normal",
@@ -4408,7 +4590,7 @@
         {
           "characterId": 689,
           "variantId": 21014,
-          "figure": "light-creation-crystal-fanged",
+          "figure": "light-fanged",
           "name": "Light Creation Crystal (Fanged)",
           "element": "Light",
           "variant": "Normal",
@@ -4560,7 +4742,7 @@
         {
           "characterId": 680,
           "variantId": 22024,
-          "figure": "legendary-magic-creation-crystal-lantern",
+          "figure": "legendary-magic-lantern",
           "name": "Legendary Magic Creation Crystal (Lantern)",
           "element": "Magic",
           "variant": "Legendary",
@@ -4570,7 +4752,7 @@
         {
           "characterId": 687,
           "variantId": 22032,
-          "figure": "legendary-life-creation-crystal-acorn",
+          "figure": "legendary-life-acorn",
           "name": "Legendary Life Creation Crystal (Acorn)",
           "element": "Life",
           "variant": "Legendary",
@@ -4580,7 +4762,7 @@
         {
           "characterId": 689,
           "variantId": 22038,
-          "figure": "legendary-light-creation-crystal-fanged",
+          "figure": "legendary-light-fanged",
           "name": "Legendary Light Creation Crystal (Fanged)",
           "element": "Light",
           "variant": "Legendary",
