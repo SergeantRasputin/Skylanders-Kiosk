@@ -13,8 +13,11 @@ This is a project we've been working on since March of this year and I'm surpris
 -It allows you to edit the data on a figure
 <img width="778" height="442" alt="image" src="https://github.com/user-attachments/assets/ecf8bc4b-bad6-4696-88a1-6be3ef0d4cbe" />
 
+-It can display your collection
+<img width="2488" height="1214" alt="image" src="https://github.com/user-attachments/assets/7dd674ab-976f-4e17-9c24-38615b758fb4" />
 
-There are more features planned such as a collection tracker and a challenge run manager
+-You can attempt a Skylanders gacha\
+<img width="757" height="489" alt="image" src="https://github.com/user-attachments/assets/e9a9b46a-fafa-441c-837e-2484d29d963e" />
 
 
 I'll now go on to explain how the current features work
@@ -39,7 +42,13 @@ if region 2 is in use or not. Region 2 contains everything added in games after 
 prevent any damage to the figure although i do plan on adding a way to allow for people to force the write to happen anyways. Currently on normal figure such as series 2 double trouble and be edited as other figures like traps or vehicles have a different data layout. Anything from Imaginators also has additional
 encryption that currently cannot by bypassed.
 
+## Collection Displayer
 
+There's nothing complicated here. It just iterates thorugh your OwnedSkylanders JSON and then displays each figure in there as a image button
+
+## Challenge Manager
+
+After you've ticked some boxes and create your new run it searched through your OwnedSkylanders JSON to find all figures for the games you selected. initially all of them will be in the catagory of unobtained but after you roll a figure it'll be moved to obtained. when you roll it fist checks to see if you have enough money. If you do it'll take the correct amount from the figure on the portal and randomly pick a figure from unobtained.
 
 
 ## How to edit a figure using the editor window
@@ -58,12 +67,16 @@ Max Times Owner Changed: 255\
 Max Trinket Id: 33\
 For any dates please use a normal date and you should be fine\
 
-Step 1: Refresh the window <img width="777" height="409" alt="image" src="https://github.com/user-attachments/assets/1af1fe3a-f08a-46e9-b763-2a3f507d9ea1" />
+Step 1: Refresh the window\
+<img width="777" height="409" alt="image" src="https://github.com/user-attachments/assets/1af1fe3a-f08a-46e9-b763-2a3f507d9ea1" />
 
-Step 2: Enter the new value <img width="776" height="406" alt="image" src="https://github.com/user-attachments/assets/52709b04-a4b4-4479-b566-fe61b5af5261" />
+Step 2: Enter the new value\
+<img width="776" height="406" alt="image" src="https://github.com/user-attachments/assets/52709b04-a4b4-4479-b566-fe61b5af5261" />
 
-Step 3: Press the save button next to that value <img width="776" height="406" alt="image" src="https://github.com/user-attachments/assets/9d666a07-b4a1-4162-9961-ec95ae2202c6" />
+Step 3: Press the save button next to that value\
+<img width="776" height="406" alt="image" src="https://github.com/user-attachments/assets/9d666a07-b4a1-4162-9961-ec95ae2202c6" />
 
-Step 4: When ready press the write button <img width="776" height="406" alt="image" src="https://github.com/user-attachments/assets/171e447d-4ab2-4d91-8909-e02228246015" />
+Step 4: When ready press the write button\
+<img width="776" height="406" alt="image" src="https://github.com/user-attachments/assets/171e447d-4ab2-4d91-8909-e02228246015" />
 
 
