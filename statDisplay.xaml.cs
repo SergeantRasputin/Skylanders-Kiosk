@@ -203,13 +203,13 @@ namespace Com.Skylanders.Kiosk
                 DisplayStats(mySkylanderPortal);
             }
         }
-        private void OnWindowActivated(object? sender, EventArgs e)
+        private void OnWindowActivated(object sender, EventArgs e)
         {
             var hwnd = new WindowInteropHelper(this).Handle;
             SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
         }
 
-        private void OnWindowDeactivated(object? sender, EventArgs e)
+        private void OnWindowDeactivated(object sender, EventArgs e)
         {
             var hwnd = new WindowInteropHelper(this).Handle;
             SetWindowPos(hwnd, HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);

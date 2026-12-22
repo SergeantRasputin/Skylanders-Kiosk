@@ -657,5 +657,13 @@ namespace Com.Skylanders.Kiosk
             CollectionViewer collectionScreen = new CollectionViewer();
             collectionScreen.Show();
         }
+
+        private void Button_Click_3(object sender, RoutedEventArgs e)
+        {
+            ChallengeMenu challengeMenu = new ChallengeMenu(mySkylanderPortal);
+            challengeMenu.Show();
+        }
+
+        
     }
 }
