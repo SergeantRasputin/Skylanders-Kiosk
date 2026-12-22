@@ -47,15 +47,30 @@ namespace Com.Skylanders.Kiosk
                 onPortal = parentWindow.myPortal;
             }
             region1 = SkylanderPortal.GetRegion1Blocks(onPortal.skylandersOnPortal[0]);
-            foreach (var skylander in onPortal.skylandersOnPortal)
-            {
-                if (skylander.GetMoney() >= 500)
-                    BinaryPrimitives.WriteUInt16LittleEndian(region1[0].AsSpan(0x03, 2), (ushort) (skylander.GetMoney() - 500));
-            }
-            onPortal.WriteRegion1(onPortal.skylandersOnPortal[0], region1);
             JsonNode root = JsonNode.Parse(File.ReadAllText(selectedFile));
             JsonArray unobtained = root["unobtainedFigures"].AsArray();
             JsonArray obtained = root["obtainedFigures"].AsArray();
+
+            if (obtained.Count == 0)
+            {
+                MessageBox.Show("free roll");
+            }
+            else
+            {
+                foreach (var skylander in onPortal.skylandersOnPortal)
+                {
+                    if (skylander.GetMoney() >= 500)
+                    {
+                        BinaryPrimitives.WriteUInt16LittleEndian(region1[0].AsSpan(0x03, 2), (ushort)(skylander.GetMoney() - 500));
+                        onPortal.WriteRegion1(onPortal.skylandersOnPortal[0], region1);
+                    }
+                    else
+                    {
+                        MessageBox.Show("Go get more gold");
+                        return;
+                    }
+                }
+            }
 
             if (unobtained.Count == 0)
             {
@@ -77,6 +92,7 @@ namespace Com.Skylanders.Kiosk
                 figureImage.Source = new BitmapImage(new Uri(figureImagePath, UriKind.Absolute));
             }
             reward.Text = "You got: " + characterName;
+            obtainedList.Text = string.Join(Environment.NewLine, obtained.Select(item => item["characterName"]?.ToString()));
         }
     }
 }

@@ -7,10 +7,16 @@
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
-        <TextBlock HorizontalAlignment="Left" Margin="661,67,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Height="373" Width="107"/>
+
         <Button Content="Menu" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top" Width="84" Click="Menu"/>
         <Button Content="Roll!" HorizontalAlignment="Center" Margin="0,402,0,0" VerticalAlignment="Top" Width="111" Click="Roll"/>
         <Image x:Name="figureImage" HorizontalAlignment="Left" Height="157" Margin="322,186,0,0" VerticalAlignment="Top" Width="149"/>
         <TextBlock x:Name="reward" HorizontalAlignment="Center" Margin="0,364,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="111"/>
+        <TextBlock HorizontalAlignment="Left" Margin="10,424,0,0" TextWrapping="Wrap" Text="A Skylander must always be on  the portal when doing a roll" VerticalAlignment="Top" Width="330"/>
+        <ScrollViewer Margin="661,67,0,0"  Height="373"  Width="107" VerticalScrollBarVisibility="Auto">
+            <TextBlock x:Name="obtainedList" TextWrapping="Wrap" Text=""/>
+        </ScrollViewer>
+        <TextBlock HorizontalAlignment="Left" Margin="10,360,0,0" TextWrapping="Wrap" Text="Wait until you get told you don't have enough gold or, for the reward to be shown before removing the skylander from the portal. Not following this could result in your figure becoming corrupted." VerticalAlignment="Top" Width="312"/>
+        <TextBlock HorizontalAlignment="Left" Margin="690,51,0,0" TextWrapping="Wrap" Text="Obtained Figures" VerticalAlignment="Top" Width="100"/>
     </Grid>
 </UserControl>

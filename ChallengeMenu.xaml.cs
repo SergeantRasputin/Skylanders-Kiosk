@@ -14,9 +14,6 @@ using System.Windows.Shapes;
 
 namespace Com.Skylanders.Kiosk
 {
-    /// <summary>
-    /// Interaction logic for ChallengeMenu.xaml
-    /// </summary>
     public partial class ChallengeMenu : Window
     {
         public SkylanderPortal myPortal { get; private set; }
