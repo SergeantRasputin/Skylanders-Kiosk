@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.Linq;
@@ -34,7 +34,7 @@ namespace Com.Skylanders.Kiosk
 
         private void Menu(object sender, RoutedEventArgs e)
         {
-            if (Window.GetWindow(this) is ChallengeMenu parentWindow)
+            if (ChallengeMenu.FindHost(this) is ChallengeMenu parentWindow)
             {
                 parentWindow.MainContentArea.Content = new ChallengeMainMenu();
             }
@@ -42,7 +42,7 @@ namespace Com.Skylanders.Kiosk
 
         private void Roll(object sender, RoutedEventArgs e)
         {
-            if (Window.GetWindow(this) is ChallengeMenu parentWindow)
+            if (ChallengeMenu.FindHost(this) is ChallengeMenu parentWindow)
             {
                 onPortal = parentWindow.myPortal;
             }

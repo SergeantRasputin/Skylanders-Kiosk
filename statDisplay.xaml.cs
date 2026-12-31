@@ -22,20 +22,9 @@ using System.Windows.Threading;
 
 namespace Com.Skylanders.Kiosk
 {
-    public partial class statDisplay : Window
+    public partial class statDisplay : UserControl
     {
         private DispatcherTimer refreshTimer;
-        private static readonly IntPtr HWND_TOPMOST = new IntPtr(-1);
-        private static readonly IntPtr HWND_NOTOPMOST = new IntPtr(-2);
-        private static readonly IntPtr HWND_BOTTOM = new IntPtr(1);
-        private const uint SWP_NOSIZE = 0x0001;
-        private const uint SWP_NOMOVE = 0x0002;
-        private const uint SWP_NOACTIVATE = 0x0010;
-
-        [DllImport("user32.dll", SetLastError = true)]
-        private static extern bool SetWindowPos(
-        IntPtr hWnd, IntPtr hWndInsertAfter, int X, int Y, int cx, int cy, uint uFlags);
-
         public statDisplay(SkylanderPortal mySkylanderPortal)
         {
             InitializeComponent();
@@ -43,14 +32,16 @@ namespace Com.Skylanders.Kiosk
             refreshTimer = new DispatcherTimer();
             refreshTimer.Interval = TimeSpan.FromMilliseconds(200);
             refreshTimer.Tick += (sender, e) => RefreshTimer_Tick(mySkylanderPortal);
-            refreshTimer.Start();
-            this.Activated += OnWindowActivated;
-            this.Deactivated += OnWindowDeactivated;
+            Loaded += (_, _) => refreshTimer.Start();
+            Unloaded += (_, _) => refreshTimer.Stop();
         }
         private int lastStatusId = -1;
 
         private void DisplayStats(SkylanderPortal mySkylanderPortal)
         {
+            Stats.Text = "Place a figure on the portal to see its stats.";
+            Challenges.Text = "";
+            PortraitImage.Source = FigureImage.Source = null;
             int trapHash = String.GetHashCode("Trap");
             int vehicleHash = String.GetHashCode("Vehicle");
             int CYOSHash = String.GetHashCode("CYOS");
@@ -62,10 +53,10 @@ namespace Com.Skylanders.Kiosk
                 {
                     Stats.Text = "Name: " + SkylandersDatabase.GetName(skylander.characterId, skylander.variantId) + Environment.NewLine +
                                  "Nickname: " + skylander.GetVillain(0x9, 0x25)[0] + Environment.NewLine +
-                                 "Is this villain evolved: " + skylander.GetVillain(0x9, 0x25)[2] + Environment.NewLine +
-                                 "Trapped Villain: " + skylander.GetVillain(0x9, 0x25)[1] + Environment.NewLine +
-                                 "Equiped Trinket: " + skylander.GetVillain(0x9, 0x25)[4] + Environment.NewLine +
-                                 "Equiped Hat" + skylander.GetVillain(0x9, 0x25)[3] + Environment.NewLine +
+                                 "Is this Villain evolved: " + Convert.ToBoolean(skylander.GetVillain(0x9, 0x25)[2]) + Environment.NewLine +
+                                 "Trapped Villain: " + Convert.ToBoolean(skylander.GetVillain(0x9, 0x25)[1]) + Environment.NewLine +
+                                 "Equipped Trinket: " + skylander.GetVillain(0x9, 0x25)[4] + Environment.NewLine +
+                                 "Equipped Hat: " + skylander.GetVillain(0x9, 0x25)[3] + Environment.NewLine +
                                  Environment.NewLine + Environment.NewLine + Environment.NewLine +
                                  "Advanced Information" + Environment.NewLine +
                                  "Character ID: " + skylander.characterId + Environment.NewLine +
@@ -79,7 +70,7 @@ namespace Com.Skylanders.Kiosk
                     Stats.Text = "Name: " + SkylandersDatabase.GetName(skylander.characterId, skylander.variantId) + Environment.NewLine +
                                  "Time on the portal: " + skylander.GetCumulativeTime() + Environment.NewLine +
                                  "Last place on the portal: " + skylander.GetLastUsedDate() + Environment.NewLine +
-                                 "PLatform used on: " + skylander.GetPlatform() + Environment.NewLine +
+                                 "Platform used on: " + skylander.GetPlatform() + Environment.NewLine +
                                  "SuperChargers Racing experience " + skylander.GetVehicle()[0] + Environment.NewLine +
                                  "Vehicle flags: " + string.Join(", ", skylander.GetVehicleFlags()) + Environment.NewLine +
                                  "Vehicle decoration: " + skylander.GetVehicle()[1] + Environment.NewLine +
@@ -101,7 +92,7 @@ namespace Com.Skylanders.Kiosk
                     Stats.Text = "Name: " + SkylandersDatabase.GetName(skylander.characterId, skylander.variantId) + Environment.NewLine +
                                  "Time on the portal: " + skylander.GetCumulativeTime() + Environment.NewLine +
                                  "Last place on the portal: " + skylander.GetLastUsedDate() + Environment.NewLine +
-                                 "PLatform used on: " + skylander.GetPlatform() + Environment.NewLine +
+                                 "Platform used on: " + skylander.GetPlatform() + Environment.NewLine +
                                  "Nickname: " + skylander.GetCYOSName() + Environment.NewLine +
                                  "Element: " + SkylandersDatabase.GetElement(skylander.characterId, skylander.variantId) + Environment.NewLine +
                                  "Primary Weapon: " + CYOSData[0] + Environment.NewLine + //0
@@ -159,7 +150,7 @@ namespace Com.Skylanders.Kiosk
                                  "Experience: " + skylander.GetExperience() + Environment.NewLine +
                                  "Time on the portal: " + skylander.GetCumulativeTime() + Environment.NewLine +
                                  "Last place on the portal: " + skylander.GetLastUsedDate() + Environment.NewLine +
-                                 "PLatform used on: " + skylander.GetPlatform() + Environment.NewLine +
+                                 "Platform used on: " + skylander.GetPlatform() + Environment.NewLine +
                                  Environment.NewLine + Environment.NewLine + Environment.NewLine +
                                  "Advanced Information" + Environment.NewLine +
                                  "Character ID: " + skylander.characterId + Environment.NewLine +
@@ -180,13 +171,20 @@ namespace Com.Skylanders.Kiosk
                 if (System.IO.File.Exists(PortraitImagePath))
                 {
                     PortraitImage.Source = new BitmapImage(new Uri(PortraitImagePath, UriKind.Absolute));
-                    FigureImage.Source = new BitmapImage(new Uri(FigureImagePath, UriKind.Absolute));
                 }
                 else
                 {
                     System.Diagnostics.Debug.WriteLine($"Missing image at: {PortraitImagePath}");
-                    System.Diagnostics.Debug.WriteLine($"Missing image at: {FigureImagePath}");
                     PortraitImage.Source = null;
+                }
+                
+                if (System.IO.File.Exists(FigureImagePath))
+                {
+                    FigureImage.Source = new BitmapImage(new Uri(FigureImagePath, UriKind.Absolute));
+                }
+                else
+                {
+                    System.Diagnostics.Debug.WriteLine($"Missing image at: {FigureImagePath}");
                     FigureImage.Source = null;
                 }
 
@@ -202,18 +200,6 @@ namespace Com.Skylanders.Kiosk
                 lastStatusId = currentStatusId;
                 DisplayStats(mySkylanderPortal);
             }
-        }
-        private void OnWindowActivated(object sender, EventArgs e)
-        {
-            var hwnd = new WindowInteropHelper(this).Handle;
-            SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
-        }
-
-        private void OnWindowDeactivated(object sender, EventArgs e)
-        {
-            var hwnd = new WindowInteropHelper(this).Handle;
-            SetWindowPos(hwnd, HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
-            SetWindowPos(hwnd, HWND_BOTTOM, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
         }
     }
 }

@@ -23,13 +23,14 @@ using System.Windows.Threading;
 
 namespace Com.Skylanders.Kiosk
 {
-    public partial class Editor : Window
+    public partial class Editor : UserControl
     {
         private DispatcherTimer refreshTimer;
         private SkylanderPortal mySkylanderPortal;
 
         private byte[][] region1;
         private byte[][] region2;
+        private readonly SkylanderPortal.SkylanderOnPortal figure;
         private byte[][] trap;
 
         private int lastStatusId = -1;
@@ -41,13 +42,16 @@ namespace Com.Skylanders.Kiosk
         {
             InitializeComponent();
             this.mySkylanderPortal = mySkylanderPortal;
+            DataContext = this;
+            figure = mySkylanderPortal.skylandersOnPortal[0];
             region1 = SkylanderPortal.GetRegion1Blocks(mySkylanderPortal.skylandersOnPortal[0]);
             region2 = SkylanderPortal.GetRegion2Blocks(mySkylanderPortal.skylandersOnPortal[0]);
             trap = SkylanderPortal.GetTrapBlocks(mySkylanderPortal.skylandersOnPortal[0]);
             refreshTimer = new DispatcherTimer();
             refreshTimer.Interval = TimeSpan.FromMilliseconds(200);
             refreshTimer.Tick += (sender, e) => RefreshTimer_Tick(mySkylanderPortal);
-            refreshTimer.Start();
+            Loaded += (_, _) => refreshTimer.Start();
+            Unloaded += (_, _) => refreshTimer.Stop();
             determineFigureType();
             writingTo.Text = "Currently editing " + SkylandersDatabase.GetName(mySkylanderPortal.skylandersOnPortal[0].characterId, mySkylanderPortal.skylandersOnPortal[0].variantId);
         }
@@ -58,7 +62,7 @@ namespace Com.Skylanders.Kiosk
             if (currentStatusId != lastStatusId)
             {
                 lastStatusId = currentStatusId;
-                if (mySkylanderPortal.skylandersOnPortal.Count == 0) return;
+                if (!IsOriginalFigurePresent()) return;
                 region1 = SkylanderPortal.GetRegion1Blocks(mySkylanderPortal.skylandersOnPortal[0]);
                 region2 = SkylanderPortal.GetRegion2Blocks(mySkylanderPortal.skylandersOnPortal[0]);
                 trap = SkylanderPortal.GetTrapBlocks(mySkylanderPortal.skylandersOnPortal[0]);
@@ -315,11 +319,24 @@ namespace Com.Skylanders.Kiosk
 
         private void sendWriteCommand(object sender, RoutedEventArgs e)
         {
-            DetermineHowToWrite();
+            if (IsOriginalFigurePresent()) 
+                DetermineHowToWrite();
+        }
+
+        private bool IsOriginalFigurePresent()
+        {
+            if (mySkylanderPortal.skylandersOnPortal.Count == 1 && mySkylanderPortal.skylandersOnPortal[0] == figure)
+                return true;
+
+            writeStatus.Text = "Figure changed. Reopen the Editor tab.";
+            return false;
         }
 
         private void Refresh(object sender, RoutedEventArgs e)
         {
+            if (!IsOriginalFigurePresent()) 
+                return;
+            trap = SkylanderPortal.GetTrapBlocks(figure);
             region1 = SkylanderPortal.GetRegion1Blocks(mySkylanderPortal.skylandersOnPortal[0]);
             region2 = SkylanderPortal.GetRegion2Blocks(mySkylanderPortal.skylandersOnPortal[0]);
             determineFigureType();

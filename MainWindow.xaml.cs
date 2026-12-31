@@ -143,6 +143,8 @@ namespace Com.Skylanders.Kiosk
 
         private void Window_KeyUp(object sender, KeyEventArgs keyEvent)
         {
+            if (Navigation.SelectedIndex != 0) 
+                return;
             if (keyEvent.Key == Key.Space)
             {
                 if (mediaReady)
@@ -182,6 +184,10 @@ namespace Com.Skylanders.Kiosk
                     cfgItm.SetValue(Math.Max(0, cfgItm.GetValue() - 0.1));
                     mediaView.Volume = cfgItm.GetValue();
                 }
+            }
+            else if (keyEvent.Key == Key.T)
+            {
+                Navigation.Visibility = Navigation.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
             }
             else if (keyEvent.Key == Key.Tab) // toggles the list of figure currently on the portal
             {
@@ -233,7 +239,7 @@ namespace Com.Skylanders.Kiosk
                             skylanderNames[textIndex].Text = SkylandersDatabase.GetName(skylander.characterId, skylander.variantId) + " " + skylander.GetMoney();
                             skylanderNames[textIndex].Foreground =
                                 (nameEntry.GetHasVideo() == SkylanderNameDatabase.SkylanderEntry.VideoFileStatus.MISSING
-                                    ? Brushes.Red : Brushes.White);
+                                    ? Brushes.IndianRed : Brushes.LimeGreen);
                         }
                         else
                         {
@@ -635,35 +641,29 @@ namespace Com.Skylanders.Kiosk
             }
         }
 
-        private void Button_Click(object sender, RoutedEventArgs e)
-        {
-            statDisplay statScreen = new statDisplay(mySkylanderPortal);
-            statScreen.Show();
-        }
+        private ChallengeMenu challenges;
 
-        private void Button_Click_1(object sender, RoutedEventArgs e)
+        private void Navigate(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
         {
-            foreach (var skylander in mySkylanderPortal.skylandersOnPortal)
+            if (Page == null || e.OriginalSource != Navigation) 
+                return;
+
+            bool portal = Navigation.SelectedIndex == 0;
+            PortalView.Visibility = portal ? Visibility.Visible : Visibility.Collapsed;
+            Page.Visibility = portal ? Visibility.Collapsed : Visibility.Visible;
+            Page.Child = Navigation.SelectedIndex switch
             {
-                Editor editorScreen = new Editor(mySkylanderPortal);
-                editorScreen.Show();
-                //skylander.EditGold(32000);
-                //mySkylanderPortal.WriteRegion1(skylander);
-            }
+                1 => new statDisplay(mySkylanderPortal),
+                2 when mySkylanderPortal.skylandersOnPortal.Count == 1 => new Editor(mySkylanderPortal),
+                2 => new System.Windows.Controls.TextBlock
+                {
+                    Text = "Place one figure on the portal, then reopen the Editor tab.",
+                    Margin = new Thickness(20)
+                },
+                3 => new CollectionViewer(),
+                4 => challenges ??= new ChallengeMenu(mySkylanderPortal),
+                _ => null
+            };
         }
-
-        private void Button_Click_2(object sender, RoutedEventArgs e)
-        {
-            CollectionViewer collectionScreen = new CollectionViewer();
-            collectionScreen.Show();
-        }
-
-        private void Button_Click_3(object sender, RoutedEventArgs e)
-        {
-            ChallengeMenu challengeMenu = new ChallengeMenu(mySkylanderPortal);
-            challengeMenu.Show();
-        }
-
-        
     }
 }

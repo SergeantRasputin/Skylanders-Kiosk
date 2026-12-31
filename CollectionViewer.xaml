@@ -1,26 +1,26 @@
-﻿<Window x:Class="Com.Skylanders.Kiosk.CollectionViewer"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:Com.Skylanders.Kiosk"
-        mc:Ignorable="d"
-        Title="CollectionViewer" Height="450" Width="800">
+<UserControl x:Class="Com.Skylanders.Kiosk.CollectionViewer"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:local="clr-namespace:Com.Skylanders.Kiosk"
+             mc:Ignorable="d">
     <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <ItemsControl x:Name="Collection" Margin="10">
+        <ItemsControl x:Name="Collection"
+                      Margin="10">
             <ItemsControl.GroupStyle>
                 <GroupStyle>
                     <GroupStyle.HeaderTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding Name}" 
-                                   FontSize="20" 
-                                   FontWeight="Bold" 
-                                   Margin="0,16,0,8" />
+                            <TextBlock Text="{Binding Name}"
+                                       FontSize="20"
+                                       FontWeight="Bold"
+                                       Margin="0,16,0,8"/>
                         </DataTemplate>
                     </GroupStyle.HeaderTemplate>
                     <GroupStyle.Panel>
                         <ItemsPanelTemplate>
-                            <StackPanel Orientation="Vertical" />
+                            <StackPanel Orientation="Vertical"/>
                         </ItemsPanelTemplate>
                     </GroupStyle.Panel>
                 </GroupStyle>
@@ -28,28 +28,33 @@
 
             <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
-                    <WrapPanel Orientation="Horizontal" />
+                    <WrapPanel Orientation="Horizontal"/>
                 </ItemsPanelTemplate>
             </ItemsControl.ItemsPanel>
 
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
                     <Button Click="SkylanderButton_Click"
-                        Tag="{Binding}"
-                        Cursor="Hand"
-                        Width="90" Height="90" Margin="6">
+                            Tag="{Binding}"
+                            Cursor="Hand"
+                            Width="90"
+                            Height="90"
+                            Margin="6">
                         <Button.ToolTip>
                             <ToolTip>
                                 <StackPanel Margin="2">
-                                    <TextBlock Text="{Binding DisplayTitle}" FontWeight="Bold" FontSize="14" />
-                                    <TextBlock Text="{Binding Gold, StringFormat='Gold: {0:N0}'}" />
-                                    <TextBlock Text="{Binding Xp, StringFormat='XP: {0:N0}'}" />
+                                    <TextBlock Text="{Binding DisplayTitle}"
+                                               FontWeight="Bold"
+                                               FontSize="14"/>
+                                    <TextBlock Text="{Binding Gold, StringFormat='Gold: {0:N0}'}"/>
+                                    <TextBlock Text="{Binding Xp, StringFormat='XP: {0:N0}'}"/>
                                 </StackPanel>
                             </ToolTip>
                         </Button.ToolTip>
                         <Button.Template>
                             <ControlTemplate TargetType="Button">
-                                <Image Source="{Binding ImagePath}" Stretch="Uniform" />
+                                <Image Source="{Binding ImagePath}"
+                                       Stretch="Uniform"/>
                             </ControlTemplate>
                         </Button.Template>
                     </Button>
@@ -57,4 +62,4 @@
             </ItemsControl.ItemTemplate>
         </ItemsControl>
     </ScrollViewer>
-</Window>
+</UserControl>

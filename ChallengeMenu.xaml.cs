@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -14,8 +14,15 @@ using System.Windows.Shapes;
 
 namespace Com.Skylanders.Kiosk
 {
-    public partial class ChallengeMenu : Window
+    public partial class ChallengeMenu : UserControl
     {
+        internal static ChallengeMenu FindHost(DependencyObject child)
+        {
+            while (child != null && child is not ChallengeMenu)
+                child = VisualTreeHelper.GetParent(child);
+            return child as ChallengeMenu;
+        }
+
         public SkylanderPortal myPortal { get; private set; }
         public ChallengeMenu(SkylanderPortal mySkylanderPortal)
         {

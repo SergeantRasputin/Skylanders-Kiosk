@@ -6,7 +6,6 @@ using System.Linq;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using System.Text.Json.Nodes;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -187,7 +186,7 @@ namespace Com.Skylanders.Kiosk
             if (existingRuns.SelectedItem is string selectedName)
             {
                 selectedFile = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Resources", "challengeRuns", selectedName + ".json");
-                if (Window.GetWindow(this) is ChallengeMenu parentWindow)
+                if (ChallengeMenu.FindHost(this) is ChallengeMenu parentWindow)
                 {
                     parentWindow.MainContentArea.Content = new ChallengeDisplay(selectedFile);
                 }

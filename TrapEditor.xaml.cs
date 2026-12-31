@@ -59,7 +59,7 @@ namespace Com.Skylanders.Kiosk
             TrinketID3.ItemsSource = SkylandersDatabase.GetAllTrinkets();
             TrinketID4.ItemsSource = SkylandersDatabase.GetAllTrinkets();
             TrinketID5.ItemsSource = SkylandersDatabase.GetAllTrinkets();
-            if (Window.GetWindow(this) is Editor parent)
+            if (DataContext is Editor parent)
             {
                 checkBoxes = parent.GetIsTrueTrap();
                 IsEvolved0.IsChecked = checkBoxes[0];
@@ -130,7 +130,7 @@ namespace Com.Skylanders.Kiosk
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            if (Window.GetWindow(this) is Editor parent)
+            if (DataContext is Editor parent)
             {
                 parent.SaveTrapEdits(VillainID0.Text, (int)HatId0.SelectedValue, (int)TrinketID0.SelectedValue, Nickname0.Text, IsEvolved0.IsChecked ?? false,
                                     VillainID1.Text, (int)HatId1.SelectedValue, (int)TrinketID1.SelectedValue, Nickname1.Text, IsEvolved1.IsChecked ?? false,

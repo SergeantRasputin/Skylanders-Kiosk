@@ -30,7 +30,7 @@ namespace Com.Skylanders.Kiosk
 
         private void ForwardEdits(object sender, RoutedEventArgs e)
         {
-            if (Window.GetWindow(this) is Editor parent)
+            if (DataContext is Editor parent)
             {
                 parent.SaveEdits(goldValue.Text, experienceValue.Text, cumulativeTimeValue.Text, hatValue.Text, nicknameValue.Text, lastUsedValue.Text, heroPointsValue.Text, timesOwnerChangedValue.Text, lastResetValue.Text, trinketValue.Text);
             }

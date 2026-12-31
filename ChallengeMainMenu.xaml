@@ -1,26 +1,73 @@
 ﻿<UserControl x:Class="Com.Skylanders.Kiosk.ChallengeMainMenu"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:Com.Skylanders.Kiosk"
-             mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-        <ComboBox x:Name="existingRuns" HorizontalAlignment="Center" Margin="0,188,0,0" VerticalAlignment="Top" Width="120" SelectionChanged="ComboBox_SelectionChanged"/>
-        <Label Content="Welcome To The Challenge Menu" HorizontalAlignment="Center" Margin="0,44,0,0" VerticalAlignment="Top" Width="186"/>
-        <TextBlock HorizontalAlignment="Center" Margin="0,154,0,0" TextWrapping="Wrap" Text="Please select an existing challenge run" VerticalAlignment="Top" Width="208"/>
-        <TextBlock HorizontalAlignment="Center" Margin="0,225,0,0" TextWrapping="Wrap" Text="Or create a new run" VerticalAlignment="Top" Width="108"/>
-        <TextBlock HorizontalAlignment="Left" Margin="22,225,0,0" TextWrapping="Wrap" Text="When creating your challenge run please select the games you want to include. When you have created your run you will be given 1 free roll for a Skylander from your collection that is also in one of the games you selected.  To obtain more figures you should place a figure with enough gold to play the gacha and then press the roll button. It'll then give you another figure and mark it as being collected so you won't get it again." VerticalAlignment="Top" Height="173" Width="245"/>
-        <CheckBox Content="Spyros Adventure" HorizontalAlignment="Left" Margin="346,256,0,0" VerticalAlignment="Top" Checked="WithSSA" Unchecked="WithoutSSA"/>
-        <CheckBox Content="Giants" HorizontalAlignment="Left" Margin="346,276,0,0" VerticalAlignment="Top" Checked="WithSG" Unchecked="WithoutSG"/>
-        <CheckBox Content="Imaginators" HorizontalAlignment="Left" Margin="346,356,0,0" VerticalAlignment="Top" Checked="WithSI" Unchecked="WithoutSI"/>
-        <CheckBox Content="superChargers" HorizontalAlignment="Left" Margin="346,336,0,0" VerticalAlignment="Top" Checked="WithSSC" Unchecked="WithoutSSC"/>
-        <CheckBox Content="Trap team" HorizontalAlignment="Left" Margin="346,316,0,0" VerticalAlignment="Top" Checked="WithSTT" Unchecked="WithoutSTT"/>
-        <CheckBox Content="Swap-Force" HorizontalAlignment="Left" Margin="346,296,0,0" VerticalAlignment="Top" Checked="WithSSF" Unchecked="WithoutSSF"/>
-        <Button Content="Create Run" HorizontalAlignment="Left" Margin="346,420,0,0" VerticalAlignment="Top" Width="114" Click="Button_Click"/>
-        <TextBox x:Name="fileName" HorizontalAlignment="Left" Margin="343,397,0,0" TextWrapping="Wrap" Text="exampleFileName" VerticalAlignment="Top" Width="120"/>
-        <TextBlock HorizontalAlignment="Center" Margin="0,376,0,0" TextWrapping="Wrap" Text="Enter a file name" VerticalAlignment="Top" Width="108"/>
-
-    </Grid>
+             mc:Ignorable="d"
+             d:DesignHeight="450"
+             d:DesignWidth="800">
+        <StackPanel Width="480"
+                        VerticalAlignment="Top"
+                        Margin="0,16">
+                <TextBlock Text="Challenge runs"
+                           FontSize="26"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,24"/>
+                <TextBlock Text="Continue a run"
+                           FontSize="18"
+                           FontWeight="SemiBold"/>
+                <ComboBox x:Name="existingRuns"
+                          Margin="0,12,0,24"
+                          Padding="6"
+                          SelectionChanged="ComboBox_SelectionChanged"/>
+                <TextBlock Text="How to play"
+                           FontSize="16"
+                           FontWeight="SemiBold"/>
+                <TextBlock TextWrapping="Wrap"
+                           LineHeight="21"
+                           Margin="0,8,0,0"
+                           Text="Choose the games to include. Your first roll is free and gives you a Skylander from your collection that appears in one of those games."/>
+                <TextBlock TextWrapping="Wrap"
+                           LineHeight="21"
+                           Margin="0,10,0,24"
+                           Text="For another roll, place a figure with enough gold on the portal and select Roll. Each figure can only be drawn once per run."/>
+                <TextBlock Text="Create a run"
+                           FontSize="18"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,8"/>
+                <CheckBox Content="Spyro's Adventure"
+                          Checked="WithSSA"
+                          Unchecked="WithoutSSA"
+                          Margin="0,4"/>
+                <CheckBox Content="Giants"
+                          Checked="WithSG"
+                          Unchecked="WithoutSG"
+                          Margin="0,4"/>
+                <CheckBox Content="Swap Force"
+                          Checked="WithSSF"
+                          Unchecked="WithoutSSF"
+                          Margin="0,4"/>
+                <CheckBox Content="Trap Team"
+                          Checked="WithSTT"
+                          Unchecked="WithoutSTT"
+                          Margin="0,4"/>
+                <CheckBox Content="SuperChargers"
+                          Checked="WithSSC"
+                          Unchecked="WithoutSSC"
+                          Margin="0,4"/>
+                <CheckBox Content="Imaginators"
+                          Checked="WithSI"
+                          Unchecked="WithoutSI"
+                          Margin="0,4"/>
+                <TextBlock Text="File name"
+                           Margin="0,14,0,6"/>
+                <TextBox x:Name="fileName"
+                         Text="exampleFileName"
+                         Padding="6"/>
+                <Button Content="Create Run"
+                        Margin="0,12,0,0"
+                        Padding="10,8"
+                        Click="Button_Click"/>
+        </StackPanel>
 </UserControl>

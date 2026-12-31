@@ -13,13 +13,11 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.IO;
-using System.Text.Json.Nodes;
 
 namespace Com.Skylanders.Kiosk
 {
-    public partial class CollectionViewer : Window
+    public partial class CollectionViewer : UserControl
     {
-
         public class SkylanderButton
         {
             public int Year { get; set; }
@@ -43,10 +41,9 @@ namespace Com.Skylanders.Kiosk
         }
 
         public void GetImageButtons()
-            {
+        {
             string filePath = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "OwnedSkylanders.json");
             JsonNode root = JsonNode.Parse(File.ReadAllText(filePath));
-
 
             string[] categories = { "normalFigures", "variants", "traps", "vehicles", "CYOS" };
             var buttonList = new List<SkylanderButton>();

@@ -27,7 +27,7 @@ namespace Com.Skylanders.Kiosk
 
         private void ForwardVehicleWrite(object sender, RoutedEventArgs e)
         {
-            if (Window.GetWindow(this) is Editor parent)
+            if (DataContext is Editor parent)
             {
                 parent.SaveVehicleEdits(gearbitsValue.Text, neonValue.Text, decorationValue.Text, topperValue.Text, shoutValue.Text);
             }
