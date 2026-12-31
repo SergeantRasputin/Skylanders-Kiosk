@@ -42,7 +42,7 @@ namespace Com.Skylanders.Kiosk
             DisplayStats(mySkylanderPortal);
             refreshTimer = new DispatcherTimer();
             refreshTimer.Interval = TimeSpan.FromMilliseconds(200);
-            refreshTimer.Tick += (sender, e) => RefreshTimer_Tick(mySkylanderPortal, 50);
+            refreshTimer.Tick += (sender, e) => RefreshTimer_Tick(mySkylanderPortal);
             refreshTimer.Start();
             this.Activated += OnWindowActivated;
             this.Deactivated += OnWindowDeactivated;
@@ -193,7 +193,7 @@ namespace Com.Skylanders.Kiosk
             }
         }
 
-        private void RefreshTimer_Tick(SkylanderPortal mySkylanderPortal, int number)
+        private void RefreshTimer_Tick(SkylanderPortal mySkylanderPortal)
         {
             if (mySkylanderPortal == null) return;
             int currentStatusId = mySkylanderPortal.Status();

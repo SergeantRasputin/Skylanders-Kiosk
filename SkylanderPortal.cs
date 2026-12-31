@@ -3,6 +3,7 @@ using System.Buffers.Binary;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 using System.Reflection.Metadata.Ecma335;
 using System.Security.Cryptography;
 using System.Text;
@@ -331,6 +332,11 @@ namespace Com.Skylanders.Kiosk
             {
                 byte[] decryptedBlock = decryptedBlocks[DetermineBlockToRead(0x8, 0x24)];
                 return decryptedBlock[0x1];
+            }
+            internal int GetVillainVariantID()
+            {
+                byte[] decryptedBlock = decryptedBlocks[DetermineBlockToRead(0x8, 0x24)];
+                return decryptedBlock[0x7];
             }
 
             internal ArrayList GetVillain(byte block1, byte block2)
@@ -841,10 +847,13 @@ namespace Com.Skylanders.Kiosk
         {
             int changes = lastReadSkylandersRequest ^ lastStatusRequest;
             int[] dataBlocks = {
-                0, 1, 0x24, 0x8, 0x9, 0x25, 0x11, 0x2D, 0xA, 0x26, 0xC,
-                0x28, 0xD, 0x29, 0xE, 0x2A, 0x12, 0x2E, 0x14, 0x30, 0x15,
-                0x16, 0x18, 0x31, 0x32, 0x34,
-                0x10, 0x2C 
+                0, 1, 0x08, 0x09, 0x0A, 0x0C, 0x0D, 0x0E, 0x10, 0x11, 0x12,
+                0x14, 0x15, 0x16, 0x18, 0x19, 0x1A, 0x1C, 0x1D, 0x1E,
+                0x20, 0x21, 0x22,
+
+                0x24, 0x25, 0x26, 0x28, 0x29, 0x2A, 0x2C, 0x2D, 0x2E,
+                0x30, 0x31, 0x32, 0x34, 0x35, 0x36, 0x38, 0x39, 0x3A,
+                0x3C, 0x3D, 0x3E
             };
 
             for (int i = 0; i < 16; i++)
@@ -1304,6 +1313,115 @@ namespace Com.Skylanders.Kiosk
             }
 
             return false;
+        }
+
+        private static readonly int[] TrapBlockOffsets =
+        [
+            0x00,
+            0x01, 0x02, 0x04,
+            0x05, 0x06,
+            0x08, 0x09, 0x0A,
+            0x0C, 0x0D, 0x0E,
+            0x10, 0x11, 0x12,
+            0x14, 0x15, 0x16,
+            0x18, 0x19, 0x1A
+        ];
+
+        public static void GenerateTrapChecksums(byte[][] trapBlocks)
+        {
+            byte[] region = new byte[0x140];
+            for (int i = 0; i < 20; i++)
+                Array.Copy(trapBlocks[i], 0, region, i * 16, 16);
+            
+            BinaryPrimitives.WriteUInt16LittleEndian(trapBlocks[0].AsSpan(0x0C, 2), ComputeCrc16CcittFalse(region.AsSpan(0x10, 0x30)));
+
+            byte[] crc40Data = new byte[0x110];
+            Array.Copy(region, 0x40, crc40Data, 0, 0x100);
+            BinaryPrimitives.WriteUInt16LittleEndian(trapBlocks[0].AsSpan(0x0A, 2), ComputeCrc16CcittFalse(crc40Data));
+
+            byte[] headerData = new byte[16];
+            Array.Copy(trapBlocks[0], headerData, 0x0E);
+            headerData[0x0E] = 0x05;
+            headerData[0x0F] = 0x00;
+            BinaryPrimitives.WriteUInt16LittleEndian(trapBlocks[0].AsSpan(0x0E, 2), ComputeCrc16CcittFalse(headerData));
+
+
+        }
+
+        internal static (int[] blocks, byte[][] data) BuildTrapWrite(SkylanderOnPortal skylander)
+        {
+            int activeArea = AreaInUseAsRead(skylander, 0x8, 0x24, 0x9);
+            int targetArea = activeArea == 0x8 ? 0x24 : 0x8;
+
+            skylander.decryptedBlocks[targetArea][0x9] = (byte)(skylander.decryptedBlocks[activeArea][0x9] + 1);
+
+            byte[][] asRead = new byte[20][];
+            for (int i = 0; i < 20; i++)
+                asRead[i] = skylander.DecryptBlock(activeArea + TrapBlockOffsets[i]);
+
+            ushort storedA = BinaryPrimitives.ReadUInt16LittleEndian(asRead[0].AsSpan(0xA, 2));
+            ushort storedC = BinaryPrimitives.ReadUInt16LittleEndian(asRead[0].AsSpan(0xC, 2));
+            ushort storedE = BinaryPrimitives.ReadUInt16LittleEndian(asRead[0].AsSpan(0x0E, 2));
+            GenerateTrapChecksums(asRead);
+
+            if (BinaryPrimitives.ReadUInt16LittleEndian(asRead[0].AsSpan(0xA, 2)) != storedA ||
+                BinaryPrimitives.ReadUInt16LittleEndian(asRead[0].AsSpan(0xC, 2)) != storedC)
+            {
+                throw new InvalidOperationException("Trap checksum verification failed (unread blocks or mismatched layout). Nothing written.");
+            }
+
+            byte[][] plain = new byte[TrapBlockOffsets.Length][];
+            for (int i = 0; i < TrapBlockOffsets.Length; i++)
+                plain[i] = (byte[])skylander.decryptedBlocks[activeArea + TrapBlockOffsets[i]].Clone();
+
+            plain[0][0x9] = (byte)(asRead[0][0x9] + 1);
+            GenerateTrapChecksums(plain);
+
+            int count = TrapBlockOffsets.Length;
+            int[] blocks = new int[count];
+            byte[][] data = new byte[count][];
+            for (int i = 0; i < count; i++)
+            {
+                int source = (i + 1) % count;
+                blocks[i] = targetArea + TrapBlockOffsets[source];
+                data[i] = skylander.EncryptBlock(blocks[i], plain[source]);
+            }
+
+            return (blocks, data);
+        }
+
+        public static byte[][] GetTrapBlocks(SkylanderOnPortal skylander)
+        {
+            int activeArea = AreaInUseAsRead(skylander, 0x8, 0x24, 0x09);
+            byte[][] blocks = new byte[20][];
+            for (int i = 0; i < 20; i++)
+                blocks[i] = (byte[])skylander.decryptedBlocks[activeArea + TrapBlockOffsets[i]].Clone();
+            return blocks;
+        }
+
+        public bool WriteTrap(SkylanderOnPortal skylander)
+        {
+            int sourceArea = AreaInUseAsRead(skylander, 0x8, 0x24, 0x09);
+            var (blocks, data) = BuildTrapWrite(skylander);
+            return WriteRegionBlocks(skylander, blocks, data, sourceArea, TrapBlockOffsets, "WriteTrap");
+        }
+
+        public bool WriteTrap(SkylanderOnPortal skylander, byte[][] editedTrapBlocks)
+        {
+            int activeArea = AreaInUseAsRead(skylander, 0x8, 0x24, 0x09);
+            for (int i = 0; i < 20; i++)
+                Array.Copy(editedTrapBlocks[i], skylander.decryptedBlocks[activeArea + TrapBlockOffsets[i]], 16);
+
+            try
+            {
+                return WriteTrap(skylander);
+            }
+            catch
+            {
+                foreach (int offset in TrapBlockOffsets)
+                    skylander.UpdateDecryptedBlock(activeArea + offset);
+                throw;
+            }
         }
     }
 }

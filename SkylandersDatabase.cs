@@ -31,14 +31,39 @@ public class SkylandersDatabase
         
     }
 
+
+    
+
+    public class Hats
+    {
+        public string name { get; set; }
+        public int id { get; set; }
+    }
+
+    public class Trinkets
+    {
+        public string name { get; set; }
+        public int id { get; set; }
+    }
+
+    private static List<Hats> hatData;
+    private static List<Trinkets> trinketData;
     private static SkylanderListRoot skylanderData;
 
     static SkylandersDatabase()
     {
-        string listFilePath = Path.Combine(AppContext.BaseDirectory, "Resources", "SkylanderList.json");
-        string jsonString = File.ReadAllText(listFilePath);
+        string characterListFilePath = Path.Combine(AppContext.BaseDirectory, "Resources", "SkylanderList.json");
+        string characterJsonString = File.ReadAllText(characterListFilePath);
         var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
-        skylanderData = JsonSerializer.Deserialize<SkylanderListRoot>(jsonString, options);
+        skylanderData = JsonSerializer.Deserialize<SkylanderListRoot>(characterJsonString, options);
+
+        string hatListFilePath = Path.Combine(AppContext.BaseDirectory, "Resources", "HatList.json");
+        string hatJsonString = File.ReadAllText(hatListFilePath);
+        hatData = JsonSerializer.Deserialize<List<Hats>>(hatJsonString, options);
+
+        string trinketListFilePath = Path.Combine(AppContext.BaseDirectory, "Resources", "TrinketList.json");
+        string trinketJsonString = File.ReadAllText(trinketListFilePath);
+        trinketData = JsonSerializer.Deserialize<List<Trinkets>>(trinketJsonString, options);
     }
 
     public static string GetFigureName(int characterId, int variantId)
@@ -144,5 +169,41 @@ public class SkylandersDatabase
         return "No figure with this character and variant ID were found";
     }
 
-    
+    public static String GetHatName(int hatID)
+    {
+        foreach (Hats hat in hatData)
+        {
+            if (hat.id == hatID )
+            {
+                return hat.name;
+            }
+        }
+
+        return "no hat with the ID " + hatID + " has been found";
+    }
+
+    public static String GetTrinketName(int trinketID)
+    {
+        foreach (Trinkets trinket in trinketData)
+        {
+            if (trinket.id == trinketID)
+            {
+                return trinket.name;
+            }
+        }
+
+        return "no hat with the ID " + trinketID + " has been found";
+    }
+
+    public static List<Hats> GetAllHats()
+    {
+        return hatData;
+    }
+
+    public static List<Trinkets> GetAllTrinkets()
+    {
+        return trinketData;
+    }
+
+
 }

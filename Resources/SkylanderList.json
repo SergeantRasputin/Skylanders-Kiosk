@@ -3775,120 +3775,22 @@
       ],
       "variants": [
         {
-          "characterId": 3413,
-          "variantId": 17667,
-          "name": "Legendary Hurricane Jet-Vac",
-          "element": "Air",
-          "variant": "Legendary"
-        },
-        {
-          "characterId": 3411,
-          "variantId": 17666,
-          "name": "Steel Plated Smash Hit",
-          "element": "Earth",
-          "variant": "Steel Plated"
-        },
-        {
-          "characterId": 3412,
-          "variantId": 17666,
-          "name": "Dark Spitfire",
+          "characterId": 3224,
+          "variantId": 16388,
+          "figure": "event-exclusive-hot-streak",
+          "name": "Event Exclusive Hot Streak",
           "element": "Fire",
-          "variant": "Dark"
-        },
-        {
-          "characterId": 3424,
-          "variantId": 17696,
-          "name": "Dark Hammer Slam Bowser",
-          "element": "Fire",
-          "variant": "Dark"
-        },
-        {
-          "characterId": 3425,
-          "variantId": 17696,
-          "name": "Missile-Tow Dive-Clops",
-          "element": "Water",
-          "variant": "Missile-Tow"
-        },
-        {
-          "characterId": 3402,
-          "variantId": 17666,
-          "name": "Power Blue Splat",
-          "element": "Magic",
-          "variant": "Power Blue"
-        },
-        {
-          "characterId": 3420,
-          "variantId": 17666,
-          "name": "Birthday Bash Big Bubble Pop Fizz",
-          "element": "Magic",
-          "variant": "Birthday Bash"
-        },
-        {
-          "characterId": 3414,
-          "variantId": 17666,
-          "name": "Power Blue Double Dare Trigger Happy",
-          "element": "Tech",
-          "variant": "Power Blue"
-        },
-        {
-          "characterId": 3415,
-          "variantId": 17666,
-          "name": "Dark Super Shot Stealth Elf",
-          "element": "Life",
-          "variant": "Dark"
-        },
-        {
-          "characterId": 3423,
-          "variantId": 17666,
-          "name": "Dark Turbo Charge Donkey Kong",
-          "element": "Life",
-          "variant": "Dark"
-        },
-        {
-          "characterId": 3428,
-          "variantId": 17666,
-          "name": "Eggcited Thrillipede",
-          "element": "Life",
-          "variant": "Eggcited"
-        },
-        {
-          "characterId": 3400,
-          "variantId": 17666,
-          "name": "Frightful Fiesta",
-          "element": "Undead",
-          "variant": "Frightful"
-        },
-        {
-          "characterId": 3417,
-          "variantId": 17667,
-          "name": "Legendary Bone Bash Roller Brawl",
-          "element": "Undead",
-          "variant": "Legendary"
-        },
-        {
-          "characterId": 3426,
-          "variantId": 17667,
-          "name": "Legendary Astroblast",
-          "element": "Light",
-          "variant": "Legendary"
-        },
-      {
-          "characterId": 3221,
-          "variantId": 16414,
-          "figure": "bronze-tomb-buggy",
-          "name": "Bronze Tomb Buggy",
-          "element": "Undead",
-          "variant": "Chase",
+          "variant": "Event Exclusive",
           "gameOfOrigin": "SuperChargers",
           "gimmick": "Vehicle"
         },
         {
-          "characterId": 3223,
-          "variantId": 16414,
-          "figure": "patina-burn-cycle",
-          "name": "Patina Burn-Cycle",
+          "characterId": 3224,
+          "variantId": 16415,
+          "figure": "mobile-hot-streak",
+          "name": "Mobile Hot Streak",
           "element": "Fire",
-          "variant": "Chase",
+          "variant": "Mobile",
           "gameOfOrigin": "SuperChargers",
           "gimmick": "Vehicle"
         },
@@ -3898,17 +3800,17 @@
           "figure": "dark-hot-streak",
           "name": "Dark Hot Streak",
           "element": "Fire",
-          "variant": "In-Game",
+          "variant": "Dark",
           "gameOfOrigin": "SuperChargers",
           "gimmick": "Vehicle"
         },
         {
           "characterId": 3224,
-          "variantId": 16388,
-          "figure": "event-exclusive-hot-streak",
-          "name": "Event Exclusive Hot Streak",
+          "variantId": 17423,
+          "figure": "instant-hot-streak",
+          "name": "Instant Hot Streak",
           "element": "Fire",
-          "variant": "In-Game",
+          "variant": "Instant",
           "gameOfOrigin": "SuperChargers",
           "gimmick": "Vehicle"
         },
@@ -3918,7 +3820,7 @@
           "figure": "golden-hot-streak",
           "name": "Golden Hot Streak",
           "element": "Fire",
-          "variant": "In-Game",
+          "variant": "Golden",
           "gameOfOrigin": "SuperChargers",
           "gimmick": "Vehicle"
         },
@@ -3928,7 +3830,17 @@
           "figure": "nitro-stealth-stinger",
           "name": "Nitro Stealth Stinger",
           "element": "Life",
-          "variant": "In-Game",
+          "variant": "Nitro",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3228,
+          "variantId": 17423,
+          "figure": "instant-stealth-stinger",
+          "name": "Instant Stealth Stinger",
+          "element": "Life",
+          "variant": "Instant",
           "gameOfOrigin": "SuperChargers",
           "gimmick": "Vehicle"
         },
@@ -3938,7 +3850,27 @@
           "figure": "spring-ahead-dive-bomber",
           "name": "Spring Ahead Dive Bomber",
           "element": "Water",
-          "variant": "In-Game",
+          "variant": "Spring Ahead",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3231,
+          "variantId": 17423,
+          "figure": "instant-dive-bomber",
+          "name": "Instant Dive Bomber",
+          "element": "Water",
+          "variant": "Instant",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3232,
+          "variantId": 17423,
+          "figure": "instant-sky-slicer",
+          "name": "Instant Sky Slicer",
+          "element": "Air",
+          "variant": "Instant",
           "gameOfOrigin": "SuperChargers",
           "gimmick": "Vehicle"
         },
@@ -3948,7 +3880,7 @@
           "figure": "dark-clown-cruiser",
           "name": "Dark Clown Cruiser",
           "element": "Air",
-          "variant": "In-Game",
+          "variant": "Dark",
           "gameOfOrigin": "SuperChargers",
           "gimmick": "Vehicle"
         },
@@ -3958,17 +3890,7 @@
           "figure": "power-blue-gold-rusher",
           "name": "Power Blue Gold Rusher",
           "element": "Tech",
-          "variant": "In-Game",
-          "gameOfOrigin": "SuperChargers",
-          "gimmick": "Vehicle"
-        },
-        {
-          "characterId": 3235,
-          "variantId": 16414,
-          "figure": "patina-shield-striker",
-          "name": "Patina Shield Striker",
-          "element": "Tech",
-          "variant": "Chase",
+          "variant": "Power Blue",
           "gameOfOrigin": "SuperChargers",
           "gimmick": "Vehicle"
         },
@@ -3978,7 +3900,7 @@
           "figure": "legendary-sun-runner",
           "name": "Legendary Sun Runner",
           "element": "Light",
-          "variant": "In-Game",
+          "variant": "Legendary",
           "gameOfOrigin": "SuperChargers",
           "gimmick": "Vehicle"
         },
@@ -3988,7 +3910,17 @@
           "figure": "dark-sea-shadow",
           "name": "Dark Sea Shadow",
           "element": "Dark",
-          "variant": "In-Game",
+          "variant": "Dark",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3237,
+          "variantId": 17423,
+          "figure": "instant-sea-shadow",
+          "name": "Instant Sea Shadow",
+          "element": "Dark",
+          "variant": "Instant",
           "gameOfOrigin": "SuperChargers",
           "gimmick": "Vehicle"
         },
@@ -3998,7 +3930,7 @@
           "figure": "power-blue-splatter-splasher",
           "name": "Power Blue Splatter Splasher",
           "element": "Magic",
-          "variant": "In-Game",
+          "variant": "Power Blue",
           "gameOfOrigin": "SuperChargers",
           "gimmick": "Vehicle"
         },
@@ -4008,7 +3940,7 @@
           "figure": "nitro-soda-skimmer",
           "name": "Nitro Soda Skimmer",
           "element": "Magic",
-          "variant": "In-Game",
+          "variant": "Nitro",
           "gameOfOrigin": "SuperChargers",
           "gimmick": "Vehicle"
         },
@@ -4018,9 +3950,179 @@
           "figure": "dark-barrel-blaster",
           "name": "Dark Barrel Blaster",
           "element": "Tech",
-          "variant": "In-Game",
+          "variant": "Dark",
           "gameOfOrigin": "SuperChargers",
           "gimmick": "Vehicle"
+        },
+        {
+          "characterId": 3400,
+          "variantId": 17685,
+          "figure": "frightful-fiesta",
+          "name": "Frightful Fiesta",
+          "element": "Undead",
+          "variant": "Frightful",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3402,
+          "variantId": 17666,
+          "figure": "power-blue-splat",
+          "name": "Power Blue Splat",
+          "element": "Magic",
+          "variant": "Power Blue",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3411,
+          "variantId": 17666,
+          "figure": "steel-plated-smash-hit",
+          "name": "Steel Plated Smash Hit",
+          "element": "Earth",
+          "variant": "Steel Plated",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3412,
+          "variantId": 17666,
+          "figure": "dark-spitfire",
+          "name": "Dark Spitfire",
+          "element": "Fire",
+          "variant": "Dark",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3412,
+          "variantId": 17679,
+          "figure": "instant-spitfire",
+          "name": "Instant Spitfire",
+          "element": "Fire",
+          "variant": "Instant",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3413,
+          "variantId": 17667,
+          "figure": "legendary-hurricane-jet-vac",
+          "name": "Legendary Hurricane Jet-Vac",
+          "element": "Air",
+          "variant": "Legendary",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3414,
+          "variantId": 17666,
+          "figure": "power-blue-double-dare-trigger-happy",
+          "name": "Power Blue Double Dare Trigger Happy",
+          "element": "Tech",
+          "variant": "Power Blue",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3415,
+          "variantId": 17666,
+          "figure": "dark-super-shot-stealth-elf",
+          "name": "Dark Super Shot Stealth Elf",
+          "element": "Life",
+          "variant": "Dark",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3415,
+          "variantId": 17679,
+          "figure": "instant-super-shot-stealth-elf",
+          "name": "Instant Super Shot Stealth Elf",
+          "element": "Life",
+          "variant": "Instant",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3417,
+          "variantId": 17667,
+          "figure": "legendary-bone-bash-roller-brawl",
+          "name": "Legendary Bone Bash Roller Brawl",
+          "element": "Undead",
+          "variant": "Legendary",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3420,
+          "variantId": 17678,
+          "figure": "birthday-bash-big-bubble-pop-fizz",
+          "name": "Birthday Bash Big Bubble Pop Fizz",
+          "element": "Magic",
+          "variant": "Birthday Bash",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3423,
+          "variantId": 17666,
+          "figure": "dark-turbo-charge-donkey-kong",
+          "name": "Dark Turbo Charge Donkey Kong",
+          "element": "Life",
+          "variant": "Dark",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3424,
+          "variantId": 17666,
+          "figure": "dark-hammer-slam-bowser",
+          "name": "Dark Hammer Slam Bowser",
+          "element": "Fire",
+          "variant": "Dark",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3425,
+          "variantId": 17678,
+          "figure": "missile-tow-dive-clops",
+          "name": "Missile-Tow Dive-Clops",
+          "element": "Water",
+          "variant": "Missile-Tow",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3425,
+          "variantId": 17679,
+          "figure": "instant-dive-clops",
+          "name": "Instant Dive-Clops",
+          "element": "Water",
+          "variant": "Instant",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3426,
+          "variantId": 17667,
+          "figure": "legendary-astroblast",
+          "name": "Legendary Astroblast",
+          "element": "Light",
+          "variant": "Legendary",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
+        },
+        {
+          "characterId": 3428,
+          "variantId": 17677,
+          "figure": "eggcited-thrillipede",
+          "name": "Eggcited Thrillipede",
+          "element": "Life",
+          "variant": "Eggcited",
+          "gameOfOrigin": "SuperChargers",
+          "gimmick": "SuperCharger"
         }
       ]
     },

@@ -1,0 +1,1070 @@
+[
+  {
+    "id": 0,
+    "name": "None"
+  },
+  {
+    "id": 1,
+    "name": "Combat Hat"
+  },
+  {
+    "id": 2,
+    "name": "Napoleon Hat"
+  },
+  {
+    "id": 3,
+    "name": "Spy Gear"
+  },
+  {
+    "id": 4,
+    "name": "Miner Hat"
+  },
+  {
+    "id": 5,
+    "name": "Generals Hat"
+  },
+  {
+    "id": 6,
+    "name": "Pirate Hat"
+  },
+  {
+    "id": 7,
+    "name": "Propeller Cap"
+  },
+  {
+    "id": 8,
+    "name": "Coonskin Cap"
+  },
+  {
+    "id": 9,
+    "name": "Straw Hat"
+  },
+  {
+    "id": 10,
+    "name": "Fancy Hat"
+  },
+  {
+    "id": 11,
+    "name": "Top Hat"
+  },
+  {
+    "id": 12,
+    "name": "Viking Helmet"
+  },
+  {
+    "id": 13,
+    "name": "Spiked Hat"
+  },
+  {
+    "id": 14,
+    "name": "Anvil Hat"
+  },
+  {
+    "id": 15,
+    "name": "Beret"
+  },
+  {
+    "id": 16,
+    "name": "Birthday Hat"
+  },
+  {
+    "id": 17,
+    "name": "Bone Head"
+  },
+  {
+    "id": 18,
+    "name": "Bowler Hat"
+  },
+  {
+    "id": 19,
+    "name": "Wabbit Ears"
+  },
+  {
+    "id": 20,
+    "name": "Tropical Turban"
+  },
+  {
+    "id": 21,
+    "name": "Chef Hat"
+  },
+  {
+    "id": 22,
+    "name": "Cowboy Hat"
+  },
+  {
+    "id": 23,
+    "name": "Rocker Hair"
+  },
+  {
+    "id": 24,
+    "name": "Royal Crown"
+  },
+  {
+    "id": 25,
+    "name": "Lil Devil"
+  },
+  {
+    "id": 26,
+    "name": "Eye Hat"
+  },
+  {
+    "id": 27,
+    "name": "Fez"
+  },
+  {
+    "id": 28,
+    "name": "Crown of Light"
+  },
+  {
+    "id": 29,
+    "name": "Jester Hat"
+  },
+  {
+    "id": 30,
+    "name": "Winged Hat"
+  },
+  {
+    "id": 31,
+    "name": "Moose Hat"
+  },
+  {
+    "id": 32,
+    "name": "Plunger Head"
+  },
+  {
+    "id": 33,
+    "name": "Pan Hat"
+  },
+  {
+    "id": 34,
+    "name": "Rocket Hat"
+  },
+  {
+    "id": 35,
+    "name": "Santa Hat"
+  },
+  {
+    "id": 36,
+    "name": "Tiki Hat"
+  },
+  {
+    "id": 37,
+    "name": "Trojan Helmet"
+  },
+  {
+    "id": 38,
+    "name": "Unicorn Hat"
+  },
+  {
+    "id": 39,
+    "name": "SSA Wizard Hat"
+  },
+  {
+    "id": 40,
+    "name": "Pumpkin Hat"
+  },
+  {
+    "id": 41,
+    "name": "Pirate Doo Rag"
+  },
+  {
+    "id": 42,
+    "name": "Cossack Hat"
+  },
+  {
+    "id": 43,
+    "name": "Flower Hat"
+  },
+  {
+    "id": 44,
+    "name": "Balloon Hat"
+  },
+  {
+    "id": 45,
+    "name": "Happy Birthday!"
+  },
+  {
+    "id": 46,
+    "name": "Vintage Baseball Cap"
+  },
+  {
+    "id": 48,
+    "name": "Bowling Pin Hat"
+  },
+  {
+    "id": 49,
+    "name": "Officer Cap"
+  },
+  {
+    "id": 50,
+    "name": "Firefighter Helmet"
+  },
+  {
+    "id": 51,
+    "name": "Graduation Hat"
+  },
+  {
+    "id": 52,
+    "name": "Lampshade Hat"
+  },
+  {
+    "id": 53,
+    "name": "Mariachi Hat"
+  },
+  {
+    "id": 55,
+    "name": "Paper Fast Food Hat"
+  },
+  {
+    "id": 56,
+    "name": "Pilgrim Hat"
+  },
+  {
+    "id": 57,
+    "name": "Police Siren Hat"
+  },
+  {
+    "id": 58,
+    "name": "Purple Fedora"
+  },
+  {
+    "id": 59,
+    "name": "Archer Hat"
+  },
+  {
+    "id": 61,
+    "name": "Safari Hat"
+  },
+  {
+    "id": 62,
+    "name": "Sailor Hat"
+  },
+  {
+    "id": 64,
+    "name": "Dancer Hat"
+  },
+  {
+    "id": 65,
+    "name": "Traffic Cone Hat"
+  },
+  {
+    "id": 66,
+    "name": "Turban"
+  },
+  {
+    "id": 67,
+    "name": "Battle Helmet"
+  },
+  {
+    "id": 68,
+    "name": "Bottle Cap Hat"
+  },
+  {
+    "id": 70,
+    "name": "Carrot Hat"
+  },
+  {
+    "id": 72,
+    "name": "Elf Hat"
+  },
+  {
+    "id": 73,
+    "name": "Fishing Hat"
+  },
+  {
+    "id": 74,
+    "name": "Future Hat"
+  },
+  {
+    "id": 75,
+    "name": "Nefertiti"
+  },
+  {
+    "id": 77,
+    "name": "Pants Hat"
+  },
+  {
+    "id": 78,
+    "name": "Princess Hat"
+  },
+  {
+    "id": 79,
+    "name": "Toy Soldier Hat"
+  },
+  {
+    "id": 80,
+    "name": "Trucker Hat"
+  },
+  {
+    "id": 81,
+    "name": "Umbrella Hat"
+  },
+  {
+    "id": 82,
+    "name": "Showtime Hat"
+  },
+  {
+    "id": 83,
+    "name": "Caesar Hat"
+  },
+  {
+    "id": 84,
+    "name": "Flower Fairy Hat"
+  },
+  {
+    "id": 85,
+    "name": "Funnel Hat"
+  },
+  {
+    "id": 86,
+    "name": "Scrumshanks Hat"
+  },
+  {
+    "id": 87,
+    "name": "Biter Hat"
+  },
+  {
+    "id": 88,
+    "name": "Atom Hat"
+  },
+  {
+    "id": 89,
+    "name": "Sombrero"
+  },
+  {
+    "id": 90,
+    "name": "Rasta Hat"
+  },
+  {
+    "id": 91,
+    "name": "Kufi Hat"
+  },
+  {
+    "id": 92,
+    "name": "Knight Helm"
+  },
+  {
+    "id": 93,
+    "name": "Dangling Carrot Hat"
+  },
+  {
+    "id": 94,
+    "name": "Bronze Top Hat"
+  },
+  {
+    "id": 95,
+    "name": "Silver Top Hat"
+  },
+  {
+    "id": 96,
+    "name": "Gold Top Hat"
+  },
+  {
+    "id": 97,
+    "name": "Rain Hat"
+  },
+  {
+    "id": 98,
+    "name": "The Outsider"
+  },
+  {
+    "id": 99,
+    "name": "Greeble Hat"
+  },
+  {
+    "id": 100,
+    "name": "Volcano Hat"
+  },
+  {
+    "id": 101,
+    "name": "Boater Hat"
+  },
+  {
+    "id": 102,
+    "name": "Stone Hat"
+  },
+  {
+    "id": 103,
+    "name": "Stovepipe Hat"
+  },
+  {
+    "id": 104,
+    "name": "Boonie Hat"
+  },
+  {
+    "id": 105,
+    "name": "Sawblade Hat"
+  },
+  {
+    "id": 106,
+    "name": "Zombeanie Hat"
+  },
+  {
+    "id": 107,
+    "name": "Gaucho Hat"
+  },
+  {
+    "id": 108,
+    "name": "Roundlet Hat"
+  },
+  {
+    "id": 109,
+    "name": "Capuchon"
+  },
+  {
+    "id": 110,
+    "name": "Tricorn Hat"
+  },
+  {
+    "id": 111,
+    "name": "Feathered Headdress"
+  },
+  {
+    "id": 112,
+    "name": "Bearskin Cap"
+  },
+  {
+    "id": 113,
+    "name": "Fishbone Hat"
+  },
+  {
+    "id": 114,
+    "name": "Ski Cap"
+  },
+  {
+    "id": 115,
+    "name": "Crown of Frost"
+  },
+  {
+    "id": 116,
+    "name": "Four Winds Hat"
+  },
+  {
+    "id": 117,
+    "name": "Beacon Hat"
+  },
+  {
+    "id": 118,
+    "name": "Flower Garland"
+  },
+  {
+    "id": 119,
+    "name": "Tree Branch"
+  },
+  {
+    "id": 120,
+    "name": "Aviators Cap"
+  },
+  {
+    "id": 121,
+    "name": "Asteroid Hat"
+  },
+  {
+    "id": 122,
+    "name": "Crystal Hat"
+  },
+  {
+    "id": 123,
+    "name": "Creepy Helm"
+  },
+  {
+    "id": 124,
+    "name": "Fancy Ribbon"
+  },
+  {
+    "id": 125,
+    "name": "Deely Boppers"
+  },
+  {
+    "id": 126,
+    "name": "Beanie"
+  },
+  {
+    "id": 127,
+    "name": "Leprechaun Hat"
+  },
+  {
+    "id": 128,
+    "name": "Shark Hat"
+  },
+  {
+    "id": 129,
+    "name": "Life Preserver Hat"
+  },
+  {
+    "id": 130,
+    "name": "Glittering Tiara"
+  },
+  {
+    "id": 131,
+    "name": "Great Helm"
+  },
+  {
+    "id": 132,
+    "name": "Space Helmet"
+  },
+  {
+    "id": 133,
+    "name": "UFO Hat"
+  },
+  {
+    "id": 134,
+    "name": "Whirlwind Diadem"
+  },
+  {
+    "id": 135,
+    "name": "Obsidian Helm"
+  },
+  {
+    "id": 136,
+    "name": "Lilypad Hat"
+  },
+  {
+    "id": 137,
+    "name": "Crown of Flames"
+  },
+  {
+    "id": 138,
+    "name": "Runic Headband"
+  },
+  {
+    "id": 139,
+    "name": "Clockwork Hat"
+  },
+  {
+    "id": 140,
+    "name": "Cactus Hat"
+  },
+  {
+    "id": 141,
+    "name": "Skullhelm"
+  },
+  {
+    "id": 142,
+    "name": "Gloop Hat"
+  },
+  {
+    "id": 143,
+    "name": "Puma Hat"
+  },
+  {
+    "id": 144,
+    "name": "Elephant Hat"
+  },
+  {
+    "id": 145,
+    "name": "Tiger Skin Cap"
+  },
+  {
+    "id": 146,
+    "name": "Teeth Top Hat"
+  },
+  {
+    "id": 147,
+    "name": "Turkey Hat"
+  },
+  {
+    "id": 148,
+    "name": "Eyefro"
+  },
+  {
+    "id": 149,
+    "name": "Bacon Bandana"
+  },
+  {
+    "id": 150,
+    "name": "Awesome Hat"
+  },
+  {
+    "id": 151,
+    "name": "Card Shark Hat"
+  },
+  {
+    "id": 152,
+    "name": "Springtime Hat"
+  },
+  {
+    "id": 153,
+    "name": "Jolly Hat"
+  },
+  {
+    "id": 154,
+    "name": "Kickoff Hat"
+  },
+  {
+    "id": 155,
+    "name": "Beetle Hat"
+  },
+  {
+    "id": 156,
+    "name": "Brain Hat"
+  },
+  {
+    "id": 157,
+    "name": "Brainiac Hat"
+  },
+  {
+    "id": 158,
+    "name": "Bucket Hat"
+  },
+  {
+    "id": 159,
+    "name": "Desert Crown"
+  },
+  {
+    "id": 160,
+    "name": "Ceiling Fan Hat"
+  },
+  {
+    "id": 161,
+    "name": "Imperial Hat"
+  },
+  {
+    "id": 162,
+    "name": "Clown Classic Hat"
+  },
+  {
+    "id": 163,
+    "name": "Clown Bowler Hat"
+  },
+  {
+    "id": 164,
+    "name": "Colander Hat"
+  },
+  {
+    "id": 165,
+    "name": "Kepi Hat"
+  },
+  {
+    "id": 166,
+    "name": "Cornucopia Hat"
+  },
+  {
+    "id": 167,
+    "name": "Cubano Hat"
+  },
+  {
+    "id": 168,
+    "name": "Cycling Hat"
+  },
+  {
+    "id": 169,
+    "name": "Daisy Crown"
+  },
+  {
+    "id": 170,
+    "name": "Dragon Skull"
+  },
+  {
+    "id": 171,
+    "name": "Outback Hat"
+  },
+  {
+    "id": 172,
+    "name": "Lil\u0027 Elf Hat"
+  },
+  {
+    "id": 173,
+    "name": "Generalissimo"
+  },
+  {
+    "id": 174,
+    "name": "Garrison Hat"
+  },
+  {
+    "id": 175,
+    "name": "Gondolier Hat"
+  },
+  {
+    "id": 176,
+    "name": "Hunting Hat"
+  },
+  {
+    "id": 177,
+    "name": "Juicer Hat"
+  },
+  {
+    "id": 178,
+    "name": "Kokoshnik"
+  },
+  {
+    "id": 179,
+    "name": "Medic Hat"
+  },
+  {
+    "id": 180,
+    "name": "Melon Hat"
+  },
+  {
+    "id": 181,
+    "name": "Mountie Hat"
+  },
+  {
+    "id": 182,
+    "name": "Nurse Hat"
+  },
+  {
+    "id": 183,
+    "name": "Palm Hat"
+  },
+  {
+    "id": 184,
+    "name": "Paperboy Hat"
+  },
+  {
+    "id": 185,
+    "name": "Parrot Nest"
+  },
+  {
+    "id": 186,
+    "name": "Old-Time Movie Hat"
+  },
+  {
+    "id": 187,
+    "name": "Classic Pot Hat"
+  },
+  {
+    "id": 188,
+    "name": "Radar Hat"
+  },
+  {
+    "id": 189,
+    "name": "Crazy Light Bulb Hat"
+  },
+  {
+    "id": 190,
+    "name": "Rubber Glove Hat"
+  },
+  {
+    "id": 191,
+    "name": "Rugby Hat"
+  },
+  {
+    "id": 192,
+    "name": "Metal Fin Hat"
+  },
+  {
+    "id": 193,
+    "name": "Sleuth Hat"
+  },
+  {
+    "id": 194,
+    "name": "Shower Cap"
+  },
+  {
+    "id": 195,
+    "name": "Bobby"
+  },
+  {
+    "id": 196,
+    "name": "Hedgehog Hat"
+  },
+  {
+    "id": 197,
+    "name": "Steampunk Hat"
+  },
+  {
+    "id": 198,
+    "name": "Flight Attendant Hat"
+  },
+  {
+    "id": 199,
+    "name": "Monday Hat"
+  },
+  {
+    "id": 200,
+    "name": "Sherpa Hat"
+  },
+  {
+    "id": 201,
+    "name": "Trash Lid"
+  },
+  {
+    "id": 202,
+    "name": "Turtle Hat"
+  },
+  {
+    "id": 203,
+    "name": "Extreme Viking Hat"
+  },
+  {
+    "id": 204,
+    "name": "Scooter Hat"
+  },
+  {
+    "id": 205,
+    "name": "Volcano Island Hat"
+  },
+  {
+    "id": 206,
+    "name": "Synchronized Swimming Cap"
+  },
+  {
+    "id": 207,
+    "name": "William Tell Hat"
+  },
+  {
+    "id": 208,
+    "name": "Tribal Hat"
+  },
+  {
+    "id": 209,
+    "name": "Rude Boy Hat"
+  },
+  {
+    "id": 210,
+    "name": "Pork Pie Hat"
+  },
+  {
+    "id": 211,
+    "name": "Alarm Clock Hat"
+  },
+  {
+    "id": 212,
+    "name": "Batter Up Hat"
+  },
+  {
+    "id": 213,
+    "name": "Horns Be With You"
+  },
+  {
+    "id": 214,
+    "name": "Croissant Hat"
+  },
+  {
+    "id": 215,
+    "name": "Weather Vane Hat"
+  },
+  {
+    "id": 216,
+    "name": "Rainbow Hat"
+  },
+  {
+    "id": 217,
+    "name": "Eye of Kaos Hat"
+  },
+  {
+    "id": 218,
+    "name": "Bat Hat"
+  },
+  {
+    "id": 219,
+    "name": "Light Bulb"
+  },
+  {
+    "id": 220,
+    "name": "Firefly Jar"
+  },
+  {
+    "id": 221,
+    "name": "Shadow Ghost Hat"
+  },
+  {
+    "id": 222,
+    "name": "Lighthouse Beacon Hat"
+  },
+  {
+    "id": 223,
+    "name": "Tin Foil Hat"
+  },
+  {
+    "id": 224,
+    "name": "Night Cap"
+  },
+  {
+    "id": 225,
+    "name": "Storm Hat"
+  },
+  {
+    "id": 226,
+    "name": "Gold Arkeyan Helm"
+  },
+  {
+    "id": 227,
+    "name": "Toucan Hat"
+  },
+  {
+    "id": 228,
+    "name": "Pyramid Hat"
+  },
+  {
+    "id": 229,
+    "name": "Miniature Skylands Hat"
+  },
+  {
+    "id": 230,
+    "name": "Trap Team Wizard Hat"
+  },
+  {
+    "id": 232,
+    "name": "Candy Cane Hat"
+  },
+  {
+    "id": 233,
+    "name": "Eggshell Hat"
+  },
+  {
+    "id": 234,
+    "name": "Candle Hat"
+  },
+  {
+    "id": 235,
+    "name": "Dark Helm"
+  },
+  {
+    "id": 236,
+    "name": "Planet Hat"
+  },
+  {
+    "id": 237,
+    "name": "Bellhop Hat"
+  },
+  {
+    "id": 238,
+    "name": "Bronze Arkeyan Helm"
+  },
+  {
+    "id": 239,
+    "name": "Silver Arkeyan Helm"
+  },
+  {
+    "id": 240,
+    "name": "Raver Hat"
+  },
+  {
+    "id": 241,
+    "name": "Shire Hat"
+  },
+  {
+    "id": 242,
+    "name": "Mongol Hat"
+  },
+  {
+    "id": 243,
+    "name": "Skipper Hat"
+  },
+  {
+    "id": 244,
+    "name": "Medieval Bard Hat"
+  },
+  {
+    "id": 245,
+    "name": "Wooden Hat"
+  },
+  {
+    "id": 246,
+    "name": "Carnival Hat"
+  },
+  {
+    "id": 247,
+    "name": "Coconut Hat"
+  },
+  {
+    "id": 248,
+    "name": "Model Home Hat"
+  },
+  {
+    "id": 249,
+    "name": "Ice Cream Hat"
+  },
+  {
+    "id": 250,
+    "name": "Molekin Mountain Hat"
+  },
+  {
+    "id": 251,
+    "name": "Sheepwrecked Hat"
+  },
+  {
+    "id": 252,
+    "name": "Core of Light Hat"
+  },
+  {
+    "id": 253,
+    "name": "Octavius Cloptimus Hat"
+  },
+  {
+    "id": 260,
+    "name": "Dive Bomber Hat"
+  },
+  {
+    "id": 261,
+    "name": "Sea Shadow Hat"
+  },
+  {
+    "id": 262,
+    "name": "Burn-Cycle Header"
+  },
+  {
+    "id": 263,
+    "name": "Reef Ripper Helmet"
+  },
+  {
+    "id": 264,
+    "name": "Jet Stream Helmet"
+  },
+  {
+    "id": 265,
+    "name": "Soda Skimmer Shower Cap"
+  },
+  {
+    "id": 266,
+    "name": "Tomb Buggy Skullcap"
+  },
+  {
+    "id": 267,
+    "name": "Stealth Stinger Beanie"
+  },
+  {
+    "id": 268,
+    "name": "Shark Tank Topper"
+  },
+  {
+    "id": 269,
+    "name": "Gold Rusher Cog Cap"
+  },
+  {
+    "id": 270,
+    "name": "Splatter Splasher Spires"
+  },
+  {
+    "id": 271,
+    "name": "Thump Truckers Hat"
+  },
+  {
+    "id": 272,
+    "name": "Buzz Wing Hat"
+  },
+  {
+    "id": 273,
+    "name": "Shield Striker Helmet"
+  },
+  {
+    "id": 274,
+    "name": "Sun Runner Spikes"
+  },
+  {
+    "id": 275,
+    "name": "Hot Streak Headpiece"
+  },
+  {
+    "id": 276,
+    "name": "Sky Slicer Hat"
+  },
+  {
+    "id": 277,
+    "name": "Crypt Crusher Cap"
+  },
+  {
+    "id": 278,
+    "name": "Mags Hat"
+  },
+  {
+    "id": 279,
+    "name": "Kaos Krown"
+  },
+  {
+    "id": 280,
+    "name": "Eons Helm"
+  }
+]
