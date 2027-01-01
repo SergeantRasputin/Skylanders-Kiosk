@@ -7,27 +7,47 @@
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
-        <Button x:Name="saveEdits" Content="Save" HorizontalAlignment="Left" Margin="400,350,0,0" VerticalAlignment="Top" Width="108" Click="ForwardEdits"/>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="373*"/>
+            <RowDefinition Height="77*"/>
+        </Grid.RowDefinitions>
+        <Button x:Name="saveEdits" Content="Save" HorizontalAlignment="Left" Margin="400,350,0,0" VerticalAlignment="Top" Width="108" Click="ForwardEdits" Grid.RowSpan="2"/>
         <TextBox x:Name ="goldValue" HorizontalAlignment="Left" Margin="165,50,0,0" TextWrapping="Wrap"  VerticalAlignment="Top" Width="158"/>
         <TextBox x:Name ="experienceValue" HorizontalAlignment="Left" Margin="165,100,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="158"/>
         <TextBox x:Name ="cumulativeTimeValue" HorizontalAlignment="Left" Margin="165,150,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="158"/>
-        <TextBox x:Name ="hatValue" HorizontalAlignment="Left" Margin="165,200,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="158"/>
+        <ComboBox x:Name ="hatValue" HorizontalAlignment="Left" Margin="165,200,0,0"  VerticalAlignment="Top" Width="158" DisplayMemberPath="name" SelectedValuePath="id"/>
         <TextBox x:Name ="nicknameValue" HorizontalAlignment="Left" Margin="165,250,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="158"/>
-        <TextBox x:Name ="lastUsedValue" HorizontalAlignment="Left" Margin="165,300,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="158" Grid.Row="1"/>
-        <TextBox x:Name ="heroPointsValue" HorizontalAlignment="Left" Margin="165,350,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="158" Grid.Row="1"/>
-        <TextBox x:Name ="timesOwnerChangedValue" HorizontalAlignment="Left" Margin="590,50,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="158"/>
-        <TextBox x:Name ="lastResetValue" HorizontalAlignment="Left" Margin="590,100,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="158"/>
-        <TextBox x:Name ="trinketValue" HorizontalAlignment="Left" Margin="590,150,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="158"/>
+        <TextBox x:Name ="lastUsedValue" HorizontalAlignment="Left" Margin="165,300,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="158"/>
+        <TextBox x:Name ="heroPointsValue" HorizontalAlignment="Left" Margin="165,350,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="158"/>
+        <TextBox x:Name ="timesOwnerChangedValue" HorizontalAlignment="Left" Margin="363,51,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="158"/>
+        <TextBox x:Name ="lastResetValue" HorizontalAlignment="Left" Margin="363,101,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="158"/>
+        <ComboBox x:Name ="trinketValue" HorizontalAlignment="Left" Margin="363,151,0,0"  VerticalAlignment="Top" Width="158" DisplayMemberPath="name" SelectedValuePath="id"/>
         <TextBlock HorizontalAlignment="Left" Margin="165,35,0,0" TextWrapping="Wrap" Text="Enter gold value bellow" VerticalAlignment="Top" Width="158"/>
         <TextBlock HorizontalAlignment="Left" Margin="165,84,0,0" TextWrapping="Wrap" Text="Enter experiece value bellow" VerticalAlignment="Top" Width="158"/>
         <TextBlock HorizontalAlignment="Left" Margin="165,134,0,0" TextWrapping="Wrap" Text="Enter cumulative time" VerticalAlignment="Top" Width="158"/>
         <TextBlock HorizontalAlignment="Left" Margin="165,184,0,0" TextWrapping="Wrap" Text="Enter hat ID" VerticalAlignment="Top" RenderTransformOrigin="-0.142,-0.478" Width="158"/>
         <TextBlock HorizontalAlignment="Left" Margin="165,234,0,0" TextWrapping="Wrap" Text="Enter nickname" VerticalAlignment="Top" Width="158"/>
         <TextBlock HorizontalAlignment="Left" Margin="165,284,0,0" TextWrapping="Wrap" Text="Enter last time used" VerticalAlignment="Top" Width="158"/>
-        <TextBlock HorizontalAlignment="Left" Margin="165,334,0,0" TextWrapping="Wrap" Text="Enter hero points" VerticalAlignment="Top" Width="158" Grid.Row="1"/>
-        <TextBlock HorizontalAlignment="Left" Margin="590,134,0,0" TextWrapping="Wrap" Text="Enter trinket ID" VerticalAlignment="Top" Width="158"/>
-        <TextBlock HorizontalAlignment="Left" Margin="590,84,0,0" TextWrapping="Wrap" Text="Enter last reset date" VerticalAlignment="Top" Width="158"/>
-        <TextBlock HorizontalAlignment="Left" Margin="590,34,0,0" TextWrapping="Wrap" Text="Enter times owner changed" VerticalAlignment="Top" Width="158"/>
-        <TextBlock HorizontalAlignment="Left" Margin="10,424,0,0" TextWrapping="Wrap" Text="Any dates are in the format minute.hour.day.month.year. Example 53.19.7.9.2013" VerticalAlignment="Top" Width="624"/>
+        <TextBlock HorizontalAlignment="Left" Margin="165,334,0,0" TextWrapping="Wrap" Text="Enter hero points" VerticalAlignment="Top" Width="158"/>
+        <TextBlock HorizontalAlignment="Left" Margin="363,135,0,0" TextWrapping="Wrap" Text="Enter trinket ID" VerticalAlignment="Top" Width="158"/>
+        <TextBlock HorizontalAlignment="Left" Margin="363,85,0,0" TextWrapping="Wrap" Text="Enter last reset date" VerticalAlignment="Top" Width="158"/>
+        <TextBlock HorizontalAlignment="Left" Margin="363,35,0,0" TextWrapping="Wrap" Text="Enter times owner changed" VerticalAlignment="Top" Width="158"/>
+        <TextBlock HorizontalAlignment="Left" Margin="10,51,0,0" TextWrapping="Wrap" Text="Any dates are in the format minute.hour.day.month.year. Example 53.19.7.9.2013" VerticalAlignment="Top" Width="624" Grid.Row="1"/>
+        <CheckBox x:Name="Upgrade0" Content="Has a path been selected?" HorizontalAlignment="Left" Margin="618,50,0,0" VerticalAlignment="Top" Width="163"/>
+        <CheckBox x:Name="Upgrade1" Content="Which path?*" HorizontalAlignment="Left" Margin="618,70,0,0" VerticalAlignment="Top" Width="163" />
+        <CheckBox x:Name="Upgrade2" Content="Upgrade 1" HorizontalAlignment="Left" Margin="618,90,0,0" VerticalAlignment="Top" Width="163"/>
+        <CheckBox x:Name="Upgrade3" Content="Upgrade 2" HorizontalAlignment="Left" Margin="618,110,0,0" VerticalAlignment="Top" Width="163"/>
+        <CheckBox x:Name="Upgrade4" Content="Upgrade 3" HorizontalAlignment="Left" Margin="618,130,0,0" VerticalAlignment="Top" Width="163"/>
+        <CheckBox x:Name="Upgrade5" Content="Upgrade 4" HorizontalAlignment="Left" Margin="618,150,0,0" VerticalAlignment="Top" Width="163"/>
+        <CheckBox x:Name="Upgrade6" Content="Path upgrade 1" HorizontalAlignment="Left" Margin="618,170,0,0" VerticalAlignment="Top" Width="163"/>
+        <CheckBox x:Name="Upgrade7" Content="Path upgrade 2" HorizontalAlignment="Left" Margin="618,190,0,0" VerticalAlignment="Top" Width="163"/>
+        <CheckBox x:Name="Upgrade8" Content="Path upgrade 3" HorizontalAlignment="Left" Margin="618,210,0,0" VerticalAlignment="Top" Width="163"/>
+        <CheckBox x:Name="Upgrade9" Content="Soul Gem" HorizontalAlignment="Left" Margin="618,230,0,0" VerticalAlignment="Top" Width="163"/>
+        <CheckBox x:Name="Upgrade10" Content="Wow Pow" HorizontalAlignment="Left" Margin="618,250,0,0" VerticalAlignment="Top" Width="163"/>
+        <CheckBox x:Name="Upgrade11" Content="Other upgrade path 1**" HorizontalAlignment="Left" Margin="618,270,0,0" VerticalAlignment="Top" Width="163"/>
+        <CheckBox x:Name="Upgrade12" Content="Other upgrade path 2**" HorizontalAlignment="Left" Margin="618,290,0,0" VerticalAlignment="Top" Width="163"/>
+        <CheckBox x:Name="Upgrade13" Content="Other upgrade path 3**" HorizontalAlignment="Left" Margin="618,310,0,0" VerticalAlignment="Top" Width="163"/>
+        <TextBlock HorizontalAlignment="Left" Margin="556,350,0,0" TextWrapping="Wrap" Text="* Checked = bottom Unchecked = top" VerticalAlignment="Top" Width="213"/>
+        <TextBlock HorizontalAlignment="Left" Margin="556,6,0,0" TextWrapping="Wrap" Text="** Where the upgrades for the path you were on are if you decided to swap paths" VerticalAlignment="Top" Width="213" Grid.Row="1"/>
     </Grid>
 </UserControl>

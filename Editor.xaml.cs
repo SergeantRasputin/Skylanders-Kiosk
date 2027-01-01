@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Buffers.Binary;
+using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -62,7 +63,9 @@ namespace Com.Skylanders.Kiosk
             if (currentStatusId != lastStatusId)
             {
                 lastStatusId = currentStatusId;
-                if (!IsOriginalFigurePresent()) return;
+                //if (!IsOriginalFigurePresent()) return;
+                if (mySkylanderPortal.skylandersOnPortal == null || mySkylanderPortal.skylandersOnPortal.Count <= 0)
+                    return;
                 region1 = SkylanderPortal.GetRegion1Blocks(mySkylanderPortal.skylandersOnPortal[0]);
                 region2 = SkylanderPortal.GetRegion2Blocks(mySkylanderPortal.skylandersOnPortal[0]);
                 trap = SkylanderPortal.GetTrapBlocks(mySkylanderPortal.skylandersOnPortal[0]);
@@ -71,7 +74,8 @@ namespace Com.Skylanders.Kiosk
             }
         }
 
-        public void SaveEdits(String goldValue, String experienceValue, String cumulativeTimeValue, String hatValue, String nicknameValue, String lastUsedValue, String heroPointsValue, String timesOwnerChangedValue, String lastResetValue, String trinketValue)
+        public void SaveEdits(String goldValue, String experienceValue, String cumulativeTimeValue, String hatValue, String nicknameValue, String lastUsedValue, String heroPointsValue, String timesOwnerChangedValue, String lastResetValue, String trinketValue,
+                              bool[] upgrades)
         {
             //gold
             if (ushort.TryParse(goldValue, out ushort goldToBeWritten))
@@ -198,69 +202,63 @@ namespace Com.Skylanders.Kiosk
             {
                 region2[0][0xD] = (byte)trinketToBeWritten;
             }
+
+            //upgrades
+            ushort upgradeMask = 0;
+            for (int i = 0; i < 14; i++)
+            {
+                if (upgrades[i])
+                {
+                    upgradeMask |= (ushort)(1 << i);
+                }
+            }
+            region1[1][0x00] = (byte)(upgradeMask & 0xFF);
+            region1[1][0x01] = (byte)((region1[1][0x01] & 0xFC) | ((upgradeMask >> 8) & 0x03));
+            region2[0][0x06] = (byte)((region2[1][0x06] & 0xF0) | ((upgradeMask >> 10) & 0x0F));
+
+            //region identifier
+            region1[1][0x06] = 1;
         }
 
-        public void SaveVehicleEdits(String gearbitsValue, String neonValue, String decorationValue, String topperValue, String shoutValue)
+        public void SaveVehicleEdits(String gearbitsValue, int neonValue, int decorationValue, int topperValue, int shoutValue, bool[] upgrades)
         {
             if (ushort.TryParse(gearbitsValue, out ushort gearbitsToBeWritten))
             {
                 BinaryPrimitives.WriteUInt16LittleEndian(region2[0].AsSpan(0x08, 2), (gearbitsToBeWritten));
             }
+            region1[1][0xA] = (byte)neonValue;
+            region1[1][0x8] = (byte)decorationValue;
+            region1[1][0x9] = (byte)topperValue;
+            region1[1][0xB] = (byte)shoutValue;
 
-            if (ushort.TryParse(neonValue, out ushort neonToBeWritten))
+            ushort upgradeMask = 0;
+            for (int i = 0; i < 10; i++)
             {
-                region1[1][0xA] = (byte)neonToBeWritten;
+                if (upgrades[i])
+                {
+                    upgradeMask |= (ushort)(1 << i);
+                }
             }
-
-            if (ushort.TryParse(decorationValue, out ushort decorationToBeWritten))
-            {
-                region1[1][0x8] = (byte)decorationToBeWritten;
-            }
-
-            if (ushort.TryParse(topperValue, out ushort topperToBeWritten))
-            {
-                region1[1][0x9] = (byte)topperToBeWritten;
-            }
-
-            if (ushort.TryParse(shoutValue, out ushort shoutToBeWritten))
-            {
-                region1[1][0xB] = (byte)shoutToBeWritten;
-            }
+            region1[1][0x00] = (byte)(upgradeMask & 0xFF);
+            region1[1][0x01] = (byte)((region1[1][0x01] & 0xFC) | ((upgradeMask >> 8) & 0x03));
+            region1[1][0x02] = 0x00;
         }
 
-        public void SaveTrapEdits(String VillainID0, int HatID0, int TrinketID0, String Nickname0, bool evolved0,
-                                 String VillainID1, int HatID1, int TrinketID1, String Nickname1, bool evolved1,
-                                 String VillainID2, int HatID2, int TrinketID2, String Nickname2, bool evolved2,
-                                 String VillainID3, int HatID3, int TrinketID3, String Nickname3, bool evolved3,
-                                 String VillainID4, int HatID4, int TrinketID4, String Nickname4, bool evolved4,
-                                 String VillainID5, int HatID5, int TrinketID5, String Nickname5, bool evolved5,
-                                 String numberCaptured, String variantID)
+        public void SaveTrapEdits(int VillainID0, int HatID0, int TrinketID0, String Nickname0, bool evolved0,
+                                 int VillainID1, int HatID1, int TrinketID1, String Nickname1, bool evolved1,
+                                 int VillainID2, int HatID2, int TrinketID2, String Nickname2, bool evolved2,
+                                 int VillainID3, int HatID3, int TrinketID3, String Nickname3, bool evolved3,
+                                 int VillainID4, int HatID4, int TrinketID4, String Nickname4, bool evolved4,
+                                 int VillainID5, int HatID5, int TrinketID5, String Nickname5, bool evolved5,
+                                 String numberCaptured, int variantID)
         {
             //All Villain IDs
-            if (ushort.TryParse(VillainID0, out ushort currentVillainToBeWritten))
-            {
-                trap[1][0x0] = (byte)currentVillainToBeWritten;
-            }
-            if (ushort.TryParse(VillainID1, out ushort secondVillainToBeWritten))
-            {
-                trap[4][0x0] = (byte)secondVillainToBeWritten;
-            }
-            if (ushort.TryParse(VillainID2, out ushort thirdVillainToBeWritten))
-            {
-                trap[7][0x0] = (byte)thirdVillainToBeWritten;
-            }
-            if (ushort.TryParse(VillainID3, out ushort fourthVillainToBeWritten))
-            {
-                trap[10][0x0] = (byte)fourthVillainToBeWritten;
-            }
-            if (ushort.TryParse(VillainID4, out ushort fithVillainToBeWritten))
-            {
-                trap[13][0x0] = (byte)fithVillainToBeWritten;
-            }
-            if (ushort.TryParse(VillainID5, out ushort sixthcurrentVillainToBeWritten))
-            {
-                trap[16][0x0] = (byte)sixthcurrentVillainToBeWritten;
-            }
+            trap[1][0x0] = (byte)VillainID0;
+            trap[4][0x0] = (byte)VillainID1;
+            trap[7][0x0] = (byte)VillainID2;
+            trap[10][0x0] = (byte)VillainID3;
+            trap[13][0x0] = (byte)VillainID4;
+            trap[16][0x0] = (byte)VillainID5;
 
             //All Hat IDs
             trap[1][0x2] = (byte)HatID0;
@@ -299,10 +297,8 @@ namespace Com.Skylanders.Kiosk
             {
                 trap[0][0x1] = (byte)numberCapturedToBeWritten;
             }
-            if (ushort.TryParse(variantID, out ushort variantIDToBeWritten))
-            {
-                trap[0][0x7] = (byte)variantIDToBeWritten;
-            }
+            
+            trap[0][0x7] = (byte)variantID;
 
         }
         private void SaveVillainNickname(String Nickname, int block1, int block2, int block3)
@@ -319,8 +315,9 @@ namespace Com.Skylanders.Kiosk
 
         private void sendWriteCommand(object sender, RoutedEventArgs e)
         {
-            if (IsOriginalFigurePresent()) 
-                DetermineHowToWrite();
+            if (mySkylanderPortal.skylandersOnPortal == null || mySkylanderPortal.skylandersOnPortal.Count <= 0)
+                return;
+            DetermineHowToWrite();
         }
 
         private bool IsOriginalFigurePresent()
@@ -329,17 +326,13 @@ namespace Com.Skylanders.Kiosk
                 return true;
 
             writeStatus.Text = "Figure changed. Reopen the Editor tab.";
+            determineFigureType();
             return false;
         }
 
         private void Refresh(object sender, RoutedEventArgs e)
         {
-            if (!IsOriginalFigurePresent()) 
-                return;
-            trap = SkylanderPortal.GetTrapBlocks(figure);
-            region1 = SkylanderPortal.GetRegion1Blocks(mySkylanderPortal.skylandersOnPortal[0]);
-            region2 = SkylanderPortal.GetRegion2Blocks(mySkylanderPortal.skylandersOnPortal[0]);
-            determineFigureType();
+            RefreshTimer_Tick(mySkylanderPortal);
         }
 
         private void determineFigureType()
@@ -347,7 +340,9 @@ namespace Com.Skylanders.Kiosk
             int trapHash = String.GetHashCode("Trap");
             int vehicleHash = String.GetHashCode("Vehicle");
             int CYOSHash = String.GetHashCode("CYOS");
-            int figureOnPortalHash = String.GetHashCode(SkylandersDatabase.GetGimmick(mySkylanderPortal.skylandersOnPortal[0].characterId, mySkylanderPortal.skylandersOnPortal[0].variantId));
+            if (mySkylanderPortal.skylandersOnPortal == null || mySkylanderPortal.skylandersOnPortal.Count <= 0)
+                return;
+                int figureOnPortalHash = String.GetHashCode(SkylandersDatabase.GetGimmick(mySkylanderPortal.skylandersOnPortal[0].characterId, mySkylanderPortal.skylandersOnPortal[0].variantId));
             if (figureOnPortalHash == trapHash)
             {
                 MainContentArea.Content = new TrapEditor();
@@ -480,6 +475,37 @@ namespace Com.Skylanders.Kiosk
         public int GetVillainVariantID()
         {
             return mySkylanderPortal.skylandersOnPortal[0].GetVillainVariantID();
+        }
+
+        public bool[] GetAllUpgrades()
+        {
+            return mySkylanderPortal.skylandersOnPortal[0].GetUpgrades();
+        }
+
+        public String[] GetNormalFigureData()
+        {
+            String[] figure = new string[10];
+            figure[0] = mySkylanderPortal.skylandersOnPortal[0].GetMoney().ToString();
+            figure[1] = mySkylanderPortal.skylandersOnPortal[0].GetExperience().ToString();
+            figure[2] = mySkylanderPortal.skylandersOnPortal[0].GetCumulativeTime().ToString();
+            figure[3] = mySkylanderPortal.skylandersOnPortal[0].GetHatId().ToString();
+            figure[4] = mySkylanderPortal.skylandersOnPortal[0].GetNickname().ToString();
+            figure[5] = mySkylanderPortal.skylandersOnPortal[0].GetRawLastUsedDate().ToString();
+            figure[6] = mySkylanderPortal.skylandersOnPortal[0].GetHeroPoints().ToString();
+            figure[7] = mySkylanderPortal.skylandersOnPortal[0].GetTimesOwnerChanged().ToString();
+            figure[8] = mySkylanderPortal.skylandersOnPortal[0].GetRawLastResetDate().ToString();
+            figure[9] = mySkylanderPortal.skylandersOnPortal[0].GetTrinketID().ToString();
+            return figure;
+        }
+
+        public ArrayList GetVehicleData()
+        {
+           return mySkylanderPortal.skylandersOnPortal[0].GetVehicle();
+        }
+
+        public bool[] GetVehicleFlags()
+        {
+            return mySkylanderPortal.skylandersOnPortal[0].GetVehicleFlags();
         }
     }
 }

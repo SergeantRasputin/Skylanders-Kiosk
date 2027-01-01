@@ -54,9 +54,9 @@ namespace Com.Skylanders.Kiosk
                     Stats.Text = "Name: " + SkylandersDatabase.GetName(skylander.characterId, skylander.variantId) + Environment.NewLine +
                                  "Nickname: " + skylander.GetVillain(0x9, 0x25)[0] + Environment.NewLine +
                                  "Is this Villain evolved: " + Convert.ToBoolean(skylander.GetVillain(0x9, 0x25)[2]) + Environment.NewLine +
-                                 "Trapped Villain: " + Convert.ToBoolean(skylander.GetVillain(0x9, 0x25)[1]) + Environment.NewLine +
-                                 "Equipped Trinket: " + skylander.GetVillain(0x9, 0x25)[4] + Environment.NewLine +
-                                 "Equipped Hat: " + skylander.GetVillain(0x9, 0x25)[3] + Environment.NewLine +
+                                 "Trapped Villain: " + SkylandersDatabase.GetVillainName((int)skylander.GetVillain(0x9, 0x25)[1]) + Environment.NewLine +
+                                 "Equipped Trinket: " + SkylandersDatabase.GetTrinketName((int)skylander.GetVillain(0x9, 0x25)[4]) + Environment.NewLine +
+                                 "Equipped Hat: " + SkylandersDatabase.GetHatName((int)skylander.GetVillain(0x9, 0x25)[3]) + Environment.NewLine +
                                  Environment.NewLine + Environment.NewLine + Environment.NewLine +
                                  "Advanced Information" + Environment.NewLine +
                                  "Character ID: " + skylander.characterId + Environment.NewLine +
@@ -73,10 +73,10 @@ namespace Com.Skylanders.Kiosk
                                  "Platform used on: " + skylander.GetPlatform() + Environment.NewLine +
                                  "SuperChargers Racing experience " + skylander.GetVehicle()[0] + Environment.NewLine +
                                  "Vehicle flags: " + string.Join(", ", skylander.GetVehicleFlags()) + Environment.NewLine +
-                                 "Vehicle decoration: " + skylander.GetVehicle()[1] + Environment.NewLine +
-                                 "Vehicle topper: " + skylander.GetVehicle()[2] + Environment.NewLine +
-                                 "Vehicle neon: " + skylander.GetVehicle()[3] + Environment.NewLine +
-                                 "Vehicle shout: " + skylander.GetVehicle()[4] + Environment.NewLine +
+                                 "Vehicle decoration: " + SkylandersDatabase.GetDecorationName((int)skylander.GetVehicle()[1]) + Environment.NewLine +
+                                 "Vehicle topper: " + SkylandersDatabase.GetTopperName((int)skylander.GetVehicle()[2]) + Environment.NewLine +
+                                 "Vehicle neon: " + SkylandersDatabase.GetNeonName((int)skylander.GetVehicle()[3]) + Environment.NewLine +
+                                 "Vehicle shout: " + SkylandersDatabase.GetShoutName((int)skylander.GetVehicle()[4]) + Environment.NewLine +
                                  "Gearbits: " + skylander.GetVehicle()[5] + Environment.NewLine +
                                  Environment.NewLine + Environment.NewLine + Environment.NewLine +
                                  "Advanced Information" + Environment.NewLine +
@@ -151,6 +151,8 @@ namespace Com.Skylanders.Kiosk
                                  "Time on the portal: " + skylander.GetCumulativeTime() + Environment.NewLine +
                                  "Last place on the portal: " + skylander.GetLastUsedDate() + Environment.NewLine +
                                  "Platform used on: " + skylander.GetPlatform() + Environment.NewLine +
+                                 "Hat: " + SkylandersDatabase.GetHatName(skylander.GetHatId()) + Environment.NewLine +
+                                 "Trinket: " + SkylandersDatabase.GetTrinketName(skylander.GetTrinketID()) + Environment.NewLine +
                                  Environment.NewLine + Environment.NewLine + Environment.NewLine +
                                  "Advanced Information" + Environment.NewLine +
                                  "Character ID: " + skylander.characterId + Environment.NewLine +

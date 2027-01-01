@@ -7,17 +7,29 @@
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
-        <TextBox x:Name ="gearbitsValue" HorizontalAlignment="Left" Margin="165,50,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="158"/>
-        <TextBox x:Name ="shoutValue" HorizontalAlignment="Left" Margin="165,200,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="158"/>
-        <TextBox x:Name ="decorationValue" HorizontalAlignment="Left" Margin="165,100,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="158"/>
-        <TextBox x:Name ="topperValue" HorizontalAlignment="Left" Margin="165,150,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="158"/>
-        <TextBox x:Name ="neonValue" HorizontalAlignment="Left" Margin="165,250,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="158"/>
-        <TextBlock HorizontalAlignment="Left" Margin="165,84,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="158" Text="Enter decoration value"/>
-        <TextBlock HorizontalAlignment="Left" Margin="165,34,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="158" Text="Enter gearbits value"/>
-        <TextBlock HorizontalAlignment="Left" Margin="165,184,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="158" Text="Enter shout value"/>
-        <TextBlock HorizontalAlignment="Left" Margin="165,184,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="158"/>
-        <TextBlock HorizontalAlignment="Left" Margin="165,234,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="158" Text="Enter neon value"/>
-        <TextBlock HorizontalAlignment="Left" Margin="165,134,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="158" Text="Enter topper value"/>
-        <Button Content="Save" HorizontalAlignment="Left" Margin="329,342,0,0" VerticalAlignment="Top" Width="84" Click="ForwardVehicleWrite"/>
+        <TextBox x:Name ="gearbitsValue" HorizontalAlignment="Left" Margin="61,124,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="158"/>
+        <ComboBox x:Name ="shoutValue" HorizontalAlignment="Left" Margin="61,274,0,0"  Text="" VerticalAlignment="Top" Width="158" DisplayMemberPath="name" SelectedValuePath="id"/>
+        <ComboBox x:Name ="decorationValue" HorizontalAlignment="Left" Margin="61,174,0,0"  Text="" VerticalAlignment="Top" Width="158" DisplayMemberPath="name" SelectedValuePath="id"/>
+        <ComboBox x:Name ="topperValue" HorizontalAlignment="Left" Margin="61,224,0,0"  Text="" VerticalAlignment="Top" Width="158" DisplayMemberPath="name" SelectedValuePath="id"/>
+        <ComboBox x:Name ="neonValue" HorizontalAlignment="Left" Margin="61,324,0,0"  Text="" VerticalAlignment="Top" Width="158" DisplayMemberPath="name" SelectedValuePath="id"/>
+        <TextBlock HorizontalAlignment="Left" Margin="61,158,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="158" Text="Enter decoration value"/>
+        <TextBlock HorizontalAlignment="Left" Margin="61,108,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="158" Text="Enter gearbits value"/>
+        <TextBlock HorizontalAlignment="Left" Margin="61,258,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="158" Text="Enter shout value"/>
+        <TextBlock HorizontalAlignment="Left" Margin="61,258,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="158"/>
+        <TextBlock HorizontalAlignment="Left" Margin="61,308,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="158" Text="Enter neon value"/>
+        <TextBlock HorizontalAlignment="Left" Margin="61,208,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="158" Text="Enter topper value"/>
+        <Button Content="Save" HorizontalAlignment="Center" Margin="0,345,0,0" VerticalAlignment="Top" Width="84" Click="ForwardVehicleWrite"/>
+        <TextBox x:Name ="SSCRXP" HorizontalAlignment="Left" Margin="61,74,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="158"/>
+        <TextBlock HorizontalAlignment="Left" Margin="61,58,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="158" Text="Enter amount of SSCR XP"/>
+        <CheckBox x:Name="shieldUpgrade0" Content="1st Shield Upgrade" HorizontalAlignment="Left" Margin="600,100,0,0" VerticalAlignment="Top"/>
+        <CheckBox x:Name="shieldUpgrade1" Content="2nd Shield Upgrade" HorizontalAlignment="Left" Margin="600,120,0,0" VerticalAlignment="Top"/>
+        <CheckBox x:Name="shieldUpgrade2" Content="3rd Shield Upgrade" HorizontalAlignment="Left" Margin="600,140,0,0" VerticalAlignment="Top"/>
+        <CheckBox x:Name="shieldUpgrade3" Content="4th Shield Upgrade" HorizontalAlignment="Left" Margin="600,160,0,0" VerticalAlignment="Top"/>
+        <CheckBox x:Name="shieldUpgrade4" Content="5th Shield Upgrade" HorizontalAlignment="Left" Margin="600,180,0,0" VerticalAlignment="Top"/>
+        <CheckBox x:Name="weaponupgrade0" Content="1st Weapon Upgrade" HorizontalAlignment="Left" Margin="600,220,0,0" VerticalAlignment="Top"/>
+        <CheckBox x:Name="weaponupgrade1" Content="2nd Weapon Upgrade" HorizontalAlignment="Left" Margin="600,240,0,0" VerticalAlignment="Top"/>
+        <CheckBox x:Name="weaponupgrade2" Content="3rd Weapon Upgrade" HorizontalAlignment="Left" Margin="600,260,0,0" VerticalAlignment="Top"/>
+        <CheckBox x:Name="weaponupgrade3" Content="4th Weapon Upgrade" HorizontalAlignment="Left" Margin="600,280,0,0" VerticalAlignment="Top"/>
+        <CheckBox x:Name="weaponupgrade4" Content="5th Weapon Upgrade" HorizontalAlignment="Left" Margin="600,300,0,0" VerticalAlignment="Top"/>
     </Grid>
 </UserControl>

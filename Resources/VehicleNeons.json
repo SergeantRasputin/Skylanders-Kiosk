@@ -1,0 +1,66 @@
+[
+  {
+    "id": 0,
+    "name": "None"
+  },
+  {
+    "id": 1,
+    "name": "Darkness"
+  },
+  {
+    "id": 2,
+    "name": "Eon"
+  },
+  {
+    "id": 3,
+    "name": "Ancient"
+  },
+  {
+    "id": 4,
+    "name": "Cap'N Cluck"
+  },
+  {
+    "id": 5,
+    "name": "Cartoon"
+  },
+  {
+    "id": 6,
+    "name": "Kaos"
+  },
+  {
+    "id": 7,
+    "name": "Police"
+  },
+  {
+    "id": 8,
+    "name": "Construction"
+  },
+  {
+    "id": 9,
+    "name": "Holiday"
+  },
+  {
+    "id": 10,
+    "name": "Ghost"
+  },
+  {
+    "id": 11,
+    "name": "Royal"
+  },
+  {
+    "id": 12,
+    "name": "Ninja"
+  },
+  {
+    "id": 13,
+    "name": "Thermal"
+  },
+  {
+    "id": 14,
+    "name": "Robot"
+  },
+  {
+    "id": 15,
+    "name": "Fire Truck"
+  }
+]

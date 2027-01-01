@@ -7,42 +7,42 @@
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="1100">
     <Grid>
-        <TextBox x:Name ="VillainID0" HorizontalAlignment="Left" Margin="50,50,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
+        <ComboBox x:Name ="VillainID0" HorizontalAlignment="Left" Margin="50,50,0,0"  VerticalAlignment="Top" Width="120" DisplayMemberPath="name" SelectedValuePath="id"/>
         <ComboBox x:Name="HatId0" HorizontalAlignment="Left" Margin="50,100,0,0" VerticalAlignment="Top" Width="120" DisplayMemberPath="name" SelectedValuePath="id" />
         <ComboBox x:Name="TrinketID0" HorizontalAlignment="Left" Margin="50,150,0,0" VerticalAlignment="Top" Width="120" DisplayMemberPath="name" SelectedValuePath="id"/>
         <TextBox x:Name="Nickname0" HorizontalAlignment="Left" Margin="50,200,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
         <CheckBox x:Name="IsEvolved0" Content="Is Evolved?" HorizontalAlignment="Left" Margin="74,250,0,0" VerticalAlignment="Top" Checked="Evolved0"/>
         <TextBlock HorizontalAlignment="Left" Margin="50,29,0,0" TextWrapping="Wrap" Text="Currently in use villain" VerticalAlignment="Top" Width="120" TextAlignment="Center"/>
 
-        <TextBox x:Name ="VillainID1" HorizontalAlignment="Left" Margin="200,50,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
+        <ComboBox x:Name ="VillainID1" HorizontalAlignment="Left" Margin="200,50,0,0"  VerticalAlignment="Top" Width="120" DisplayMemberPath="name" SelectedValuePath="id"/>
         <ComboBox x:Name="HatId1" HorizontalAlignment="Left" Margin="200,100,0,0" VerticalAlignment="Top" Width="120" DisplayMemberPath="name" SelectedValuePath="id"/>
         <ComboBox x:Name="TrinketID1" HorizontalAlignment="Left" Margin="200,150,0,0" VerticalAlignment="Top" Width="120" DisplayMemberPath="name" SelectedValuePath="id"/>
         <TextBox x:Name="Nickname1" HorizontalAlignment="Left" Margin="200,200,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
         <CheckBox x:Name="IsEvolved1" Content="Is Evolved?" HorizontalAlignment="Left" Margin="224,250,0,0" VerticalAlignment="Top" Checked="Evolved1"/>
         <TextBlock HorizontalAlignment="Left" Margin="200,29,0,0" TextWrapping="Wrap" Text="1st cached villain" VerticalAlignment="Top" Width="120" TextAlignment="Center"/>
 
-        <TextBox x:Name ="VillainID2" HorizontalAlignment="Left" Margin="350,50,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
+        <ComboBox x:Name ="VillainID2" HorizontalAlignment="Left" Margin="350,50,0,0"  VerticalAlignment="Top" Width="120" DisplayMemberPath="name" SelectedValuePath="id"/>
         <ComboBox x:Name="HatId2" HorizontalAlignment="Left" Margin="350,100,0,0" VerticalAlignment="Top" Width="120" DisplayMemberPath="name" SelectedValuePath="id"/>
         <ComboBox x:Name="TrinketID2" HorizontalAlignment="Left" Margin="350,150,0,0" VerticalAlignment="Top" Width="120" DisplayMemberPath="name" SelectedValuePath="id"/>
         <TextBox x:Name="Nickname2" HorizontalAlignment="Left" Margin="350,200,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
         <CheckBox x:Name="IsEvolved2" Content="Is Evolved?" HorizontalAlignment="Left" Margin="374,250,0,0" VerticalAlignment="Top" Checked="Evolved2"/>
         <TextBlock HorizontalAlignment="Left" Margin="350,29,0,0" TextWrapping="Wrap" Text="2nd cached villain" VerticalAlignment="Top" Width="120" TextAlignment="Center"/>
 
-        <TextBox x:Name ="VillainID3" HorizontalAlignment="Left" Margin="500,50,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
+        <ComboBox x:Name ="VillainID3" HorizontalAlignment="Left" Margin="500,50,0,0"  VerticalAlignment="Top" Width="120" DisplayMemberPath="name" SelectedValuePath="id"/>
         <ComboBox x:Name="HatId3" HorizontalAlignment="Left" Margin="500,100,0,0" VerticalAlignment="Top" Width="120" DisplayMemberPath="name" SelectedValuePath="id"/>
         <ComboBox x:Name="TrinketID3" HorizontalAlignment="Left" Margin="500,150,0,0" VerticalAlignment="Top" Width="120" DisplayMemberPath="name" SelectedValuePath="id"/>
         <TextBox x:Name="Nickname3" HorizontalAlignment="Left" Margin="500,200,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
         <CheckBox x:Name="IsEvolved3" Content="Is Evolved?" HorizontalAlignment="Left" Margin="524,250,0,0" VerticalAlignment="Top" Checked="Evolved3"/>
         <TextBlock HorizontalAlignment="Left" Margin="500,29,0,0" TextWrapping="Wrap" Text="3rd cached villain" VerticalAlignment="Top" Width="120" TextAlignment="Center"/>
 
-        <TextBox x:Name ="VillainID4" HorizontalAlignment="Left" Margin="650,50,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
+        <ComboBox x:Name ="VillainID4" HorizontalAlignment="Left" Margin="650,50,0,0"  VerticalAlignment="Top" Width="120" DisplayMemberPath="name" SelectedValuePath="id"/>
         <ComboBox x:Name="HatId4" HorizontalAlignment="Left" Margin="650,100,0,0" VerticalAlignment="Top" Width="120" DisplayMemberPath="name" SelectedValuePath="id"/>
         <ComboBox x:Name="TrinketID4" HorizontalAlignment="Left" Margin="650,150,0,0" VerticalAlignment="Top" Width="120" DisplayMemberPath="name" SelectedValuePath="id"/>
         <TextBox x:Name="Nickname4" HorizontalAlignment="Left" Margin="650,200,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
         <CheckBox x:Name="IsEvolved4" Content="Is Evolved?" HorizontalAlignment="Left" Margin="674,250,0,0" VerticalAlignment="Top" Checked="Evolved4"/>
         <TextBlock HorizontalAlignment="Left" Margin="650,29,0,0" TextWrapping="Wrap" Text="4th cached villain" VerticalAlignment="Top" Width="120" TextAlignment="Center"/>
 
-        <TextBox x:Name ="VillainID5" HorizontalAlignment="Left" Margin="800,50,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
+        <ComboBox x:Name ="VillainID5" HorizontalAlignment="Left" Margin="800,50,0,0"  VerticalAlignment="Top" Width="120" DisplayMemberPath="name" SelectedValuePath="id"/>
         <ComboBox x:Name="HatId5" HorizontalAlignment="Left" Margin="800,100,0,0" VerticalAlignment="Top" Width="120" DisplayMemberPath="name" SelectedValuePath="id"/>
         <ComboBox x:Name="TrinketID5" HorizontalAlignment="Left" Margin="800,150,0,0" VerticalAlignment="Top" Width="120" DisplayMemberPath="name" SelectedValuePath="id"/>
         <TextBox x:Name="Nickname5" HorizontalAlignment="Left" Margin="800,200,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
@@ -55,7 +55,7 @@
         <TextBlock HorizontalAlignment="Left" Margin="937,200,0,0" TextWrapping="Wrap" Text="Nickname" VerticalAlignment="Top" Width="63"/>
         <TextBlock HorizontalAlignment="Left" Margin="937,150,0,0" TextWrapping="Wrap" Text="Villain Trinket ID" VerticalAlignment="Top" Width="95"/>
         <CheckBox x:Name="ContainsVillain" Content="Contains Variant" HorizontalAlignment="Left" Margin="937,279,0,0" VerticalAlignment="Top"/>
-        <TextBox x:Name="villainVariantID" HorizontalAlignment="Left" Margin="937,327,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
+        <ComboBox x:Name="villainVariantID" HorizontalAlignment="Left" Margin="937,327,0,0" VerticalAlignment="Top" Width="120" DisplayMemberPath="name" SelectedValuePath="id"/>
         <TextBox x:Name="numberOFTrappedVillains" HorizontalAlignment="Left" Margin="937,374,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
         <TextBlock HorizontalAlignment="Left" Margin="939,311,0,0" TextWrapping="Wrap" Text="Villain Variant ID" VerticalAlignment="Top" Width="118"/>
         <TextBlock HorizontalAlignment="Left" Margin="925,358,0,0" TextWrapping="Wrap" Text="Number of trapped villains" VerticalAlignment="Top" Width="146"/>

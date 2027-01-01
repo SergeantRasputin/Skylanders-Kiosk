@@ -69,7 +69,7 @@ namespace Com.Skylanders.Kiosk
             public int SSCRXP { get; set; }
 
             [JsonPropertyName("vehicle flags")]
-            public string[] vehicleFlags { get; set; }
+            public bool[] vehicleFlags { get; set; }
 
             [JsonPropertyName("vehicle decoration")]
             public int vehicleDecoration { get; set; }

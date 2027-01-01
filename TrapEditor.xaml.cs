@@ -59,6 +59,13 @@ namespace Com.Skylanders.Kiosk
             TrinketID3.ItemsSource = SkylandersDatabase.GetAllTrinkets();
             TrinketID4.ItemsSource = SkylandersDatabase.GetAllTrinkets();
             TrinketID5.ItemsSource = SkylandersDatabase.GetAllTrinkets();
+            VillainID0.ItemsSource = SkylandersDatabase.GetAllVillains();
+            VillainID1.ItemsSource = SkylandersDatabase.GetAllVillains();
+            VillainID2.ItemsSource = SkylandersDatabase.GetAllVillains();
+            VillainID3.ItemsSource = SkylandersDatabase.GetAllVillains();
+            VillainID4.ItemsSource = SkylandersDatabase.GetAllVillains();
+            VillainID5.ItemsSource = SkylandersDatabase.GetAllVillains();
+            villainVariantID.ItemsSource = SkylandersDatabase.GetAllVillains();
             if (DataContext is Editor parent)
             {
                 checkBoxes = parent.GetIsTrueTrap();
@@ -70,12 +77,12 @@ namespace Com.Skylanders.Kiosk
                 IsEvolved5.IsChecked = checkBoxes[5];
                 ContainsVillain.IsChecked = checkBoxes[6];
                 villainIDs = parent.GetVillainIDs();
-                VillainID0.Text = villainIDs[0].ToString();
-                VillainID1.Text = villainIDs[1].ToString();
-                VillainID2.Text = villainIDs[2].ToString();
-                VillainID3.Text = villainIDs[3].ToString();
-                VillainID4.Text = villainIDs[4].ToString();
-                VillainID5.Text = villainIDs[5].ToString();
+                VillainID0.SelectedValue = villainIDs[0];
+                VillainID1.SelectedValue = villainIDs[1];
+                VillainID2.SelectedValue = villainIDs[2];
+                VillainID3.SelectedValue = villainIDs[3];
+                VillainID4.SelectedValue = villainIDs[4];
+                VillainID5.SelectedValue = villainIDs[5];
                 villainHatIDs = parent.GetVillainHatIDs();
                 HatId0.SelectedValue = villainHatIDs[0];
                 HatId1.SelectedValue = villainHatIDs[1];
@@ -98,7 +105,7 @@ namespace Com.Skylanders.Kiosk
                 Nickname4.Text = villainNicknames[4];
                 Nickname5.Text = villainNicknames[5];
                 numberOFTrappedVillains.Text = parent.GetNumberCaptured().ToString();
-                villainVariantID.Text = parent.GetVillainVariantID().ToString();
+                villainVariantID.SelectedValue = parent.GetVillainVariantID();
             }
         }
 
@@ -132,13 +139,13 @@ namespace Com.Skylanders.Kiosk
         {
             if (DataContext is Editor parent)
             {
-                parent.SaveTrapEdits(VillainID0.Text, (int)HatId0.SelectedValue, (int)TrinketID0.SelectedValue, Nickname0.Text, IsEvolved0.IsChecked ?? false,
-                                    VillainID1.Text, (int)HatId1.SelectedValue, (int)TrinketID1.SelectedValue, Nickname1.Text, IsEvolved1.IsChecked ?? false,
-                                    VillainID2.Text, (int)HatId2.SelectedValue, (int)TrinketID2.SelectedValue, Nickname2.Text, IsEvolved2.IsChecked ?? false,
-                                    VillainID3.Text, (int)HatId3.SelectedValue, (int)TrinketID3.SelectedValue, Nickname3.Text, IsEvolved3.IsChecked ?? false,
-                                    VillainID4.Text, (int)HatId4.SelectedValue, (int)TrinketID4.SelectedValue, Nickname4.Text, IsEvolved4.IsChecked ?? false,
-                                    VillainID5.Text, (int)HatId5.SelectedValue, (int)TrinketID5.SelectedValue, Nickname5.Text, IsEvolved5.IsChecked ?? false,
-                                    numberOFTrappedVillains.Text, villainVariantID.Text);
+                parent.SaveTrapEdits((int)VillainID0.SelectedValue, (int)HatId0.SelectedValue, (int)TrinketID0.SelectedValue, Nickname0.Text, IsEvolved0.IsChecked ?? false,
+                                    (int)VillainID1.SelectedValue, (int)HatId1.SelectedValue, (int)TrinketID1.SelectedValue, Nickname1.Text, IsEvolved1.IsChecked ?? false,
+                                    (int)VillainID2.SelectedValue, (int)HatId2.SelectedValue, (int)TrinketID2.SelectedValue, Nickname2.Text, IsEvolved2.IsChecked ?? false,
+                                    (int)VillainID3.SelectedValue, (int)HatId3.SelectedValue, (int)TrinketID3.SelectedValue, Nickname3.Text, IsEvolved3.IsChecked ?? false,
+                                    (int)VillainID4.SelectedValue, (int)HatId4.SelectedValue, (int)TrinketID4.SelectedValue, Nickname4.Text, IsEvolved4.IsChecked ?? false,
+                                    (int)VillainID5.SelectedValue, (int)HatId5.SelectedValue, (int)TrinketID5.SelectedValue, Nickname5.Text, IsEvolved5.IsChecked ?? false,
+                                    numberOFTrappedVillains.Text, (int)villainVariantID.SelectedValue);
             }
         }
     }
