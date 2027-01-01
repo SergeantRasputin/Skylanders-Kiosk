@@ -50,14 +50,14 @@
         <TextBlock HorizontalAlignment="Left" Margin="800,29,0,0" TextWrapping="Wrap" Text="5th cached villain" VerticalAlignment="Top" Width="120" TextAlignment="Center"/>
 
 
-        <TextBlock HorizontalAlignment="Left" Margin="937,50,0,0" TextWrapping="Wrap" Text="Villain ID" VerticalAlignment="Top" Width="53"/>
-        <TextBlock HorizontalAlignment="Left" Margin="937,100,0,0" TextWrapping="Wrap" Text="Villain Hat ID" VerticalAlignment="Top" Width="75"/>
+        <TextBlock HorizontalAlignment="Left" Margin="937,50,0,0" TextWrapping="Wrap" Text="Villain" VerticalAlignment="Top" Width="53"/>
+        <TextBlock HorizontalAlignment="Left" Margin="937,100,0,0" TextWrapping="Wrap" Text="Villain Hat" VerticalAlignment="Top" Width="75"/>
         <TextBlock HorizontalAlignment="Left" Margin="937,200,0,0" TextWrapping="Wrap" Text="Nickname" VerticalAlignment="Top" Width="63"/>
-        <TextBlock HorizontalAlignment="Left" Margin="937,150,0,0" TextWrapping="Wrap" Text="Villain Trinket ID" VerticalAlignment="Top" Width="95"/>
+        <TextBlock HorizontalAlignment="Left" Margin="937,150,0,0" TextWrapping="Wrap" Text="Villain Trinket" VerticalAlignment="Top" Width="95"/>
         <CheckBox x:Name="ContainsVillain" Content="Contains Variant" HorizontalAlignment="Left" Margin="937,279,0,0" VerticalAlignment="Top"/>
         <ComboBox x:Name="villainVariantID" HorizontalAlignment="Left" Margin="937,327,0,0" VerticalAlignment="Top" Width="120" DisplayMemberPath="name" SelectedValuePath="id"/>
         <TextBox x:Name="numberOFTrappedVillains" HorizontalAlignment="Left" Margin="937,374,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
-        <TextBlock HorizontalAlignment="Left" Margin="939,311,0,0" TextWrapping="Wrap" Text="Villain Variant ID" VerticalAlignment="Top" Width="118"/>
+        <TextBlock HorizontalAlignment="Left" Margin="939,311,0,0" TextWrapping="Wrap" Text="Villain Variant" VerticalAlignment="Top" Width="118"/>
         <TextBlock HorizontalAlignment="Left" Margin="925,358,0,0" TextWrapping="Wrap" Text="Number of trapped villains" VerticalAlignment="Top" Width="146"/>
         <Button Content="Save" HorizontalAlignment="Left" Margin="446,321,0,0" VerticalAlignment="Top" Width="87" Click="Button_Click"/>
 

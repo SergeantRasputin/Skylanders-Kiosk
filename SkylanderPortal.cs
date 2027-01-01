@@ -9,6 +9,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Threading;
+using System.Windows;
 using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media.Animation;
@@ -1138,12 +1139,14 @@ namespace Com.Skylanders.Kiosk
             return (difference > 0 && difference < 0x80) ? areaA : areaB;
         }
 
-        internal static (int[] blocks, byte[][] data) BuildRegion1Write(SkylanderOnPortal skylander)
+        internal static (bool success, int[] blocks, byte[][] data) BuildRegion1Write(SkylanderOnPortal skylander)
         {
             int activeArea = AreaInUseAsRead(skylander, 0x8, 0x24, 0x09);
             int targetArea = activeArea == 0x8 ? 0x24 : 0x8;
+            int[] blocks = new int[7];
+            byte[][] data = new byte[7][];
+            bool success = true;
 
-            
             skylander.decryptedBlocks[targetArea][0x9] = (byte)(skylander.decryptedBlocks[activeArea][0x9] + 1);
 
             byte[][] asRead = new byte[7][];
@@ -1152,31 +1155,38 @@ namespace Com.Skylanders.Kiosk
             ushort storedA = BinaryPrimitives.ReadUInt16LittleEndian(asRead[0].AsSpan(0x0A, 2));
             GenerateRegion1Checksums(asRead);
             if (BinaryPrimitives.ReadUInt16LittleEndian(asRead[0].AsSpan(0x0A, 2)) != storedA)
-                throw new InvalidOperationException("Region 1 does not match the standard checksum layout (Creation Crystal, or unread blocks). Nothing written.");
-
-            byte[][] plain = new byte[7][];
-            for (int i = 0; i < 7; i++)
-                plain[i] = (byte[])skylander.decryptedBlocks[activeArea + region1BlockOffsets[i]].Clone();
-            
-            plain[0][0x09] = (byte)(asRead[0][0x09] + 1);
-                        
-            GenerateRegion1Checksums(plain);
-
-            int[] blocks = new int[7];
-            byte[][] data = new byte[7][];
-            for (int i = 0; i < 7; i++)
             {
-                int source = (i + 1) % 7;
-                blocks[i] = targetArea + region1BlockOffsets[source];
-                data[i] = skylander.EncryptBlock(blocks[i], plain[source]);
+                success = false;
+                MessageBox.Show("Region 1 does not match the standard checksum layout. Nothing written. Either change your values to be within bounds or try again.");
             }
-            return (blocks, data);
+            else
+            {
+                byte[][] plain = new byte[7][];
+                for (int i = 0; i < 7; i++)
+                    plain[i] = (byte[])skylander.decryptedBlocks[activeArea + region1BlockOffsets[i]].Clone();
+
+                plain[0][0x09] = (byte)(asRead[0][0x09] + 1);
+
+                GenerateRegion1Checksums(plain);
+
+                for (int i = 0; i < 7; i++)
+                {
+                    int source = (i + 1) % 7;
+                    blocks[i] = targetArea + region1BlockOffsets[source];
+                    data[i] = skylander.EncryptBlock(blocks[i], plain[source]);
+                }
+            }
+
+            return (success, blocks, data);
         }
 
-        internal static (int[] blocks, byte[][] data) BuildRegion2Write(SkylanderOnPortal skylander)
+        internal static (bool success, int[] blocks, byte[][] data) BuildRegion2Write(SkylanderOnPortal skylander)
         {
             int activeArea = AreaInUseAsRead(skylander, 0x11, 0x2D, 0x02);
             int targetArea = activeArea == 0x11 ? 0x2D : 0x11;
+            int[] blocks = new int[4];
+            byte[][] data = new byte[4][];
+            bool success = true;
 
             byte[][] asRead = new byte[4][];
             for (int i = 0; i < 4; i++)
@@ -1184,23 +1194,26 @@ namespace Com.Skylanders.Kiosk
             ushort storedChecksum = BinaryPrimitives.ReadUInt16LittleEndian(asRead[0].AsSpan(0x00, 2));
             GenerateRegion2Checksum(asRead);
             if (BinaryPrimitives.ReadUInt16LittleEndian(asRead[0].AsSpan(0x00, 2)) != storedChecksum)
-                throw new InvalidOperationException("The region 2 area in use does not have a valid checksum (Creation Crystal, Spyro's Adventure or blank figure). Nothing written.");
-
-            byte[][] plain = new byte[4][];
-            for (int i = 0; i < 4; i++)
-                plain[i] = (byte[])skylander.decryptedBlocks[activeArea + region2BlockOffsets[i]].Clone();
-            plain[0][0x02] = (byte)(asRead[0][0x02] + 1);
-            GenerateRegion2Checksum(plain);
-
-            int[] blocks = new int[4];
-            byte[][] data = new byte[4][];
-            for (int i = 0; i < 4; i++)
             {
-                int source = (i + 1) % 4;
-                blocks[i] = targetArea + region2BlockOffsets[source];
-                data[i] = skylander.EncryptBlock(blocks[i], plain[source]);
+                success = false;
+                MessageBox.Show("The region 2 area in use does not have a valid checksum. Nothing written. Either change your values to be within bounds or try again. If the figure being edited is from SSA please check the README.");
             }
-            return (blocks, data);
+            else
+            {
+                byte[][] plain = new byte[4][];
+                for (int i = 0; i < 4; i++)
+                    plain[i] = (byte[])skylander.decryptedBlocks[activeArea + region2BlockOffsets[i]].Clone();
+                plain[0][0x02] = (byte)(asRead[0][0x02] + 1);
+                GenerateRegion2Checksum(plain);
+
+                for (int i = 0; i < 4; i++)
+                {
+                    int source = (i + 1) % 4;
+                    blocks[i] = targetArea + region2BlockOffsets[source];
+                    data[i] = skylander.EncryptBlock(blocks[i], plain[source]);
+                }
+            }
+            return (success,blocks, data);
         }
 
         private bool WriteRegionBlocks(SkylanderOnPortal skylander, int[] blocks, byte[][] data, int sourceArea, int[] offsets, string name)
@@ -1226,8 +1239,8 @@ namespace Com.Skylanders.Kiosk
         public bool WriteRegion1(SkylanderOnPortal skylander)
         {
             int sourceArea = AreaInUseAsRead(skylander, 0x8, 0x24, 0x09);
-            var (blocks, data) = BuildRegion1Write(skylander);
-            return WriteRegionBlocks(skylander, blocks, data, sourceArea, region1BlockOffsets, "WriteRegion1");
+            var (buildSuccess, blocks, data) = BuildRegion1Write(skylander);
+            return buildSuccess ? WriteRegionBlocks(skylander, blocks, data, sourceArea, region1BlockOffsets, "WriteRegion1") : false;
         }
 
         public static byte[][] GetRegion1Blocks(SkylanderOnPortal skylander)
@@ -1260,8 +1273,8 @@ namespace Com.Skylanders.Kiosk
         public bool WriteRegion2(SkylanderOnPortal skylander)
         {
             int sourceArea = AreaInUseAsRead(skylander, 0x11, 0x2D, 0x02);
-            var (blocks, data) = BuildRegion2Write(skylander);
-            return WriteRegionBlocks(skylander, blocks, data, sourceArea, region2BlockOffsets, "WriteRegion2");
+            var (buildSuccess,blocks, data) = BuildRegion2Write(skylander);
+            return buildSuccess ? WriteRegionBlocks(skylander, blocks, data, sourceArea, region2BlockOffsets, "WriteRegion2") : false;
         }
 
         public static byte[][] GetRegion2Blocks(SkylanderOnPortal skylander)
@@ -1369,10 +1382,13 @@ namespace Com.Skylanders.Kiosk
 
         }
 
-        internal static (int[] blocks, byte[][] data) BuildTrapWrite(SkylanderOnPortal skylander)
+        internal static (bool success, int[] blocks, byte[][] data) BuildTrapWrite(SkylanderOnPortal skylander)
         {
             int activeArea = AreaInUseAsRead(skylander, 0x8, 0x24, 0x9);
             int targetArea = activeArea == 0x8 ? 0x24 : 0x8;
+            int[] blocks = new int[20];
+            byte[][] data = new byte[20][];
+            bool success = true;
 
             skylander.decryptedBlocks[targetArea][0x9] = (byte)(skylander.decryptedBlocks[activeArea][0x9] + 1);
 
@@ -1388,7 +1404,8 @@ namespace Com.Skylanders.Kiosk
             if (BinaryPrimitives.ReadUInt16LittleEndian(asRead[0].AsSpan(0xA, 2)) != storedA ||
                 BinaryPrimitives.ReadUInt16LittleEndian(asRead[0].AsSpan(0xC, 2)) != storedC)
             {
-                throw new InvalidOperationException("Trap checksum verification failed (unread blocks or mismatched layout). Nothing written.");
+                success = false;
+                MessageBox.Show("Trap checksum verification failed. Nothing written. Either change your values to be within bounds or try again.");
             }
 
             byte[][] plain = new byte[TrapBlockOffsets.Length][];
@@ -1397,18 +1414,14 @@ namespace Com.Skylanders.Kiosk
 
             plain[0][0x9] = (byte)(asRead[0][0x9] + 1);
             GenerateTrapChecksums(plain);
-
-            int count = TrapBlockOffsets.Length;
-            int[] blocks = new int[count];
-            byte[][] data = new byte[count][];
-            for (int i = 0; i < count; i++)
+            for (int i = 0; i < 20; i++)
             {
-                int source = (i + 1) % count;
+                int source = (i + 1) % 20;
                 blocks[i] = targetArea + TrapBlockOffsets[source];
                 data[i] = skylander.EncryptBlock(blocks[i], plain[source]);
             }
 
-            return (blocks, data);
+            return (success, blocks, data);
         }
 
         public static byte[][] GetTrapBlocks(SkylanderOnPortal skylander)
@@ -1423,8 +1436,8 @@ namespace Com.Skylanders.Kiosk
         public bool WriteTrap(SkylanderOnPortal skylander)
         {
             int sourceArea = AreaInUseAsRead(skylander, 0x8, 0x24, 0x09);
-            var (blocks, data) = BuildTrapWrite(skylander);
-            return WriteRegionBlocks(skylander, blocks, data, sourceArea, TrapBlockOffsets, "WriteTrap");
+            var (success, blocks, data) = BuildTrapWrite(skylander);
+            return success ? WriteRegionBlocks(skylander, blocks, data, sourceArea, TrapBlockOffsets, "WriteTrap") : false;
         }
 
         public bool WriteTrap(SkylanderOnPortal skylander, byte[][] editedTrapBlocks)

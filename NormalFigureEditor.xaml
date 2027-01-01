@@ -22,14 +22,14 @@
         <TextBox x:Name ="timesOwnerChangedValue" HorizontalAlignment="Left" Margin="363,51,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="158"/>
         <TextBox x:Name ="lastResetValue" HorizontalAlignment="Left" Margin="363,101,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="158"/>
         <ComboBox x:Name ="trinketValue" HorizontalAlignment="Left" Margin="363,151,0,0"  VerticalAlignment="Top" Width="158" DisplayMemberPath="name" SelectedValuePath="id"/>
-        <TextBlock HorizontalAlignment="Left" Margin="165,35,0,0" TextWrapping="Wrap" Text="Enter gold value bellow" VerticalAlignment="Top" Width="158"/>
-        <TextBlock HorizontalAlignment="Left" Margin="165,84,0,0" TextWrapping="Wrap" Text="Enter experiece value bellow" VerticalAlignment="Top" Width="158"/>
+        <TextBlock HorizontalAlignment="Left" Margin="165,35,0,0" TextWrapping="Wrap" Text="Enter a gold value below" VerticalAlignment="Top" Width="158"/>
+        <TextBlock HorizontalAlignment="Left" Margin="158,84,0,0" TextWrapping="Wrap" Text="Enter a experience value below" VerticalAlignment="Top" Width="172"/>
         <TextBlock HorizontalAlignment="Left" Margin="165,134,0,0" TextWrapping="Wrap" Text="Enter cumulative time" VerticalAlignment="Top" Width="158"/>
-        <TextBlock HorizontalAlignment="Left" Margin="165,184,0,0" TextWrapping="Wrap" Text="Enter hat ID" VerticalAlignment="Top" RenderTransformOrigin="-0.142,-0.478" Width="158"/>
-        <TextBlock HorizontalAlignment="Left" Margin="165,234,0,0" TextWrapping="Wrap" Text="Enter nickname" VerticalAlignment="Top" Width="158"/>
-        <TextBlock HorizontalAlignment="Left" Margin="165,284,0,0" TextWrapping="Wrap" Text="Enter last time used" VerticalAlignment="Top" Width="158"/>
+        <TextBlock HorizontalAlignment="Left" Margin="165,184,0,0" TextWrapping="Wrap" Text="Select a hat" VerticalAlignment="Top" RenderTransformOrigin="-0.142,-0.478" Width="158"/>
+        <TextBlock HorizontalAlignment="Left" Margin="165,234,0,0" TextWrapping="Wrap" Text="Enter a nickname" VerticalAlignment="Top" Width="158"/>
+        <TextBlock HorizontalAlignment="Left" Margin="165,284,0,0" TextWrapping="Wrap" Text="Enter the last time used" VerticalAlignment="Top" Width="158"/>
         <TextBlock HorizontalAlignment="Left" Margin="165,334,0,0" TextWrapping="Wrap" Text="Enter hero points" VerticalAlignment="Top" Width="158"/>
-        <TextBlock HorizontalAlignment="Left" Margin="363,135,0,0" TextWrapping="Wrap" Text="Enter trinket ID" VerticalAlignment="Top" Width="158"/>
+        <TextBlock HorizontalAlignment="Left" Margin="363,135,0,0" TextWrapping="Wrap" Text="Select a trinket" VerticalAlignment="Top" Width="158"/>
         <TextBlock HorizontalAlignment="Left" Margin="363,85,0,0" TextWrapping="Wrap" Text="Enter last reset date" VerticalAlignment="Top" Width="158"/>
         <TextBlock HorizontalAlignment="Left" Margin="363,35,0,0" TextWrapping="Wrap" Text="Enter times owner changed" VerticalAlignment="Top" Width="158"/>
         <TextBlock HorizontalAlignment="Left" Margin="10,51,0,0" TextWrapping="Wrap" Text="Any dates are in the format minute.hour.day.month.year. Example 53.19.7.9.2013" VerticalAlignment="Top" Width="624" Grid.Row="1"/>
