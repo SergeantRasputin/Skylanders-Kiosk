@@ -153,7 +153,7 @@ namespace Com.Skylanders.Kiosk
                     Debug.WriteLine(mediaView.Position);
                     Debug.WriteLine(mediaView.NaturalDuration);
 
-                    Debug.WriteLine("Portal Status = " + mySkylanderPortal.Status());
+                    MessageBox.Show("Portal Status = " + mySkylanderPortal.Status() + " either wait or restart the kiosk");
 
                     mediaView.Position = TimeSpan.Zero;
                 }
