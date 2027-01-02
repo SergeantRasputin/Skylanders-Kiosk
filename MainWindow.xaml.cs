@@ -88,7 +88,8 @@ namespace Com.Skylanders.Kiosk
 
             Title = "Kiosk";
 
-            mySkylanderPortal = new SkylanderPortal();
+            mySkylanderPortal = CreatePortal();
+            ShowUsbLibrary();
             mySkylanderPortal.Connect();
             mySkylanderPortal.Activate();
 
@@ -118,6 +119,57 @@ namespace Com.Skylanders.Kiosk
                 }
             };
             animator.Start();
+        }
+
+        private SkylanderPortal CreatePortal()
+        {
+            Enum.TryParse(config.GetConfigItemString(KioskConfig.usbLibraryConfig).GetValue(), true, out UsbLibrary library);
+
+            try
+            {
+                return new SkylanderPortal(library);
+            }
+            catch (Exception ex) when (library == UsbLibrary.LibUsbK && IsDllLoadError(ex))
+            {
+                MessageBox.Show("Could not load libusbK, using HidApi instead.\n\n" + ex.Message);
+                return new SkylanderPortal(UsbLibrary.HidApi);
+            }
+        }
+
+        private static bool IsDllLoadError(Exception ex)
+        {
+            return ex is DllNotFoundException || ex is EntryPointNotFoundException || ex is BadImageFormatException;
+        }
+
+        private void ShowUsbLibrary()
+        {
+            UsbHidApi.IsChecked = mySkylanderPortal.Library == UsbLibrary.HidApi;
+            UsbLibUsbK.IsChecked = mySkylanderPortal.Library == UsbLibrary.LibUsbK;
+        }
+
+        private void UsbLibrary_Click(object sender, RoutedEventArgs e)
+        {
+            UsbLibrary library = sender == UsbLibUsbK ? UsbLibrary.LibUsbK : UsbLibrary.HidApi;
+
+            if (mySkylanderPortal == null || library == mySkylanderPortal.Library)
+                return;
+
+            Navigation.SelectedIndex = 0;
+
+            try
+            {
+                mySkylanderPortal.SwitchLibrary(library);
+                currentSkylanderPlayingMedia = null;
+                config.GetConfigItemString(KioskConfig.usbLibraryConfig).SetValue(mySkylanderPortal.Library.ToString());
+                config.SaveConfig();
+            }
+            catch (Exception ex) when (IsDllLoadError(ex))
+            {
+                ShowUsbLibrary();
+                MessageBox.Show("Could not switch to " + library + ".\n\n" + ex.Message);
+            }
+
+            ShowUsbLibrary();
         }
 
         private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)

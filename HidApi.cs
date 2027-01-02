@@ -15,7 +15,6 @@ namespace Com.Skylanders.Kiosk
         [DllImport(Dll, CallingConvention = Cc)]
         internal static extern int hid_exit();
 
-        // const wchar_t* serial_number -> pass IntPtr.Zero for "any".
         [DllImport(Dll, CallingConvention = Cc)]
         internal static extern IntPtr hid_open(ushort vendor_id, ushort product_id, IntPtr serial_number);
 
@@ -25,7 +24,6 @@ namespace Com.Skylanders.Kiosk
         [DllImport(Dll, CallingConvention = Cc)]
         internal static extern int hid_set_nonblocking(IntPtr device, int nonblock);
 
-        // size_t length -> UIntPtr (64-bit on x64).
         [DllImport(Dll, CallingConvention = Cc)]
         internal static extern int hid_write(IntPtr device, byte[] data, UIntPtr length);
 

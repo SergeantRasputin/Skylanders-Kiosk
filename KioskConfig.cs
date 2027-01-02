@@ -7,7 +7,7 @@ using Microsoft.Win32;
 
 namespace Com.Skylanders.Kiosk
 {
-    
+
     public class KioskConfig
     {
         private double volume = 1.0;
@@ -102,6 +102,7 @@ namespace Com.Skylanders.Kiosk
         public static string windowSizeYConfig = "[WindowSizeY]";
         public static string windowFullScreen = "[FullScreen]";
         public static string displaySkylnaderNames = "[DisplaySkylanderNames]";
+        public static string usbLibraryConfig = "[UsbLibrary]";
 
         public KioskConfig()
         {
@@ -111,6 +112,7 @@ namespace Com.Skylanders.Kiosk
             AddConfigItem(windowSizeYConfig, new ConfigValueInteger(1080));
             AddConfigItem(windowFullScreen, new ConfigValueInteger(1));
             AddConfigItem(displaySkylnaderNames, new ConfigValueInteger(1));
+            AddConfigItem(usbLibraryConfig, new ConfigValueString(nameof(UsbLibrary.HidApi)));
         }
 
         private void AddConfigItem(string name, ConfigValue value)

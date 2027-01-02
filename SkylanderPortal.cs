@@ -21,7 +21,7 @@ namespace Com.Skylanders.Kiosk
         static int portalVendorId = 0x1430;
         static int portalProductId = 0x150;
 
-        IntPtr deviceHandle = IntPtr.Zero;
+        IPortalTransport transport;
         bool portalConnected = false;
 
         int lastSkylanderIndex = -1;
@@ -721,9 +721,42 @@ namespace Com.Skylanders.Kiosk
         ReadPortalCheckOperation defaultCheckOperation =
             (write, read) => (write[0] == read[0]);
 
-        public SkylanderPortal()
+        public UsbLibrary Library { get; private set; }
+
+        public SkylanderPortal(UsbLibrary library = UsbLibrary.HidApi)
         {
-            HidApi.hid_init();
+            transport = CreateTransport(library);
+            Library = library;
+        }
+
+        private static IPortalTransport CreateTransport(UsbLibrary library)
+        {
+            return library == UsbLibrary.LibUsbK ? new LibUsbKTransport() : new HidApiTransport();
+        }
+
+        public void SwitchLibrary(UsbLibrary library)
+        {
+            if (library == Library)
+                return;
+
+            IPortalTransport next = CreateTransport(library);
+
+            transport.Dispose();
+            transport = next;
+            Library = library;
+
+            portalConnected = false;
+            skylandersOnPortal = new List<SkylanderOnPortal>();
+            lastSkylanderIndex = -1;
+            lastStatusRequest = -1;
+            lastReadSkylandersRequest = 0;
+            lastMonitor = 0;
+
+            if (Connect())
+            {
+                Reset();
+                Activate();
+            }
         }
 
         public bool Connect()
@@ -731,14 +764,11 @@ namespace Com.Skylanders.Kiosk
             if (portalConnected == true)
                 return true;
 
-            deviceHandle = HidApi.hid_open((ushort)portalVendorId, (ushort)portalProductId, IntPtr.Zero);
-
-            if (deviceHandle != IntPtr.Zero)
+            if (transport.Open(portalVendorId, portalProductId))
             {
                 portalConnected = true;
-                HidApi.hid_set_nonblocking(deviceHandle, 1);
 
-                Debug.WriteLine("Portal::Connected");
+                Debug.WriteLine("Portal::Connected (" + Library + ")");
                 return portalConnected;
             }
 
@@ -748,23 +778,13 @@ namespace Com.Skylanders.Kiosk
 
         public void Disconnect()
         {
-            CloseHandle();
+            transport.Close();
             portalConnected = false;
-        }
-
-        private void CloseHandle()
-        {
-            if (deviceHandle != IntPtr.Zero)
-            {
-                HidApi.hid_close(deviceHandle);
-                deviceHandle = IntPtr.Zero;
-            }
         }
 
         public void Shutdown()
         {
-            CloseHandle();
-            HidApi.hid_exit();
+            transport.Dispose();
         }
 
         private void HandleDeviceError()
@@ -787,14 +807,14 @@ namespace Com.Skylanders.Kiosk
                     byte[] outReport = new byte[0x21];
                     outReport[0] = 0x00;
                     Array.Copy(writeCommand, 0, outReport, 1, 0x20);
-                    int w = HidApi.hid_write(deviceHandle, outReport, (UIntPtr)outReport.Length);
+                    int w = transport.Write(outReport);
                     if (w < 0)
                     {
                         tries++;
                         continue;
                     }
 
-                    int n = HidApi.hid_read(deviceHandle, readCommand, (UIntPtr)readCommand.Length);
+                    int n = transport.Read(readCommand);
                     if (n < 0)
                     {
                         HandleDeviceError();
@@ -910,7 +930,7 @@ namespace Com.Skylanders.Kiosk
                             Thread.Sleep(50);
                         }
 
-                        skylander.DecryptAllBlocks();   // decrypt once; the accessors read decryptedBlocks
+                        skylander.DecryptAllBlocks();
 
                         int money = skylander.GetMoney();
 
@@ -1047,7 +1067,7 @@ namespace Com.Skylanders.Kiosk
             else if (!present && portalConnected)
             {
                 Debug.WriteLine("Portal::Disconnected");
-                CloseHandle();
+                transport.Close();
                 portalConnected = false;
                 skylandersOnPortal.Clear();
             }
@@ -1055,13 +1075,7 @@ namespace Com.Skylanders.Kiosk
 
         private bool IsDevicePresent()
         {
-            IntPtr list = HidApi.hid_enumerate((ushort)portalVendorId, (ushort)portalProductId);
-            bool present = (list != IntPtr.Zero);
-            if (list != IntPtr.Zero)
-            {
-                HidApi.hid_free_enumeration(list);
-            }
-            return present;
+            return transport.IsDevicePresent(portalVendorId, portalProductId);
         }
 
         public static ushort ComputeCrc16CcittFalse(ReadOnlySpan<byte> data)
